@@ -7,7 +7,8 @@
     7,
     8,
     9,
-    10
+    10,
+    11
   ],
   "seen_hashes": [
     "0cea27a6ca131f85",
@@ -21,17 +22,21 @@
     "44825fbdbcbd01d6",
     "44faf2b3c6b0d7f7",
     "45ee9aeaa2e08ec7",
+    "47f3308403cba3b4",
     "60a4f77693c5bbe0",
     "67ed1f7f68feec4c",
     "70e657a12f0071ac",
+    "8049975b4b0b3149",
     "85c3f17b7f2b511d",
     "9643fd08d7033675",
     "a347969a41c6134d",
+    "b240aa69a1a1e815",
     "b87716bae629f475",
     "b992a897e6c5969c",
     "bd560f66605e3eba",
     "c67a78cf9ebadb24",
     "cc5097068bd4e979",
+    "d2c15d4a72f32c42",
     "f516c88bf7b5e62b",
     "f801c257654a8943",
     "fd7c4ab79a1ea572"
@@ -113,6 +118,17 @@
       "submethod_secondary": "SUB-15",
       "fingerprint": "55cfb2e21bca4b30",
       "ts": "2026-12-08 13:37:40"
+    },
+    {
+      "run_number": 11,
+      "slot_168": 11,
+      "day": 2,
+      "hour_of_day": 7,
+      "primary_method": "METHOD_STATEFUL_GRAPH_WALKER",
+      "submethod_primary": "SUB-10",
+      "submethod_secondary": "SUB-16",
+      "fingerprint": "1bfd34d923c0c72e",
+      "ts": "2026-12-08 15:01:29"
     }
   ]
 }

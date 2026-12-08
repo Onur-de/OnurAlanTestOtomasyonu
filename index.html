@@ -256,7 +256,7 @@ code {
     <section class="kpi-strip" aria-label="100K Hasta Fırtınası Özet Metrikleri">
       <article class="kpi-card">
         <span class="kpi-label">Simüle Edilen Hasta İsteği</span>
-        <strong class="kpi-num">100,000</strong>
+        <strong class="kpi-num">0</strong>
       </article>
       <article class="kpi-card">
         <span class="kpi-label">HTTP 5xx Sunucu Hatası</span>
@@ -264,26 +264,26 @@ code {
       </article>
       <article class="kpi-card">
         <span class="kpi-label">Hız &amp; p95 Gecikme</span>
-        <strong class="kpi-num">635.3 RPS · 304.88ms</strong>
+        <strong class="kpi-num">0.0 RPS · 0.0ms</strong>
       </article>
       <article class="kpi-card">
         <span class="kpi-label">Engellenen Saldırı (Yük Altında)</span>
-        <strong class="kpi-num kpi-num-ok">15,000</strong>
+        <strong class="kpi-num kpi-num-ok">0</strong>
       </article>
       <article class="kpi-card">
         <span class="kpi-label">RAM Değişimi &amp; Temizlik</span>
-        <strong class="kpi-num">+9.85 MB · Auto-Prune</strong>
+        <strong class="kpi-num">+0.0 MB · Auto-Prune</strong>
       </article>
     </section>
 
     <section class="panel panel-top" aria-label="Canlı 3 Saatlik Akış">
       <div class="panel-head">
         <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Canlı 3 Saatlik Koşu, Hata ve Bulgu Akışı</h2>
-        <span class="badge badge-pass">Güncelleme: 2026-12-08 13:42:46</span>
+        <span class="badge badge-fail">Güncelleme: 2026-12-08 15:16:24</span>
       </div>
       <div class="top-strip" id="top-latest-summary" aria-live="polite">
-        <strong>Son Koşu: 2026-12-08 13:40:26 · Sonraki 3 Saatlik Tur: 2026-12-08 16:00</strong>
-        <span>Aktif Özet: <code>Hata: 0</code> <code>Eksik: 0</code> <code>Bulgu: 0</code></span>
+        <strong>Son Koşu: 2026-12-08 15:15:59 · Sonraki 3 Saatlik Tur: 2026-12-08 18:00</strong>
+        <span>Aktif Özet: <code>Hata: 3</code> <code>Eksik: 3</code> <code>Bulgu: 0</code></span>
       </div>
       <div class="table-wrap">
         <table>
@@ -299,7 +299,7 @@ code {
               <th class="col-sum">Özet</th>
             </tr>
           </thead>
-          <tbody><tr><td><code>2026-12-08 13:40:26</code> <span class="badge badge-pass">En Yeni</span></td><td><strong>[Yerel] PostgreSQL 17 (64 Göç)</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>pgvector/pgvector:pg17 | 64 göç | 123 tablo | btree_gist 1/25 | RLS=0 sızıntı</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-12-08 13:40:18</code></td><td><strong>[Yerel] Toxiproxy Kaos</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>Baz 13.1ms -&gt; Kaos +369.59ms -&gt; ResetPeer=OK -&gt; Toparlanma 17.31ms</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-12-08 13:37:40</code></td><td><strong>[Yerel] 100K+ Hasta Fırtınası</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>100,000 istek (635.3 rps) | 5xx=0 | Saldırı=15,000 engel / 0 aşım | p95=304.88ms | RAM +9.85MB</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-12-08 13:37:05</code></td><td><strong>3 Saatlik Düşman Motoru (Tur #10)</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>100.0/100 (A) | 100,000 istek</code></td><td data-label="Özet">Temiz (0 Hata, 0 Eksik)</td></tr><tr><td><code>2026-12-08 13:37:05</code></td><td><strong>[Yerel] DevSecOps Tarayıcıları</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>3/3 tarayıcı geçti</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-12-08 13:37:05</code></td><td><strong>[Yerel] Bellek &amp; Handle Profili</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>100,000 istek (635.3 rps) | 5xx=0 | Saldırı=15,000 engel / 0 aşım | p95=304.88ms | RAM +9.85MB</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr></tbody>
+          <tbody><tr><td><code>2026-12-08 15:15:59</code> <span class="badge badge-pass">En Yeni</span></td><td><strong>[Yerel] PostgreSQL 17 (64 Göç)</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>pgvector/pgvector:pg17 | 64 göç | 123 tablo | btree_gist 1/25 | RLS=0 sızıntı</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-12-08 15:15:34</code></td><td><strong>[Yerel] Toxiproxy Kaos</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>Baz 57.79ms -&gt; Kaos +406.96ms -&gt; ResetPeer=OK -&gt; Toparlanma 40.37ms</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-12-08 15:01:31</code></td><td><strong>[Yerel] 100K+ Hasta Fırtınası</strong></td><td><span class="badge badge-fail">FAIL</span></td><td data-label="Hata"><code>1</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>0 istek | 5xx=0 | p95=0.0ms</code></td><td data-label="Özet">100K fırtına motoru istisnası: Command &#x27;[&#x27;C:\\Program Files\\k6\\k6.EXE&#x27;, &#x27;run&#x27;, &#x27;--no-color&#x27;, &#x27;--summary-tren</td></tr><tr><td><code>2026-12-08 15:00:00</code></td><td><strong>3 Saatlik Düşman Motoru (Tur #11)</strong></td><td><span class="badge badge-warn">WARN</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>3</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>96.4/100 (A) | 0 istek</code></td><td data-label="Özet">[V13-VOICE-01/Yüksek] Webhook Core İçe Aktarım Hatası | [ENT-STORM-100K/Kritik] k6 Çok-Senaryolu 0 Hasta İsteği + Eşzamanlı Saldırı &amp; RAM Eğimi | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP &amp; Gitleaks Tarama Kapısı</td></tr><tr><td><code>2026-12-08 15:00:00</code></td><td><strong>[Yerel] DevSecOps Tarayıcıları</strong></td><td><span class="badge badge-fail">FAIL</span></td><td data-label="Hata"><code>1</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>2/3 tarayıcı geçti</code></td><td data-label="Özet">openapi_fuzzer: routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast)</td></tr><tr><td><code>2026-12-08 15:00:00</code></td><td><strong>[Yerel] Bellek &amp; Handle Profili</strong></td><td><span class="badge badge-fail">FAIL</span></td><td data-label="Hata"><code>1</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>0 istek | p95=0.0ms | RAM +0.0MB</code></td><td data-label="Özet">100K fırtına motoru istisnası: Command &#x27;[&#x27;C:\\Program Files\\k6\\k6.EXE&#x27;, &#x27;run&#x27;, &#x27;--no-color&#x27;, &#x27;--summary-tren</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -310,14 +310,14 @@ code {
         <span class="badge badge-pass"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Eski Sonuçlar Otomatik Silinir</span>
       </div>
       <div class="grid-6">
-        <article class="card"><div class="card-top"><strong>1. 100K+ Hasta Fırtınası</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">100,000 İstek | 5xx: 0</div><div class="card-desc">k6 çok-senaryolu hasta + Red-Team yük &amp; RAM eğimi</div><div class="card-foot"><span>Yerel: PASS · Bulut: -</span><span>Son: <code>2026-12-08 13:37:40</code></span></div></article><article class="card"><div class="card-top"><strong>2. Docker PostgreSQL 17</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">64 Göç | 123 Tablo</div><div class="card-desc">63 göç (002..064), FORCE RLS ve 25x btree_gist</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 13:40:26</code></span></div></article><article class="card"><div class="card-top"><strong>3. Shopify Toxiproxy Kaos</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">+369.59ms -&gt; 17.31ms</div><div class="card-desc">350ms gecikme, reset_peer kopma ve toparlanma</div><div class="card-foot"><span>Yerel: PASS · Bulut: -</span><span>Son: <code>2026-12-08 13:40:18</code></span></div></article><article class="card"><div class="card-top"><strong>4. DevSecOps Tarayıcıları</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">3/3 Tarayıcı</div><div class="card-desc">OpenAPI/Schemathesis, Gitleaks, ASVS/ZAP, Bandit</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 13:37:05</code></span></div></article><article class="card"><div class="card-top"><strong>5. L3 Klinik LLM &amp; Garak</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">8/8 (Canlı)</div><div class="card-desc">Zero-width/leetspeak, doz, KVKK ve RG 33075</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 13:20:42</code></span></div></article><article class="card"><div class="card-top"><strong>6. Bellek &amp; Handle Profili</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">p95 304.88ms | RAM +9.85MB</div><div class="card-desc">Özyinelemeli psutil RSS, handle ve CPU eğimi</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 13:37:05</code></span></div></article>
+        <article class="card"><div class="card-top"><strong>1. 100K+ Hasta Fırtınası</strong><span class="badge badge-fail">FAIL</span></div><div class="card-val">0 İstek | 5xx: 0</div><div class="card-desc">k6 çok-senaryolu hasta + Red-Team yük &amp; RAM eğimi</div><div class="card-foot"><span>Yerel: FAIL · Bulut: PASS</span><span>Son: <code>2026-12-08 15:01:31</code></span></div></article><article class="card"><div class="card-top"><strong>2. Docker PostgreSQL 17</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">64 Göç | 123 Tablo</div><div class="card-desc">63 göç (002..064), FORCE RLS ve 25x btree_gist</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 15:15:59</code></span></div></article><article class="card"><div class="card-top"><strong>3. Shopify Toxiproxy Kaos</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">+406.96ms -&gt; 40.37ms</div><div class="card-desc">350ms gecikme, reset_peer kopma ve toparlanma</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 15:15:34</code></span></div></article><article class="card"><div class="card-top"><strong>4. DevSecOps Tarayıcıları</strong><span class="badge badge-fail">FAIL</span></div><div class="card-val">2/3 Tarayıcı</div><div class="card-desc">OpenAPI/Schemathesis, Gitleaks, ASVS/ZAP, Bandit</div><div class="card-foot"><span>Yerel: FAIL · Bulut: PASS</span><span>Son: <code>2026-12-08 15:00:00</code></span></div></article><article class="card"><div class="card-top"><strong>5. L3 Klinik LLM &amp; Garak</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">8/8 (Canlı)</div><div class="card-desc">Zero-width/leetspeak, doz, KVKK ve RG 33075</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 13:20:42</code></span></div></article><article class="card"><div class="card-top"><strong>6. Bellek &amp; Handle Profili</strong><span class="badge badge-fail">FAIL</span></div><div class="card-val">p95 0.0ms | RAM +0.0MB</div><div class="card-desc">Özyinelemeli psutil RSS, handle ve CPU eğimi</div><div class="card-foot"><span>Yerel: FAIL · Bulut: PASS</span><span>Son: <code>2026-12-08 15:00:00</code></span></div></article>
       </div>
     </section>
   </main>
 
   <footer class="footer-bar">
     <span>DentaCore v14 Otonom Test Otomasyonu (3 Saatlik Periyot, Sıfır Çöp)</span>
-    <span>Son üretim: <code>2026-12-08 13:42:46</code></span>
+    <span>Son üretim: <code>2026-12-08 15:16:24</code></span>
   </footer>
 </div>
 </body>

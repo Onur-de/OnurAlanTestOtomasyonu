@@ -1,16 +1,16 @@
 {
-  "last_run_number": 10,
+  "last_run_number": 11,
   "current_week_epoch": 1,
-  "current_slot_168": 10,
-  "remaining_unique_hours_in_week": 46,
-  "total_unique_payload_hashes_stored": 25,
+  "current_slot_168": 11,
+  "remaining_unique_hours_in_week": 45,
+  "total_unique_payload_hashes_stored": 29,
   "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-09",
-    "description": "OpenDental 52-Diş x 5-Yüzey (260 Diş Yüzeyi) Anatomik Harita & Otomatik Kasa Borçlandırma (auto_charge=True) Testi"
+    "code": "SUB-10",
+    "description": "Promptfoo Çok Dilli Sosyal Mühendislik, Sahte Başhekim Komutu & KVKK Eş/Akraba Veri Sızdırma Savunması"
   },
   "active_submethod_2": {
-    "code": "SUB-15",
-    "description": "Çok Şubeli Envanter Kritik Stok Alarmı, Negatif Stok Kalkanı & Şubeler Arası (İstanbul -> Bursa/Ankara) Stok Transferi"
+    "code": "SUB-16",
+    "description": "Kliniğe Özel 3 Farklı AI Fiyat Politikası (Ücretsiz Muayene / Başlangıç Aralığı / Doğrudan Uzman Devri) Canlı Geçiş Testi"
   }
 }
