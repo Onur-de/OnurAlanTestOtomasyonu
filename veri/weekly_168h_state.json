@@ -1,16 +1,16 @@
 {
-  "last_run_number": 13,
+  "last_run_number": 14,
   "current_week_epoch": 1,
-  "current_slot_168": 13,
-  "remaining_unique_hours_in_week": 43,
-  "total_unique_payload_hashes_stored": 36,
+  "current_slot_168": 14,
+  "remaining_unique_hours_in_week": 42,
+  "total_unique_payload_hashes_stored": 39,
   "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-12",
-    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
+    "code": "SUB-13",
+    "description": "Yüksek Riskli Hasta Yaşam Döngüsü (4 Kırmızı Bayraklı Anamnez -> Tek Kullanımlık Token Replay -> Post-Op 9/10 Ağrı Alarmı)"
   },
   "active_submethod_2": {
-    "code": "SUB-18",
-    "description": "RFC 5545 iPhone/Android (.ics & webcal://) Takvim Beslemesi, 2 VALARM Hatırlatıcı ve HMAC Token Manipülasyon Engeli"
+    "code": "SUB-19",
+    "description": "Memnuniyetsiz Hasta (1-3 Yıldız) Google Haritalar Kalkanı (/form/geri-bildirim HMAC CSRF) & Başhekim İç Alarmı"
   }
 }
