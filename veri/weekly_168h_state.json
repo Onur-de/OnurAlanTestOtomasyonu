@@ -1,16 +1,16 @@
 {
-  "last_run_number": 12,
+  "last_run_number": 13,
   "current_week_epoch": 1,
-  "current_slot_168": 12,
-  "remaining_unique_hours_in_week": 44,
-  "total_unique_payload_hashes_stored": 33,
+  "current_slot_168": 13,
+  "remaining_unique_hours_in_week": 43,
+  "total_unique_payload_hashes_stored": 36,
   "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-11",
-    "description": "PayloadsAllTheThings Poliglot SQLi, Path Traversal (..%2f), SSTI ({{7*7}}) ve XSS/DOM Enjeksiyon Taraması"
+    "code": "SUB-12",
+    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
   },
   "active_submethod_2": {
-    "code": "SUB-17",
-    "description": "WhatsApp & Instagram Webhook HMAC-SHA256 İmza Doğrulama, Sahte İmza Reddi (HTTP 401) ve Mükerrer Mesaj (Idempotency) Testi"
+    "code": "SUB-18",
+    "description": "RFC 5545 iPhone/Android (.ics & webcal://) Takvim Beslemesi, 2 VALARM Hatırlatıcı ve HMAC Token Manipülasyon Engeli"
   }
 }

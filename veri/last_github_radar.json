@@ -1,7 +1,35 @@
 {
   "api_status": "LIVE_GITHUB_API",
-  "live_query": "document integrity verification playwright static html audit",
-  "live_hits": [],
+  "live_query": "schemathesis OR hypothesis property based testing python",
+  "live_hits": [
+    {
+      "full_name": "HypothesisWorks/hypothesis",
+      "html_url": "https://github.com/HypothesisWorks/hypothesis",
+      "stargazers_count": 9437,
+      "language": "Python",
+      "description": "The property-based testing library for Python",
+      "updated_at": "2026-12-08",
+      "query_used": "schemathesis OR hypothesis property based testing python"
+    },
+    {
+      "full_name": "KalyanM45/End-to-End-Airbnb-Price-Prediction",
+      "html_url": "https://github.com/KalyanM45/End-to-End-Airbnb-Price-Prediction",
+      "stargazers_count": 81,
+      "language": "Jupyter Notebook",
+      "description": "The purpose of this project is to predict the price of Airbnb rentals based on various features of the properties listed on the platform. The code in this repository is written in ",
+      "updated_at": "2026-12-06",
+      "query_used": "schemathesis OR hypothesis property based testing python"
+    },
+    {
+      "full_name": "nanofuzz/nanofuzz",
+      "html_url": "https://github.com/nanofuzz/nanofuzz",
+      "stargazers_count": 55,
+      "language": "TypeScript",
+      "description": "NaNofuzz is a fast and easy-to-use automatic test suite generator for TypeScript, Python, Rust, Go, and Java that runs inside VS Code and supports fuzz, example, and property-based",
+      "updated_at": "2026-12-07",
+      "query_used": "schemathesis OR hypothesis property based testing python"
+    }
+  ],
   "recommendations": [
     {
       "gap_id": "GAP-WA-NLP",
