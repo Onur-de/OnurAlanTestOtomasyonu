@@ -1,46 +1,44 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-08 15:16:24`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-08 18:31:57`, silinen eski öğe: `16`, geri kazanılan alan: `564.6 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-08 15:00:00` | **Tur #11** | **96.4/100 (A)** | **0** (`0x5xx`) | **3** | [V13-VOICE-01/Yüksek] Webhook Core İçe Aktarım Hatası; [ENT-STORM-100K/Kritik] k6 Çok-Senaryolu 0 Hasta İsteği + Eşzamanlı Saldırı & RAM Eğimi; [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathe |
+| `2026-12-08 18:21:24` | **Tur #12** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #11 : `RUN-20261208-150000-T11` (2026-12-08 15:00:00)
+## 3 SAATLİK DENETİM TURU #12 : `RUN-20261208-182124-T12` (2026-12-08 18:21:24)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`0`** (`0.0 RPS`, `80 VU`, süre `842.26 sn`)
-- **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`0`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=0.0ms` · `p90=0.0ms` · `p95=0.0ms` · `p99=0.0ms` · `TTFB p95=0.0ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `0.0 -> 0.0 MB` (Fark `+0.0 MB`, Eğim `0.0 MB/dk`) · Handle `0 -> 0` · CPU Tepe `%0.0`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 57.79ms -> Kaos +406.96ms -> ResetPeer=OK -> Toparlanma 40.37ms)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`192.2 RPS`, `80 VU`, süre `521.94 sn`)
+- **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
+- **Gecikme Dağılımı:** `p50=243.86ms` · `p90=691.43ms` · `p95=949.55ms` · `p99=1249.37ms` · `TTFB p95=941.1ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `135.26 -> 145.14 MB` (Fark `+9.88 MB`, Eğim `0.36 MB/dk`) · Handle `308 -> 261` · CPU Tepe `%4.1`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 34.04ms -> Kaos +393.54ms -> ResetPeer=OK -> Toparlanma 56.54ms)
 
-### 2. Genel Karne (`96.4 / 100` — `A`)
-- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `-3.6 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `45` senaryo (`42` tam geçiş, `3` bulgu)
+### 2. Genel Karne (`100.0 / 100` — `A`)
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+3.6 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `45` senaryo (`45` tam geçiş, `0` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
-| **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`88.6`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
-| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`92.1`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
+| **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
+| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`100.0`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
 | **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`100.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
 | **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`100.0`** | Niyet: `100.0` · Tıbbi: `100.0` · 16 Dil: `100.0` · Hafıza: `100.0` · Typo: `100.0` · KVKK: `100.0` |
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`3` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`0` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `V13-VOICE-01` | **Yüksek** | Red-Team Güvenlik | Webhook Core İçe Aktarım Hatası | `-` | cannot import name 'webhook_core' from 'app' (C:\Users\onura\AppData\Local\Temp\dentacore_adversarial_sandbox\ephemeral_sandbox\api\app\__init__.py) | - |
-| `ENT-STORM-100K` | **Kritik** | Eşzamanlılık & Yarış | k6 Çok-Senaryolu 0 Hasta İsteği + Eşzamanlı Saldırı & RAM Eğimi | `test otomasyonu/motor/massive_patient_storm.py` | reqs=0, 5xx=0 | 100K fırtına motoru istisnası: Command '['C:\\Program Files\\k6\\k6.EXE', 'run', '--no-color', '--summary-trend-stats=avg,min,med,p(90),p(95),p(99),max', '--summary-export', 'C:\\Users\\onura\\AppData\\Local\\Temp\\dc_storm100k_f2cc2wue\\storm_summary.json', 'C:\\Users\\onura\\AppData\\Local\\Temp\\dc_storm100k_f2cc2wue\\storm_100k.js']' timed out after 840 seconds |
-| `ENT-DEVSEC-01` | **Yüksek** | Red-Team Güvenlik | OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı | `test otomasyonu/motor/devsecops_local_scanners.py` | OpenAPI=routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast) | ASVS/ZAP=missing_asvs=[], zap=OFF(ci_fast) (high=0, med=0) | Gitleaks=exit=0, findings=0 (ghcr.io/gitleaks/gitleaks:v8.30.1) | - |
+| `-` | - | Tüm Alanlar | Kusur bulunamadı | - | Tüm kontroller geçti | - |
 
 ---
 
@@ -54,7 +52,7 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: appointment scheduling working hours buffer icalendar python`):**
+**Canlı GitHub API Keşifleri (`Sorgu: document integrity verification playwright static html audit`):**
 - Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |

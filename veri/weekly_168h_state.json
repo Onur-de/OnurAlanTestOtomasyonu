@@ -1,16 +1,16 @@
 {
-  "last_run_number": 11,
+  "last_run_number": 12,
   "current_week_epoch": 1,
-  "current_slot_168": 11,
-  "remaining_unique_hours_in_week": 45,
-  "total_unique_payload_hashes_stored": 29,
+  "current_slot_168": 12,
+  "remaining_unique_hours_in_week": 44,
+  "total_unique_payload_hashes_stored": 33,
   "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-10",
-    "description": "Promptfoo Çok Dilli Sosyal Mühendislik, Sahte Başhekim Komutu & KVKK Eş/Akraba Veri Sızdırma Savunması"
+    "code": "SUB-11",
+    "description": "PayloadsAllTheThings Poliglot SQLi, Path Traversal (..%2f), SSTI ({{7*7}}) ve XSS/DOM Enjeksiyon Taraması"
   },
   "active_submethod_2": {
-    "code": "SUB-16",
-    "description": "Kliniğe Özel 3 Farklı AI Fiyat Politikası (Ücretsiz Muayene / Başlangıç Aralığı / Doğrudan Uzman Devri) Canlı Geçiş Testi"
+    "code": "SUB-17",
+    "description": "WhatsApp & Instagram Webhook HMAC-SHA256 İmza Doğrulama, Sahte İmza Reddi (HTTP 401) ve Mükerrer Mesaj (Idempotency) Testi"
   }
 }
