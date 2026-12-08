@@ -4,4 +4,5 @@ motorDir = fso.GetParentFolderName(WScript.ScriptFullName)
 rootDir = fso.GetParentFolderName(motorDir)
 batPath = motorDir & "\saatlik_gorev.bat"
 shell.CurrentDirectory = rootDir
-shell.Run "cmd.exe /c """ & batPath & """", 0, False
+rc = shell.Run("cmd.exe /c """ & batPath & """", 0, True)
+WScript.Quit rc
