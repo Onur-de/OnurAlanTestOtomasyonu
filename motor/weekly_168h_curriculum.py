@@ -188,33 +188,33 @@ def register_unique_payload(vault: dict[str, Any], category: str, payload_str: s
 
 def get_168h_slot_plan(run_number: int) -> dict[str, Any]:
     """
-    1..168 arasındaki saatlik dilimi (Gün 1..7, Saat 1..24) hesaplar.
-    Her saat hem Günlük Ana Disiplini hem de 24 Saatlik Alt-Yöntemi (Sub-Method) birleştirerek
-    168 saat boyunca (1 tam hafta) asla aynı kombinasyonu tekrarlamaz.
+    3 saatlik periyotla 1 tam haftalık 56 dilimi (7 Gün x 8 dilim = 56 x 3 saat = 168 saat) hesaplar.
+    Her 3 saatlik dilimde farklı Günlük Ana Disiplin + 24 Alt-Yöntem kombinasyonu üretir.
     """
-    slot_168 = ((max(1, run_number) - 1) % 168) + 1  # 1..168
-    week_epoch = ((max(1, run_number) - 1) // 168) + 1
-    day_idx = (slot_168 - 1) // 24                   # 0..6 (Gün 1..7)
-    hour_of_day = ((slot_168 - 1) % 24) + 1          # 1..24
+    slot_56 = ((max(1, run_number) - 1) % 56) + 1    # 1..56 (her biri 3 saat)
+    week_epoch = ((max(1, run_number) - 1) // 56) + 1
+    day_idx = (slot_56 - 1) // 8                     # 0..6 (Gün 1..7)
+    slot_in_day = ((slot_56 - 1) % 8) + 1            # 1..8 (günde 8 x 3s = 24 saat)
+    hour_of_day = ((slot_in_day - 1) * 3) + 1
 
-    # 24 alt yöntemi her gün asal adım (step=7) ile kaydırarak 168 saatin her birinde farklı sıralama ve birleşim üret
-    sub_idx = ((day_idx * 7) + (hour_of_day - 1)) % 24
+    # 24 alt yöntemi asal adım (step=7) ile kaydırarak 56 dilimin tamamında benzersiz yöntem çifti üret
+    sub_idx = ((day_idx * 7) + (slot_in_day - 1)) % 24
     sub_code, sub_desc = HOURLY_SUBMETHODS_24[sub_idx]
-    # İkincil destekleyici yöntem (aynı saatte iki farklı metodoloji çaprazlanır -> 24 x 23 = 552 benzersiz yöntem çifti!)
     sub2_idx = (sub_idx + 5 + day_idx) % 24
     sub2_code, sub2_desc = HOURLY_SUBMETHODS_24[sub2_idx]
 
     day_info = DAY_DISCIPLINES[day_idx]
     q_list = day_info["github_queries"]
-    gh_query = q_list[(hour_of_day - 1) % len(q_list)]
+    gh_query = q_list[(slot_in_day - 1) % len(q_list)]
 
-    seed_material = f"W{week_epoch}-S{slot_168:03d}-D{day_info['day']}-H{hour_of_day:02d}-{sub_code}-{sub2_code}"
+    seed_material = f"W{week_epoch}-S56_{slot_56:02d}-D{day_info['day']}-H{hour_of_day:02d}-{sub_code}-{sub2_code}"
     slot_hash = hashlib.sha256(seed_material.encode("utf-8")).hexdigest()[:16]
 
     return {
         "week_epoch": week_epoch,
-        "slot_168": slot_168,
-        "remaining_in_week": 168 - slot_168,
+        "slot_56": slot_56,
+        "slot_168": slot_56,
+        "remaining_in_week": 56 - slot_56,
         "day_number": day_info["day"],
         "hour_of_day": hour_of_day,
         "day_title": day_info["title"],
@@ -989,7 +989,7 @@ def execute_hourly_distinct_methodology_suite(
     avail_day = (now_dt + timedelta(days=5))
     while avail_day.weekday() >= 5:
         avail_day += timedelta(days=1)
-    r_avail = c_owner.get("/app/api/appointments/available", params={"date": avail_day.strftime("%Y-%m-%d"), "duration_min": 30})
+    r_avail = c_owner.get("/app/api/appointments/available", params={"date": avail_day.strftime("%Y-%m-%d"), "duration": 30})
     r_all_ics = c_owner.get("/app/api/calendar/all.ics")
     r_cal_old = c_owner.get("/app/api/calendar-links")
     old_ics_path = r_cal_old.json().get("ics_url", "").replace(str(c_owner.base_url), "") if r_cal_old.status_code == 200 else ""
@@ -1040,6 +1040,23 @@ def execute_hourly_distinct_methodology_suite(
             full96_tested += 1
             if r_aview.status_code != 200 or "Anamnez" not in r_aview.text:
                 full96_failures.append(f"/view/anamnez/{first_view_path} HTTP {r_aview.status_code}")
+        su_payload: dict[str, Any] = {"password": accounts["hq_owner"]["password"]}
+        if accounts["hq_owner"].get("totp_secret"):
+            import base64
+            import hmac
+            import struct
+            import time
+            _s = str(accounts["hq_owner"]["totp_secret"]).strip().upper().replace(" ", "")
+            _s += "=" * (-len(_s) % 8)
+            _cur = int(time.time() // 30)
+            _nxt = max(_cur, int(accounts["hq_owner"].get("_last_totp_step", _cur - 1)) + 1)
+            if _nxt > _cur + 1:
+                time.sleep(max(1.0, (_nxt - 1) * 30 - time.time() + 0.5))
+            accounts["hq_owner"]["_last_totp_step"] = _nxt
+            _dig = hmac.new(base64.b32decode(_s, casefold=True), struct.pack(">Q", _nxt), hashlib.sha1).digest()
+            _off = _dig[-1] & 0x0F
+            su_payload["totp"] = f"{(struct.unpack('>I', _dig[_off : _off + 4])[0] & 0x7FFFFFFF) % 1_000_000:06d}"
+        c_owner.post("/auth/step-up", headers=h_owner, json=su_payload)
         r_kexp = c_owner.get(f"/app/api/patients/{k_pid}/export")
         r_krev = c_owner.post(f"/app/api/patients/{k_pid}/consents/revoke", headers=h_owner, json={"kind": "yurt_disi_aktarim"})
         r_kanon = c_owner.post(f"/app/api/patients/{k_pid}/anonymize", headers=h_owner)

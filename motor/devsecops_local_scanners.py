@@ -168,7 +168,7 @@ def run_openapi_schema_fuzzer(
     paths = schema.get("paths") or {}
     with httpx.Client(timeout=6.0, headers=hdrs) as cli:
         for route, ops in paths.items():
-            if any(skip in route for skip in ("/auth/logout", "/sessions/revoke", "/permissions", "/active")):
+            if any(skip in route for skip in ("/auth/logout", "/auth/password", "/sessions/revoke", "/permissions", "/active", "/backup/restore-test", "/anonymize")):
                 continue
             concrete_route = route
             for seg in ("{id}", "{pid}", "{aid}", "{sid}", "{cid}", "{iid}", "{wid}", "{oid}", "{pay_id}", "{eid}"):
@@ -181,7 +181,7 @@ def run_openapi_schema_fuzzer(
                 .replace("{kind}", "charges")
             )
             concrete_route = re.sub(r"\{[^}]+\}", "999999", concrete_route)
-            for method in ("get", "post", "patch", "delete"):
+            for method in ("get", "post", "put", "patch", "delete"):
                 if method not in ops:
                     continue
                 res["routes_fuzzed"] += 1
@@ -189,8 +189,13 @@ def run_openapi_schema_fuzzer(
                 for pl in cases:
                     st = 0
                     try:
-                        resp = cli.request(method.upper(), f"{base_url}{concrete_route}", json=pl)
-                        st = resp.status_code
+                        if method == "get" and concrete_route.endswith("/stream"):
+                            # SSE (Server-Sent Events) streams stay open indefinitely; verify headers cleanly
+                            with cli.stream("GET", f"{base_url}{concrete_route}") as resp:
+                                st = resp.status_code
+                        else:
+                            resp = cli.request(method.upper(), f"{base_url}{concrete_route}", json=pl)
+                            st = resp.status_code
                     except Exception as exc:
                         st = 599
                         res["http_5xx_errors"].append(f"{method.upper()} {concrete_route} -> EXC {exc}")
@@ -215,6 +220,9 @@ def run_openapi_schema_fuzzer(
             "--checks", "not_a_server_error",
             "--max-examples", str(max_examples),
             "--workers", "2",
+            "--exclude-path", "/auth/logout",
+            "--exclude-path", "/auth/sessions/revoke-all",
+            "--exclude-path", "/app/api/backup/restore-test",
         ]
         for hk, hv in hdrs.items():
             cmd.extend(["--header", f"{hk}: {hv}"])
@@ -325,14 +333,15 @@ def run_asvs_and_zap_audit(base_url: str, run_docker_zap: bool = False, timeout:
 
 def run_sast_ruff_bandit(target_dir: Path, ruff_config: Path | None = None) -> dict[str, Any]:
     t0 = time.perf_counter()
-    ruff_cmd = [sys.executable, "-m", "ruff", "check", "--select", "S,B,F"]
     if ruff_config and ruff_config.is_file():
         ruff_cmd = [sys.executable, "-m", "ruff", "check", "--config", str(ruff_config)]
-    ruff_cmd.extend(["--exclude", "tests,node_modules,backups,backup,__pycache__,ephemeral_sandbox", str(target_dir)])
-    rp = subprocess.run(ruff_cmd, capture_output=True, text=True, timeout=60)  # noqa: S603
+    else:
+        ruff_cmd = [sys.executable, "-m", "ruff", "check", "--select", "S,B,F", "--ignore", "B008"]
+    ruff_cmd.extend(["--exclude", "tests,node_modules,backups,backup,.venv,.git,__pycache__,ephemeral_sandbox", str(target_dir)])
+    rp = subprocess.run(ruff_cmd, cwd=str(target_dir), capture_output=True, text=True, timeout=60)  # noqa: S603
 
     bp = subprocess.run(  # noqa: S603
-        [sys.executable, "-m", "bandit", "-r", str(target_dir), "-x", "tests,ephemeral_sandbox,__pycache__", "-ll", "-ii", "-q", "-f", "json"],
+        [sys.executable, "-m", "bandit", "-r", str(target_dir), "-x", "tests,node_modules,backups,backup,.venv,.git,ephemeral_sandbox,__pycache__", "-ll", "-ii", "-q", "-f", "json"],
         capture_output=True,
         text=True,
         timeout=60,

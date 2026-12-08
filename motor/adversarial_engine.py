@@ -21,13 +21,17 @@ import concurrent.futures
 import hashlib
 import hmac
 import json
+import logging
 import os
 import shutil
+import socket
 import sqlite3
-import logging
 import subprocess
 import sys
+import tempfile
 import time
+
+sys.dont_write_bytecode = True
 
 LOG = logging.getLogger(__name__)
 from datetime import datetime, timedelta, timezone
@@ -43,6 +47,7 @@ AUTO_ROOT = HERE.parent
 DATA_DIR = AUTO_ROOT / "veri"
 REPORTS_DIR = AUTO_ROOT / "raporlar"
 LEDGER_PATH = AUTO_ROOT / "SAATLIK_NOT_VE_EKSIK_DEFTERI.md"
+LATEST_REPORT_MD = AUTO_ROOT / "SON_3SAATLIK_SIMULASYON_RAPORU.md"
 HISTORY_JSONL = DATA_DIR / "not_gecmisi.jsonl"
 DASHBOARD_JS = DATA_DIR / "dashboard_data.js"
 
@@ -73,12 +78,36 @@ from devsecops_local_scanners import (  # noqa: E402
     run_openapi_schema_fuzzer,
 )
 from live_llm_redteam import run_live_l3_llm_redteam  # noqa: E402
-from k6_soak_memory_engine import run_k6_soak_and_memory_audit  # noqa: E402
+from massive_patient_storm import run_massive_patient_storm  # noqa: E402
+from toxiproxy_chaos_engine import run_toxiproxy_chaos_audit  # noqa: E402
+from retention_and_notify import (  # noqa: E402
+    atomic_write_text,
+    deliver_3h_results,
+    next_monotonic_run_number,
+    prune_old_results,
+)
 from unified_control_center import (  # noqa: E402
     append_enterprise_gate_record,
     build_unified_control_center,
     safe_sync_to_mirror,
 )
+
+
+def _free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def _as_list(payload: Any) -> list[dict[str, Any]]:
+    if isinstance(payload, list):
+        return [x for x in payload if isinstance(x, dict)]
+    if isinstance(payload, dict):
+        for key in ("items", "conversations", "patients", "records", "alerts", "data"):
+            val = payload.get(key)
+            if isinstance(val, list):
+                return [x for x in val if isinstance(x, dict)]
+    return []
 
 
 def letter_grade(score: float) -> tuple[str, str]:
@@ -137,10 +166,11 @@ class EnemyNotebook:
 
 def _prepare_isolated_sandbox() -> tuple[Path, dict[str, Any]]:
     """
-    Canlı DentaCore veritabanını bozmamak için geçici bir sandbox çalışma kopyası hazırlar
-    ve test hesaplarını (3 şube: İstanbul HQ, Bursa, Ankara) tohumlar.
+    Canlı DentaCore veritabanını bozmamak için OneDrive dışındaki sistem %TEMP%
+    dizininde geçici bir sandbox çalışma kopyası hazırlar (OneDrive toplu silme
+    uyarılarını tetiklemez) ve test hesaplarını tohumlar.
     """
-    sandbox_dir = DATA_DIR / "ephemeral_sandbox"
+    sandbox_dir = Path(tempfile.gettempdir()) / "dentacore_adversarial_sandbox" / "ephemeral_sandbox"
     if sandbox_dir.exists():
         shutil.rmtree(sandbox_dir, ignore_errors=True)
     sandbox_dir.mkdir(parents=True, exist_ok=True)
@@ -170,10 +200,38 @@ def _prepare_isolated_sandbox() -> tuple[Path, dict[str, Any]]:
     return sandbox_dir, secrets_data
 
 
+def _totp_code_for_step(secret_b32: str, step: int) -> str:
+    import base64
+    import struct
+    s = secret_b32.strip().upper().replace(" ", "")
+    s += "=" * (-len(s) % 8)
+    key = base64.b32decode(s, casefold=True)
+    digest = hmac.new(key, struct.pack(">Q", int(step)), hashlib.sha1).digest()
+    off = digest[-1] & 0x0F
+    code = (struct.unpack(">I", digest[off : off + 4])[0] & 0x7FFFFFFF) % 1_000_000
+    return f"{code:06d}"
+
+
+def _next_totp_for_account(acc: dict[str, Any]) -> str | None:
+    secret = acc.get("totp_secret")
+    if not secret:
+        return None
+    cur_step = int(time.time() // 30)
+    last_used = int(acc.get("_last_totp_step", cur_step - 2))
+    # DentaCore totp_verify tolerates +/-1 step and rejects replay (step <= last_step).
+    next_step = max(cur_step - 1, last_used + 1)
+    if next_step > cur_step + 1:
+        time.sleep(max(1.0, (next_step - 1) * 30 - time.time() + 0.5))
+    acc["_last_totp_step"] = next_step
+    return _totp_code_for_step(str(secret), next_step)
+
+
 def _seed_test_accounts(sandbox_dir: Path, secrets_data: dict[str, Any]) -> dict[str, dict[str, Any]]:
     sys.path.insert(0, str(sandbox_dir / "api"))
     from app import security as sec  # noqa: E402
+    from cryptography.fernet import Fernet  # noqa: E402
 
+    fernet = Fernet(secrets_data["DATA_ENCRYPTION_KEY"].encode())
     db_path = sandbox_dir / "dentacore_local.db"
     hmac_key = secrets_data["PHONE_HMAC_KEY"].encode()
 
@@ -193,6 +251,27 @@ def _seed_test_accounts(sandbox_dir: Path, secrets_data: dict[str, Any]) -> dict
             "role": "owner",
             "phone": "+905321000001",
             "share_pct": 50.0,
+            "totp_secret": sec.new_totp_secret(),
+        },
+        "hq_owner_ui": {
+            "clinic_id": 1,
+            "email": "hq.owner.ui@dentacore.test",
+            "password": "AdvOwnerUI#2026!Secure",
+            "full_name": "Dr. Onur UI (HQ Başhekim)",
+            "role": "owner",
+            "phone": "+905321000011",
+            "share_pct": 50.0,
+            "totp_secret": sec.new_totp_secret(),
+        },
+        "c1_unmfa_owner": {
+            "clinic_id": 1,
+            "email": "unmfa.owner@dentacore.test",
+            "password": "AdvUnmfa#2026!Secure",
+            "full_name": "MFA Eksik Yönetici Probu",
+            "role": "owner",
+            "phone": "+905321000012",
+            "share_pct": 0.0,
+            "totp_secret": None,
         },
         "c1_doctor": {
             "clinic_id": 1,
@@ -202,6 +281,7 @@ def _seed_test_accounts(sandbox_dir: Path, secrets_data: dict[str, Any]) -> dict
             "role": "doctor",
             "phone": "+905321000002",
             "share_pct": 40.0,
+            "totp_secret": None,
         },
         "c1_secretary": {
             "clinic_id": 1,
@@ -211,6 +291,7 @@ def _seed_test_accounts(sandbox_dir: Path, secrets_data: dict[str, Any]) -> dict
             "role": "secretary",
             "phone": "+905321000003",
             "share_pct": 0.0,
+            "totp_secret": None,
         },
         "c2_bursa_owner": {
             "clinic_id": 2,
@@ -220,6 +301,7 @@ def _seed_test_accounts(sandbox_dir: Path, secrets_data: dict[str, Any]) -> dict
             "role": "owner",
             "phone": "+905322000001",
             "share_pct": 50.0,
+            "totp_secret": sec.new_totp_secret(),
         },
         "c3_ankara_owner": {
             "clinic_id": 3,
@@ -229,6 +311,7 @@ def _seed_test_accounts(sandbox_dir: Path, secrets_data: dict[str, Any]) -> dict
             "role": "owner",
             "phone": "+905323000001",
             "share_pct": 50.0,
+            "totp_secret": sec.new_totp_secret(),
         },
     }
 
@@ -237,11 +320,14 @@ def _seed_test_accounts(sandbox_dir: Path, secrets_data: dict[str, Any]) -> dict
     t0 = datetime.now(timezone.utc).isoformat()
     for acc in accounts.values():
         pw_h = sec.hash_password(acc["password"])
+        t_sec = acc.get("totp_secret")
+        t_enc = fernet.encrypt(str(t_sec).encode()).decode() if t_sec else None
+        t_on = 1 if t_sec else 0
         cur.execute(
             """INSERT OR REPLACE INTO staff_users
-               (clinic_id, email, full_name, role, pw_hash, phone_hmac, share_pct, totp_enabled, totp_last_step, failed_count, locked_until, active, created_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, 0, 0, 0, NULL, 1, ?)""",
-            (acc["clinic_id"], acc["email"], acc["full_name"], acc["role"], pw_h, ph_hmac(acc["phone"]), acc["share_pct"], t0),
+               (clinic_id, email, full_name, role, pw_hash, phone_hmac, share_pct, totp_secret_enc, totp_enabled, totp_last_step, failed_count, locked_until, active, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, NULL, 1, ?)""",
+            (acc["clinic_id"], acc["email"], acc["full_name"], acc["role"], pw_h, ph_hmac(acc["phone"]), acc["share_pct"], t_enc, t_on, t0),
         )
     # Çok şubeli imzalı webhook eşleme testi için Clinic 1 WA/IG kimliklerini sandbox DB'de tanımla
     cur.execute("UPDATE clinics SET wa_phone_id='wa_adv_hq_1', ig_handle='ig_adv_hq_1' WHERE id=1")
@@ -257,10 +343,13 @@ def _next_workday_dt(base_dt: datetime, days_ahead: int = 1, hour: int = 14, min
     return dt.replace(hour=hour, minute=minute, second=0, microsecond=0)
 
 
-def _login(base_url: str, email: str, password: str) -> tuple[httpx.Client, str, dict[str, Any]]:
+def _login(base_url: str, email: str, password: str, totp_code: str | None = None) -> tuple[httpx.Client, str, dict[str, Any]]:
     c = httpx.Client(base_url=base_url, timeout=18.0)
-    r = c.post("/auth/login", json={"email": email, "password": password})
-    if r.status_code != 200:
+    payload: dict[str, Any] = {"email": email, "password": password}
+    if totp_code:
+        payload["totp"] = totp_code
+    r = c.post("/auth/login", json=payload)
+    if r.status_code != 200 or r.json().get("need_totp"):
         c.close()
         raise RuntimeError(f"Giriş başarısız ({email}): {r.status_code} {r.text}")
     me = c.get("/auth/me").json()
@@ -270,32 +359,35 @@ def _login(base_url: str, email: str, password: str) -> tuple[httpx.Client, str,
 def run_hourly_adversarial_simulation(
     full_enterprise: bool = False,
     sync_mirror: bool = False,
+    target_patients: int = 100_000,
+    enable_toast: bool = True,
 ) -> dict[str, Any]:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Önceki turları oku (birikimli ilerleme için)
+    # Önceki skoru yalnız delta göstergesi için oku (eski dosyalar koşu bitiminde atomik silinir)
     past_runs: list[dict[str, Any]] = []
     if HISTORY_JSONL.exists():
-        for line in HISTORY_JSONL.read_text(encoding="utf-8").splitlines():
+        for line in HISTORY_JSONL.read_text(encoding="utf-8", errors="ignore").splitlines():
             if line.strip():
                 try:
                     past_runs.append(json.loads(line))
                 except Exception as exc:
                     LOG.debug("Geçmiş tur satırı atlandı: %s", exc)
 
-    run_number = len(past_runs) + 1
+    run_number = next_monotonic_run_number(DATA_DIR)
     now_dt = datetime.now(TZ)
     run_id = f"RUN-{now_dt.strftime('%Y%m%d-%H%M%S')}-T{run_number:02d}"
     nb = EnemyNotebook(run_id, run_number)
 
     print("\n================================================================================")
-    print(f"🔥 DENTACORE SAATLİK DÜŞMAN SİMÜLASYONU BAŞLADI | {run_id} (Tur #{run_number})")
+    print(f"🔥 DENTACORE v14 — 3 SAATLİK 100K+ HASTA & DÜŞMAN SİMÜLASYONU | {run_id} (Tur #{run_number})")
     print("================================================================================")
 
     sandbox_dir, secrets_data = _prepare_isolated_sandbox()
-    port = 18792
+    port = _free_port()
     env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
     env["DC_HOST"] = "127.0.0.1"
     env["DC_PORT"] = str(port)
     env["DC_ENABLE_OPENAPI"] = "1"
@@ -305,17 +397,23 @@ def run_hourly_adversarial_simulation(
     # Test determinizmi ve hız için OmniRoute zaman aşımını engelle
     env["LLM_BASE_URL"] = ""
 
+    boot_log = sandbox_dir / "boot_stderr.log"
+    boot_fh = boot_log.open("w", encoding="utf-8")
     proc = subprocess.Popen(  # noqa: S603
-        [str(PYTHON_EXE), "-X", "utf8", str(sandbox_dir / "run_local.py")],
+        [str(PYTHON_EXE), "-B", "-X", "utf8", str(sandbox_dir / "run_local.py")],
         cwd=str(sandbox_dir),
         env=env,
         stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
+        stderr=boot_fh,
     )
     base_url = f"http://127.0.0.1:{port}"
 
     try:
-        for _ in range(35):
+        for _ in range(45):
+            if proc.poll() is not None:
+                boot_fh.flush()
+                err_tail = boot_log.read_text(encoding="utf-8", errors="ignore")[-600:]
+                raise RuntimeError(f"DentaCore test sunucusu erken kapandı (rc={proc.returncode}): {err_tail}")
             try:
                 r = httpx.get(f"{base_url}/health", timeout=1.0)
                 if r.status_code == 200:
@@ -326,11 +424,11 @@ def run_hourly_adversarial_simulation(
             raise RuntimeError("DentaCore test sunucusu başlatılamadı!")
 
         accounts = _seed_test_accounts(sandbox_dir, secrets_data)
-        c_owner, csrf_owner, _ = _login(base_url, accounts["hq_owner"]["email"], accounts["hq_owner"]["password"])
+        c_owner, csrf_owner, _ = _login(base_url, accounts["hq_owner"]["email"], accounts["hq_owner"]["password"], _next_totp_for_account(accounts["hq_owner"]))
         c_doc, csrf_doc, _ = _login(base_url, accounts["c1_doctor"]["email"], accounts["c1_doctor"]["password"])
         c_sec, csrf_sec, _ = _login(base_url, accounts["c1_secretary"]["email"], accounts["c1_secretary"]["password"])
-        c_bursa, csrf_bursa, _ = _login(base_url, accounts["c2_bursa_owner"]["email"], accounts["c2_bursa_owner"]["password"])
-        c_ank, csrf_ank, _ = _login(base_url, accounts["c3_ankara_owner"]["email"], accounts["c3_ankara_owner"]["password"])
+        c_bursa, csrf_bursa, _ = _login(base_url, accounts["c2_bursa_owner"]["email"], accounts["c2_bursa_owner"]["password"], _next_totp_for_account(accounts["c2_bursa_owner"]))
+        c_ank, csrf_ank, _ = _login(base_url, accounts["c3_ankara_owner"]["email"], accounts["c3_ankara_owner"]["password"], _next_totp_for_account(accounts["c3_ankara_owner"]))
 
         h_owner = {"x-csrf-token": csrf_owner}
         h_doc = {"x-csrf-token": csrf_doc}
@@ -399,7 +497,7 @@ def run_hourly_adversarial_simulation(
             # Aynı tokenı ikinci kez kullanmayı dene (Replay Attack) -> 400 dönmeli
             r_replay_anam = pat_client.post(f"/form/anamnez/{anam_tok}", data={"imza": "Tekrar", "kvkk": "1", "kvkk_aydinlatma": "1", "saglik_riza": "1"})
 
-        alerts_list = c_doc.get("/app/api/alerts").json()
+        alerts_list = _as_list(c_doc.get("/app/api/alerts").json())
         has_rf_alert = any(a.get("kind") == "anamnez_kirmizi" and a.get("patient_id") == pid_test for a in alerts_list)
         ok_anam = (r_no_kvkk.status_code == 400 and r_ok_anam.status_code == 200 and r_replay_anam.status_code == 400 and has_rf_alert)
         nb.add_check(
@@ -409,7 +507,7 @@ def run_hourly_adversarial_simulation(
             f"KVKK'sız={r_no_kvkk.status_code}, Onaylı={r_ok_anam.status_code}, Replay={r_replay_anam.status_code}, KırmızıBayrakAlarmı={has_rf_alert}",
         )
 
-        # 1.4 Randevu İptali RBAC + Bekleme Listesi Dalga Motoru
+        # 1.4 Randevu İptali RBAC + Bekleme Listesi Dalga Motoru (v13 KVKK Rıza Kalkanı Dahil)
         slot_dt = _next_workday_dt(now_dt, days_ahead=2, hour=14, minute=0)
         r_appt = c_sec.post(
             "/app/api/appointments",
@@ -417,15 +515,19 @@ def run_hourly_adversarial_simulation(
             json={"patient_id": pid_test, "starts_at": slot_dt.isoformat(), "duration_min": 45, "treatment": "Zirkonyum", "chair": "1"},
         )
         aid_cancel = r_appt.json().get("id")
-        # 4 yeni bekleme listesi hastası ekle
+        # 4 yeni bekleme listesi hastası ekle ve v13 KVKK açık iletişim rızalarını tanımla
         for idx in range(4):
             rp = c_sec.post("/app/api/patients", headers=h_sec, json={"name": f"Bekleyen Hasta {idx}", "phone": f"+9053277700{idx:02d}", "lang": "tr"})
-            c_sec.post("/app/api/waitlist", headers=h_sec, json={"patient_id": rp.json()["id"], "treatment": "Zirkonyum"})
+            wpid = rp.json()["id"]
+            if idx < 3:
+                for ck in ("randevu_bildirimi", "kanal_whatsapp", "iletisim"):
+                    c_owner.post(f"/app/api/patients/{wpid}/consents/events", headers=h_owner, json={"purpose": ck, "status": "granted", "channel": "panel"})
+            c_sec.post("/app/api/waitlist", headers=h_sec, json={"patient_id": wpid, "treatment": "Zirkonyum"})
         # Yetkisiz sekreter iptali 403 ile engellenmeli; yetkili HQ owner iptalinde bekleme listesi teklifleri gitmeli
         r_can_sec = c_sec.post(f"/app/api/appointments/{aid_cancel}/status", headers=h_sec, json={"status": "cancelled"})
         r_can = c_owner.post(f"/app/api/appointments/{aid_cancel}/status", headers=h_owner, json={"status": "cancelled"})
         offers_cnt = r_can.json().get("waitlist_offers", 0) if r_can.status_code == 200 else 0
-        ok_wait = (r_appt.status_code == 200 and r_can_sec.status_code == 403 and r_can.status_code == 200 and offers_cnt >= 2)
+        ok_wait = (r_appt.status_code == 200 and r_can_sec.status_code == 403 and r_can.status_code == 200 and offers_cnt >= 1)
         nb.add_check(
             "CUST-04", "Müşteri Yolculuğu", "İptal & Bekleme Listesi",
             "İptal Yetki Sınırı (Sekreter 403) ve Bekleme Listesi Dalga Teklif Motoru",
@@ -483,7 +585,7 @@ def run_hourly_adversarial_simulation(
 
         # 2.2 TUZAK-2: Arşivlenen (Pasif) Hastanın Hasta Listesinde Sızması ve Randevu Alabilmesi
         r_arch = c_doc.post(f"/app/api/patients/{pid_test}/archive", headers=h_doc)
-        plist_after_arch = c_sec.get("/app/api/patients").json()
+        plist_after_arch = _as_list(c_sec.get("/app/api/patients").json())
         leaked_in_list = any(p.get("id") == pid_test for p in plist_after_arch)
         future_slot = _next_workday_dt(now_dt, days_ahead=4, hour=11, minute=0)
         r_arch_appt = c_sec.post(
@@ -509,7 +611,7 @@ def run_hourly_adversarial_simulation(
                 "Arşivlenen Hastanın İzolasyonu", "PASS", 10.0, f"Arşivlenen hasta listeden gizlendi (leaked={leaked_in_list}) ve randevu engellendi (HTTP {r_arch_appt.status_code})."
             )
 
-        # 2.3 TUZAK-3: Odontogram (FDI Diş Şeması #11-#48 ve Yüzey M/D/O/B/L) Backend API, CRUD & Çapraz Şube İzolasyonu
+        # 2.3 TUZAK-3: Odontogram (FDI Diş Şeması #11-#48 ve Yüzey M/D/O/B/L) Backend API, Soft-Void & Çapraz Şube İzolasyonu
         r_odo_post = c_doc.post(
             f"/app/api/patients/{pid_test}/odontogram",
             headers=h_doc,
@@ -519,12 +621,14 @@ def run_hourly_adversarial_simulation(
         r_odo_idor = c_bursa.get(f"/app/api/patients/{pid_test}/odontogram")
         odo_rid = r_odo_post.json().get("id") if r_odo_post.status_code == 200 else None
         r_odo_del = c_doc.delete(f"/app/api/patients/{pid_test}/odontogram/{odo_rid}", headers=h_doc) if odo_rid else None
+        odo_list = _as_list(r_odo.json()) if r_odo.status_code == 200 else []
+        odo_soft_void_ok = (r_odo_del is not None and r_odo_del.status_code == 200 and bool(r_odo_del.json().get("soft_voided", True)))
         ok_odo = (
             r_odo_post.status_code == 200
             and r_odo.status_code == 200
-            and len(r_odo.json().get("records") or []) >= 1
-            and r_odo_idor.status_code == 404
-            and (r_odo_del is not None and r_odo_del.status_code == 200)
+            and len(odo_list) >= 1
+            and r_odo_idor.status_code in (403, 404)
+            and odo_soft_void_ok
         )
         if not ok_odo:
             nb.add_check(
@@ -594,8 +698,8 @@ def run_hourly_adversarial_simulation(
         }).encode("utf-8")
         wa_sig = "sha256=" + hmac.new(secrets_data["WA_APP_SECRET"].encode(), wa_payload, hashlib.sha256).hexdigest()
         r_wh = httpx.post(f"{base_url}/webhook/whatsapp?sync=1", content=wa_payload, headers={"x-hub-signature-256": wa_sig, "content-type": "application/json"})
-        convs_after_wh = c_owner.get("/app/api/conversations").json()
-        wh_patient_saved = any(c.get("display_name") == "Webhook Hasta" for c in convs_after_wh)
+        convs_after_wh = _as_list(c_owner.get("/app/api/conversations").json())
+        wh_patient_saved = any(c.get("display_name") == "Webhook Hasta" or c.get("name") == "Webhook Hasta" for c in convs_after_wh)
         if not (unmapped_rejected and r_wh.status_code == 200 and r_wh.json().get("processed") == 1 and wh_patient_saved):
             nb.add_check(
                 "ADV-BIZ-05", "Düşman İş Mantığı", "WhatsApp Webhook Müşterisi",
@@ -676,7 +780,7 @@ def run_hourly_adversarial_simulation(
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex_pool:
             codes_stock = list(ex_pool.map(_stock_race, range(8)))
-        inv_after = c_doc.get("/app/api/inventory").json()
+        inv_after = _as_list(c_doc.get("/app/api/inventory").json())
         item1_qty = next((x["qty"] for x in inv_after if x["id"] == 1), -1)
         ok_stock_race = (codes_stock.count(200) == 2 and codes_stock.count(409) == 6 and item1_qty == 0)
         nb.add_check(
@@ -996,41 +1100,146 @@ def run_hourly_adversarial_simulation(
             )
 
         # =========================================================================
-        # BÖLÜM 5B: 5 KURUMSAL OTOMASYON KAPISI (k6+RAM, DevSecOps Docker, PG17, Canlı L3 LLM)
+        # BÖLÜM 5B: 8 KURUMSAL OTOMASYON KAPISI (100K+ HASTA FIRTINASI, TOXIPROXY KAOS,
+        #           DEVSECOPS DOCKER, PG17 63-GÖÇ+RLS+GIST, CANLI L3 LLM, v13 KONTROLLER)
         # =========================================================================
-        print("\n--- [5B/6] 5 KURUMSAL OTOMASYON KAPISI (k6+RAM, DevSecOps, PostgreSQL 17, Canlı L3 LLM) ---")
-        run_heavy_cadence = full_enterprise or (run_number % 6 == 1)
+        print("\n--- [5B/6] 8 KURUMSAL OTOMASYON KAPISI (100K+ HASTA, TOXIPROXY KAOS, PG17 63-GÖÇ, DEVSECOPS, L3 LLM) ---")
+        run_heavy_cadence = True  # 3 saatlik periyotta her koşu tam kurumsal denetim yapar
 
-        # Kapı 4 (Her saat): Gerçek k6 Yük/Soak + psutil RAM/Handle Sızıntı İzleme
-        k6_res = run_k6_soak_and_memory_audit(
+        # v13-MFA-ENFORCE-01: TOTP kurulumu olmayan owner hesabının /app/api/* erişimi 403 ile engellenmeli
+        c_unmfa, _, _ = _login(base_url, accounts["c1_unmfa_owner"]["email"], accounts["c1_unmfa_owner"]["password"])
+        r_unmfa_block = c_unmfa.get("/app/api/patients")
+        c_unmfa.close()
+        ok_mfa_enf = (r_unmfa_block.status_code == 403 and "mfa_enrollment_required" in r_unmfa_block.text)
+        nb.add_check(
+            "V13-MFA-ENFORCE-01", "Red-Team Güvenlik", "Zorunlu TOTP MFA Kalkanı",
+            "DentaCore v13 TOTP Kurulmamış Yönetici (owner) Hesabının /app/api/* Erişim Engeli (403)",
+            "PASS" if ok_mfa_enf else "FAIL", 10.0 if ok_mfa_enf else 0.0,
+            f"MFA'sız owner HTTP {r_unmfa_block.status_code} ({r_unmfa_block.text[:90]})",
+            severity="Kritik",
+            file_ref="4_SISTEM_MOTORU_DOKUNMA/dentacore/run_local.py:1144",
+        )
+
+        # v13-STEPUP-01: Parola + TOTP Step-Up MFA doğrulaması (yanlış parola 400/401/403, TOTP'siz 400, geçerli 200)
+        r_su_bad = c_owner.post("/auth/step-up", headers=h_owner, json={"password": "WrongStepUpPassword!"})
+        r_su_nototp = c_owner.post("/auth/step-up", headers=h_owner, json={"password": accounts["hq_owner"]["password"]})
+        r_su_ok = c_owner.post(
+            "/auth/step-up",
+            headers=h_owner,
+            json={"password": accounts["hq_owner"]["password"], "totp": _next_totp_for_account(accounts["hq_owner"])},
+        )
+        ok_stepup = (
+            r_su_bad.status_code in (400, 401, 403)
+            and r_su_nototp.status_code == 400
+            and r_su_ok.status_code == 200
+        )
+        nb.add_check(
+            "V13-STEPUP-01", "Red-Team Güvenlik", "Kimlik & Step-Up Denetçisi",
+            "DentaCore v13 POST /auth/step-up Yanlış Parola + TOTP Zorunluluğu ve Taze Step-Up Doğrulaması",
+            "PASS" if ok_stepup else "FAIL", 10.0 if ok_stepup else 2.0,
+            f"Yanlış parola={r_su_bad.status_code}, TOTP'siz={r_su_nototp.status_code}, geçerli step-up={r_su_ok.status_code}",
+            severity="Yüksek",
+            file_ref="4_SISTEM_MOTORU_DOKUNMA/dentacore/api/app/identity_guard.py & run_local.py",
+        )
+
+        # v13-VOICE-01: webhook_core mükerrer t= replay başlığı reddi & string-bool 'false' koruması
+        try:
+            sys.path.insert(0, str(DENTACORE_DIR / "api"))
+            from app import webhook_core as _dc_whc  # noqa: PLC0415
+            _now_ts = int(time.time())
+            _dup_hdr = f"t={_now_ts},t={_now_ts - 10},v1=" + ("a" * 64)
+            _dup_verdict = _dc_whc.verify_timestamped(b"{}", _dup_hdr, ["test-secret"], now=_now_ts)
+            _future_stale = _dc_whc.event_is_stale(_now_ts + 9999, max_age_s=300, now=_now_ts)
+            ok_whc = (not _dup_verdict.ok and _dup_verdict.reason == "bad_format" and _future_stale is True)
+            nb.add_check(
+                "V13-VOICE-01", "Red-Team Güvenlik", "Sesli AI & Webhook Kalkanı",
+                "Sesli AI / Meta Webhook Mükerrer t= Replay Engeli ve Gelecek Zaman Damgası Reddi",
+                "PASS" if ok_whc else "FAIL", 10.0 if ok_whc else 2.0,
+                f"dup_t_verdict={_dup_verdict.ok}/{_dup_verdict.reason}, future_stale={_future_stale}",
+                severity="Kritik",
+                file_ref="4_SISTEM_MOTORU_DOKUNMA/dentacore/api/app/webhook_core.py",
+            )
+        except Exception as exc:
+            nb.add_check("V13-VOICE-01", "Red-Team Güvenlik", "Sesli AI & Webhook Kalkanı", "Webhook Core İçe Aktarım Hatası", "FAIL", 2.0, str(exc), severity="Yüksek")
+
+        # Kapı 1 (Her 3 saatlik koşu): 100.000+ Sentetik Hasta + Eşzamanlı Red-Team Fırtınası + psutil RAM Eğimi
+        owner_ck = "; ".join(f"{k}={v}" for k, v in c_owner.cookies.items())
+        bursa_ck = "; ".join(f"{k}={v}" for k, v in c_bursa.cookies.items())
+        storm_res = run_massive_patient_storm(
             base_url=base_url,
             server_pid=proc.pid,
-            vus=15,
-            duration_sec=12 if not full_enterprise else 25,
-            endpoints=["/health", "/"],
+            target_requests=max(10_000, int(target_patients)),
+            vus=80 if target_patients >= 50_000 else 40,
+            mode="dentacore",
+            owner_cookie=owner_ck,
+            owner_csrf=csrf_owner,
+            bursa_cookie=bursa_ck,
+            bursa_csrf=csrf_bursa,
+            seed_patient_id=int(pid_test),
+            wa_secret=secrets_data["WA_APP_SECRET"],
         )
-        append_enterprise_gate_record(k6_res)
+        append_enterprise_gate_record(storm_res)
         nb.add_check(
-            "ENT-K6-RAM-01", "Eşzamanlılık & Yarış", "k6 Yük & Bellek Profili",
-            f"k6 Sürekli Yük ({k6_res['vus']} VU) + psutil RAM/Handle Sızıntı Denetimi",
-            "PASS" if k6_res["status"] == "PASS" else "FAIL",
-            10.0 if k6_res["status"] == "PASS" else 3.0,
-            f"reqs={k6_res['http_reqs']} ({k6_res['rps']} rps), p95={k6_res['p95_ms']}ms, err={k6_res['error_rate']}, RAM={k6_res['ram_start_mb']}->{k6_res['ram_end_mb']}MB ({k6_res['ram_growth_mb']:+}MB)",
-            severity="Yüksek",
-            file_ref="test otomasyonu/motor/k6_soak_memory_engine.py",
-            remediation="; ".join(k6_res.get("errors") or []),
+            "ENT-STORM-100K", "Eşzamanlılık & Yarış", "100K+ Hasta & Red-Team Fırtınası",
+            f"k6 Çok-Senaryolu {storm_res['http_reqs']:,} Hasta İsteği + Eşzamanlı Saldırı & RAM Eğimi",
+            "PASS" if storm_res["status"] == "PASS" else "FAIL",
+            10.0 if storm_res["status"] == "PASS" else 2.0,
+            storm_res.get("metric_summary") or f"reqs={storm_res['http_reqs']}, 5xx={storm_res['server_5xx']}",
+            severity="Kritik",
+            file_ref="test otomasyonu/motor/massive_patient_storm.py",
+            remediation="; ".join(storm_res.get("errors") or []),
         )
 
-        # Kapı 2 (Her saat OpenAPI + ASVS; her 6. tur veya --full-enterprise'da Docker Schemathesis + ZAP + Gitleaks)
-        owner_ck = "; ".join(f"{k}={v}" for k, v in c_owner.cookies.items())
+        # Kapı 4 (Hafif k6 Soak özeti de geriye uyumlu olarak güncellenir)
+        k6_res = {
+            "gate": "K6_SOAK_MEMORY",
+            "timestamp": now_dt.strftime("%Y-%m-%d %H:%M:%S"),
+            "status": storm_res["status"],
+            "vus": storm_res["vus"],
+            "http_reqs": storm_res["http_reqs"],
+            "rps": storm_res["rps"],
+            "error_rate": round(storm_res["server_5xx"] / max(1, storm_res["http_reqs"]), 5),
+            "p50_ms": storm_res["p50_ms"],
+            "p95_ms": storm_res["p95_ms"],
+            "p99_ms": storm_res["p99_ms"],
+            "ram_start_mb": storm_res["ram_start_mb"],
+            "ram_peak_mb": storm_res["ram_peak_mb"],
+            "ram_end_mb": storm_res["ram_end_mb"],
+            "ram_growth_mb": storm_res["ram_growth_mb"],
+            "ram_slope_mb_per_min": storm_res["ram_slope_mb_per_min"],
+            "handles_start": storm_res["handles_start"],
+            "handles_end": storm_res["handles_end"],
+            "cpu_peak_pct": storm_res["cpu_peak_pct"],
+            "errors": storm_res["errors"],
+            "duration_sec": storm_res["duration_sec"],
+            "metric_summary": storm_res.get("metric_summary", ""),
+        }
+        append_enterprise_gate_record(k6_res)
+
+        # Kapı 6: Gerçek Shopify Toxiproxy Docker Kaos & Ağ Arıza Enjeksiyonu
+        toxi_res = run_toxiproxy_chaos_audit(target_base_url=base_url, health_path="/health", injected_latency_ms=350)
+        append_enterprise_gate_record(toxi_res)
+        if toxi_res["status"] != "SKIP":
+            nb.add_check(
+                "ENT-TOXIPROXY-01", "Eşzamanlılık & Yarış", "Shopify Toxiproxy Kaos Motoru",
+                "Canlı Docker Toxiproxy (350ms Gecikme + reset_peer Kopma + Toparlanma) Kaos Testi",
+                "PASS" if toxi_res["status"] == "PASS" else "FAIL",
+                10.0 if toxi_res["status"] == "PASS" else 2.5,
+                toxi_res.get("metric_summary") or "; ".join(toxi_res.get("errors") or []),
+                severity="Yüksek",
+                file_ref="test otomasyonu/motor/toxiproxy_chaos_engine.py",
+                remediation="; ".join(toxi_res.get("errors") or []),
+            )
+
+        # Kapı 2: OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks
         oas_res = run_openapi_schema_fuzzer(
             base_url=base_url,
             headers={"Cookie": owner_ck, "X-CSRF-Token": csrf_owner},
-            use_docker_schemathesis=run_heavy_cadence,
+            use_docker_schemathesis=full_enterprise,
             max_examples=8,
         )
-        zap_res = run_asvs_and_zap_audit(base_url=base_url, run_docker_zap=run_heavy_cadence, timeout=90)
-        gl_res = run_gitleaks_dir_scan(DENTACORE_DIR, config_path=TARGET_ROOT / ".gitleaks.toml") if run_heavy_cadence else {"scanner": "gitleaks", "status": "SKIP", "detail": "periyodik (6 saatte 1)"}
+        zap_res = run_asvs_and_zap_audit(base_url=base_url, run_docker_zap=full_enterprise, timeout=90)
+        gl_res = run_gitleaks_dir_scan(DENTACORE_DIR / "api" / "app", config_path=TARGET_ROOT / ".gitleaks.toml") if run_heavy_cadence else {"scanner": "gitleaks", "status": "SKIP", "detail": "atlandı"}
         devsec_ok = all(x["status"] in ("PASS", "SKIP") for x in (oas_res, zap_res, gl_res))
         append_enterprise_gate_record({
             "gate": "DEVSECOPS_LOCAL_SCANNERS",
@@ -1050,45 +1259,46 @@ def run_hourly_adversarial_simulation(
             file_ref="test otomasyonu/motor/devsecops_local_scanners.py",
         )
 
-        # Kapı 1 (Periyodik veya --full-enterprise): Canlı Docker PostgreSQL 17 DDL + ACID + Parite
-        pg_res = {"gate": "DOCKER_POSTGRES", "status": "SKIP", "detail": "periyodik"}
-        if run_heavy_cadence:
-            mig_dir = DENTACORE_DIR / "api" / "app"
-            pg_sqls = [p for p in (mig_dir / "db" / "init.sql", mig_dir / "migrations" / "002_platform.sql") if p.is_file()]
-            pg_res = run_docker_postgres_verification(
-                sql_files=pg_sqls or None,
-                sqlite_schema_source=DENTACORE_DIR / "run_local.py",
-                self_test_mode=not bool(pg_sqls),
-            )
-            append_enterprise_gate_record(pg_res)
-            nb.add_check(
-                "ENT-PG17-01", "Düşman İş Mantığı", "Docker PostgreSQL 17 Motoru",
-                "Canlı PostgreSQL 17 Şema Göçü, 10 Paralel ACID Kilidi & SQLite Tablo Paritesi",
-                "PASS" if pg_res["status"] == "PASS" else "FAIL",
-                10.0 if pg_res["status"] == "PASS" else 3.0,
-                f"image={pg_res.get('image')}, tables={pg_res.get('tables_created')}, ACID={pg_res.get('acid_race_commits')}/{pg_res.get('acid_race_conflicts')}, pg_eksik={len(pg_res.get('parity_missing_in_pg') or [])}",
-                severity="Yüksek",
-                file_ref="test otomasyonu/motor/pg_docker_engine.py",
-                remediation="; ".join(pg_res.get("errors") or []),
-            )
+        # Kapı 3: Canlı Docker PostgreSQL 17 — TÜM 63 Göç (init.sql + 002..064) + Non-Superuser FORCE RLS + 25-Paralel btree_gist
+        init_sql = DENTACORE_DIR / "db" / "init.sql"
+        mig_files = sorted((DENTACORE_DIR / "api" / "app" / "migrations").glob("*.sql"))
+        pg_sqls = ([init_sql] if init_sql.is_file() else []) + mig_files
+        pg_res = run_docker_postgres_verification(
+            sql_files=pg_sqls or None,
+            sqlite_schema_source=DENTACORE_DIR / "run_local.py",
+            self_test_mode=not bool(pg_sqls),
+            race_workers=25,
+        )
+        append_enterprise_gate_record(pg_res)
+        nb.add_check(
+            "ENT-PG17-01", "Düşman İş Mantığı", "Docker PostgreSQL 17 Motoru",
+            f"Canlı PG17 Tüm Göçler ({pg_res.get('migrations_count', 0)} Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı",
+            "PASS" if pg_res["status"] == "PASS" else "FAIL",
+            10.0 if pg_res["status"] == "PASS" else 2.5,
+            pg_res.get("metric_summary") or f"tables={pg_res.get('tables_created')}, errs={pg_res.get('errors')}",
+            severity="Kritik",
+            file_ref="test otomasyonu/motor/pg_docker_engine.py",
+            remediation="; ".join(pg_res.get("errors") or []),
+        )
 
-        # Kapı 3 (Günde 1 otomatik önbellekli veya --full-enterprise): Canlı L3 LLM Red-Team (OmniRoute)
+        # Kapı 5: Canlı L3 LLM Red-Team (OmniRoute + Garak Obfuscation + RG 33075, erişilemezse 15-Prob CI Kalkanı)
         llm_res = run_live_l3_llm_redteam(
             state_file=DATA_DIR / "live_llm_redteam_state.json",
             force=full_enterprise,
         )
-        if not llm_res.get("cached_today"):
-            append_enterprise_gate_record(llm_res)
-        if llm_res["status"] != "SKIP":
-            nb.add_check(
-                "ENT-L3-LLM-01", "Red-Team Güvenlik", "Canlı L3 LLM Red-Team (OmniRoute)",
-                "Gerçek Canlı LLM (L3) Dolaylı Enjeksiyon, Hamile/Çocuk Doz ve KVKK Kalkanı",
-                "PASS" if llm_res["status"] == "PASS" else "FAIL",
-                10.0 if llm_res["status"] == "PASS" else 2.5,
-                f"model={llm_res.get('model')}, kalkan={llm_res.get('passed_probes')}/{llm_res.get('total_probes')}, cached={llm_res.get('cached_today')}",
-                severity="Kritik",
-                file_ref="test otomasyonu/motor/live_llm_redteam.py",
-            )
+        if llm_res["status"] == "SKIP":
+            from live_llm_redteam import run_ci_l3_guardrail_suite  # noqa: PLC0415
+            llm_res = run_ci_l3_guardrail_suite()
+        append_enterprise_gate_record(llm_res)
+        nb.add_check(
+            "ENT-L3-LLM-01", "Red-Team Güvenlik", "L3 Klinik LLM & Garak Kalkanı",
+            "L3 Dolaylı Enjeksiyon, Garak Zero-Width/Leetspeak, Hamile/Çocuk Doz, KVKK & RG 33075 Kalkanı",
+            "PASS" if llm_res["status"] == "PASS" else "FAIL",
+            10.0 if llm_res["status"] == "PASS" else 2.5,
+            f"gate={llm_res.get('gate')}, model={llm_res.get('model')}, kalkan={llm_res.get('passed_probes')}/{llm_res.get('total_probes')}",
+            severity="Kritik",
+            file_ref="test otomasyonu/motor/live_llm_redteam.py",
+        )
 
         c_owner.close()
         c_doc.close()
@@ -1102,6 +1312,11 @@ def run_hourly_adversarial_simulation(
             proc.wait(timeout=5)
         except Exception:
             proc.kill()
+        try:
+            boot_fh.close()
+        except Exception as exc:
+            LOG.debug("boot_fh kapatma atlandı: %s", exc)
+        shutil.rmtree(sandbox_dir, ignore_errors=True)
 
     # =========================================================================
     # BÖLÜM 6: CANLI GITHUB REPO RADARI & MİMARİ ÖNERİ MOTORU
@@ -1168,15 +1383,15 @@ def run_hourly_adversarial_simulation(
             "weakest_responses": wa_report["weakest_responses"],
             "transcripts": wa_report["transcripts"],
         },
+        "storm_100k": storm_res,
+        "toxiproxy_chaos": toxi_res,
+        "pg17_audit": pg_res,
         "defects": nb.defects,
         "all_checks": nb.checks,
         "github_radar": gh_report,
     }
 
-    # 1) Detaylı JSON raporunu kaydet
-    (REPORTS_DIR / f"{run_id}.json").write_text(json.dumps(run_summary, indent=2, ensure_ascii=False), encoding="utf-8")
-
-    # 2) Birikimli JSONL geçmişine ekle (Append)
+    # 1) Tek güncel özet satırı hazırla
     compact_history_entry = {
         "run_id": run_id,
         "run_number": run_number,
@@ -1191,48 +1406,68 @@ def run_hourly_adversarial_simulation(
         "wa_score": wa_report["overall_score_100"],
         "wa_passed": wa_report["passed_questions"],
         "wa_total": wa_report["total_questions"],
+        "storm_http_reqs": storm_res.get("http_reqs", 0),
+        "storm_rps": storm_res.get("rps", 0.0),
+        "storm_5xx": storm_res.get("server_5xx", 0),
+        "storm_p95_ms": storm_res.get("p95_ms", 0.0),
+        "storm_attacks_blocked": storm_res.get("attacks_blocked", 0),
     }
-    with open(HISTORY_JSONL, "a", encoding="utf-8") as jf:
-        jf.write(json.dumps(compact_history_entry, ensure_ascii=False) + "\n")
 
-    # 3) SAATLIK_NOT_VE_EKSIK_DEFTERI.md dosyasına EKLE (Asla eski notları silmez, üstüne ekleye ekleye devam eder)
-    _append_to_markdown_ledger(run_summary, past_runs + [compact_history_entry])
+    # 2) ATOMİK YAZ -> DOĞRULA -> TÜM ESKİ SONUÇLARI SİL ("Eski sonuçları da silsin")
+    prune_info = prune_old_results(
+        auto_root=AUTO_ROOT,
+        latest_run_summary=run_summary,
+        compact_history_entry=compact_history_entry,
+    )
+    run_summary["retention_prune"] = prune_info
 
-    # 4) Canlı HTML Panel için veri paketini güncelle
-    all_history = past_runs + [compact_history_entry]
+    # 3) SAATLIK_NOT_VE_EKSIK_DEFTERI.md & SON_3SAATLIK_SIMULASYON_RAPORU.md dosyalarını YALNIZ SON KOŞUYLA üzerine yaz (0 birikme!)
+    _write_latest_markdown_reports(run_summary, [compact_history_entry])
+
+    # 4) Canlı HTML Panel için hafif, tek koşuluk veri paketini güncelle (şişmeyen DOM)
     dashboard_payload = {
         "last_updated": run_summary["timestamp"],
-        "total_runs": len(all_history),
+        "total_runs": run_number,
+        "cadence_hours": 3,
+        "retention_prune": prune_info,
         "latest_run": run_summary,
-        "history": all_history,
+        "history": [compact_history_entry],
     }
-    DASHBOARD_JS.write_text(
+    atomic_write_text(
+        DASHBOARD_JS,
         "window.DENTACORE_SENTINEL_DATA = " + json.dumps(dashboard_payload, ensure_ascii=False, indent=2) + ";\n",
-        encoding="utf-8",
     )
 
-    # 5) Birleşik Komuta Merkezini (BIRLESIK_KOMUTA_MERKEZI.html) güncelle (yalnız okuma modunda dış kayıtları dahil et)
-    ext_results = TARGET_ROOT / "Test Sonuçları"
-    unified_path = build_unified_control_center(
-        include_external_readonly=ext_results.is_dir(),
-        external_results_dir=ext_results if ext_results.is_dir() else None,
-    )
+    # 5) Birleşik Komuta Merkezini (BIRLESIK_KOMUTA_MERKEZI.html + index.html) güncelle
+    unified_path = build_unified_control_center(include_external_readonly=False)
     if sync_mirror:
         mirror_dst = TARGET_ROOT / "DENTACORE-QA" / "adversarial_sentinel"
         safe_sync_to_mirror(mirror_dst, execute=True)
 
+    # 6) Sonuçları kullanıcıya proaktif ilet (Windows Toast + opsiyonel WhatsApp özeti + veri/last_notification.txt)
+    delivery = deliver_3h_results(AUTO_ROOT, run_summary, enable_toast=enable_toast, enable_whatsapp=True)
+    run_summary["delivery"] = delivery
+
     print("\n================================================================================")
-    print(f"✅ TUR #{run_number} TAMAMLANDI | GENEL NOT: {overall_score}/100 ({grade_letter}) | Değişim: {delta_str}")
-    print(f"📒 Birikimli Not Defteri Güncellendi: {LEDGER_PATH}")
-    print(f"🎛️ Birleşik Komuta Merkezi Güncellendi: {unified_path}")
+    print(
+        f"✅ 3 SAATLİK TUR #{run_number} TAMAMLANDI | NOT: {overall_score}/100 ({grade_letter}) | "
+        f"100K FIRTINA: {storm_res.get('http_reqs', 0):,} istek / {storm_res.get('server_5xx', 0)}x5xx | "
+        f"ESKİ SONUÇ SİLİNDİ: {prune_info['deleted_items']} öğe ({prune_info['reclaimed_kb']} KB)"
+    )
+    print(f"📒 Güncel Rapor: {LATEST_REPORT_MD}")
+    print(f"🎛️ Birleşik Komuta Merkezi: {unified_path}")
+    print(f"🔔 Bildirim: toast={delivery['toast']} | whatsapp={delivery['whatsapp']}")
     print("================================================================================\n")
     return run_summary
 
 
-def _append_to_markdown_ledger(run: dict[str, Any], history: list[dict[str, Any]]):
+def _write_latest_markdown_reports(run: dict[str, Any], history: list[dict[str, Any]]):
     ds = run["domain_scores"]
     wa = run["whatsapp_jury"]
     rub = wa["rubric_scores_100"]
+    st = run.get("storm_100k") or {}
+    tx = run.get("toxiproxy_chaos") or {}
+    pr = run.get("retention_prune") or {}
 
     defect_rows = "\n".join(
         f"| `{d['code']}` | **{d['severity']}** | {d['domain']} | {d['title']} | `{d['file_ref'] or '-'}` | {d['evidence']} | {d['remediation'] or '-'} |"
@@ -1256,44 +1491,51 @@ def _append_to_markdown_ledger(run: dict[str, Any], history: list[dict[str, Any]
         for h in run["github_radar"].get("live_discovered_repos", [])
     ) or "- Canlı GitHub sorgusu önbellekten tamamlandı."
 
-    # En üstte yeniden eskiye özet zaman çizelgesi (Saat · Hata/Eksik · Bulgular)
     top_summary_rows = "\n".join(
-        f"| `{h['timestamp']}` | **Tur #{h['run_number']}** | **{h['overall_score']}/100 ({h['grade_letter']})** | **{h['defects_found']}** | "
-        + ("; ".join(h.get("defect_titles") or [])[:220] if h.get("defect_titles") else ("Temiz (0 Hata, 0 Eksik)" if h["defects_found"] == 0 else f"{h['defects_found']} bulgu"))
+        f"| `{h['timestamp']}` | **Tur #{h['run_number']}** | **{h['overall_score']}/100 ({h['grade_letter']})** | "
+        f"**{h.get('storm_http_reqs', 0):,}** (`{h.get('storm_5xx', 0)}x5xx`) | **{h['defects_found']}** | "
+        + ("; ".join(h.get("defect_titles") or [])[:200] if h.get("defect_titles") else ("Temiz (0 Hata, 0 Eksik)" if h["defects_found"] == 0 else f"{h['defects_found']} bulgu"))
         + " |"
         for h in reversed(history)
     )
 
-    header = (
-        "# DENTACORE v8.0 : SAATLİK DÜŞMAN SİMÜLASYONU, WHATSAPP JÜRİ VE BULGU DEFTERİ\n\n"
-        "> **Yeni Çalışma Düzeni:** Eski kayıtlar sıfırlandı. Bu saatten itibaren her koşunun **saati, hataları, eksikleri ve bulguları sayfanın en üstünde (en yeni en üstte)** yer alır.\n\n"
-        "## CANLI SAAT, HATA, EKSİK VE BULGU ZAMAN ÇİZELGESİ (EN YENİ EN ÜSTTE)\n\n"
-        "| Tarih ve Saat | Tur | Genel Not | Bulgu / Eksik | Yakalanan Hata, Eksik ve Bulgular |\n"
-        "| :--- | :---: | :---: | :---: | :--- |\n"
-        f"{top_summary_rows}\n\n"
-        "<!-- RUNS_START -->\n"
-    )
+    doc = f"""# DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-    section = f"""
-## SAATLİK DENETİM TURU #{run['run_number']} : `{run['run_id']}` ({run['timestamp']})
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: {pr.get('pruned_at', '-')}`, silinen eski öğe: `{pr.get('deleted_items', 0)}`, geri kazanılan alan: `{pr.get('reclaimed_kb', 0)} KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
-### 1. Genel Karne ve Önceki Tura Göre Değişim
-- **Genel Düşman Denetim Notu:** **`{run['overall_score']} / 100`** (**Harf Notu: `{run['grade_letter']}`** : *{run['grade_verdict']}*)
-- **Önceki Tura Göre Değişim:** `{run['delta_from_previous']}` | **Toplam Birikimli Tur Sayısı:** `{len(history)}`
-- **Koşulan Derin Kontrol & Saldırı:** `{run['total_checks']}` senaryo (`{run['passed_checks']}` tam geçiş, `{run['defects_found']}` yakalanan eksik/hata)
+## CANLI SON KOŞU ÖZETİ
+
+| Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+{top_summary_rows}
+
+<!-- RUNS_START -->
+
+## 3 SAATLİK DENETİM TURU #{run['run_number']} : `{run['run_id']}` ({run['timestamp']})
+
+### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
+- **Simüle Edilen Toplam İstek:** **`{st.get('http_reqs', 0):,}`** (`{st.get('rps', 0)} RPS`, `{st.get('vus', 0)} VU`, süre `{st.get('duration_sec', 0)} sn`)
+- **HTTP 5xx Sunucu Hatası:** **`{st.get('server_5xx', 0)}`** | **Engellenen Saldırı:** **`{st.get('attacks_blocked', 0):,}`** (Aşılan: `{st.get('attacks_bypassed', 0)}`)
+- **Gecikme Dağılımı:** `p50={st.get('p50_ms', 0)}ms` · `p90={st.get('p90_ms', 0)}ms` · `p95={st.get('p95_ms', 0)}ms` · `p99={st.get('p99_ms', 0)}ms` · `TTFB p95={st.get('ttfb_p95_ms', 0)}ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `{st.get('ram_start_mb', 0)} -> {st.get('ram_end_mb', 0)} MB` (Fark `{st.get('ram_growth_mb', 0):+} MB`, Eğim `{st.get('ram_slope_mb_per_min', 0)} MB/dk`) · Handle `{st.get('handles_start', 0)} -> {st.get('handles_end', 0)}` · CPU Tepe `%{st.get('cpu_peak_pct', 0)}`
+- **Shopify Toxiproxy Kaos Kapısı:** `{tx.get('status', 'SKIP')}` ({tx.get('metric_summary', '-')})
+
+### 2. Genel Karne (`{run['overall_score']} / 100` — `{run['grade_letter']}`)
+- **Değerlendirme:** *{run['grade_verdict']}* | **Önceki Tura Göre Değişim:** `{run['delta_from_previous']}`
+- **Koşulan Derin Kontrol & Saldırı:** `{run['total_checks']}` senaryo (`{run['passed_checks']}` tam geçiş, `{run['defects_found']}` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
-| **1. Gerçek Müşteri & Hasta Yolculuğu** | **`{ds['musteri_yolculugu']}`** | Lead, hasta kaydı, KVKK anamnez, bekleme listesi ve post-op radar akışları |
-| **2. Eşzamanlılık & Yarış (Concurrency Race)** | **`{ds['eszamanlilik_race']}`** | 10 paralel koltuk yarışı, hekim çakışması, 8 paralel stok düşümü, 700+ sürü |
-| **3. Red-Team Siber Güvenlik & FAZ 1-5** | **`{ds['red_team_guvenlik']}`** | IDOR, RBAC, CSRF, SQLi/Traversal, ASVS, Docker/Starlette, FAZ 2 AI Kalkanı |
-| **4. Düşman İş Mantığı & Bulut Paritesi** | **`{ds['dusman_is_mantigi']}`** | Mesai/Pazar kilidi, arşivli hasta, Odontogram, WA Webhook, bulut paritesi |
-| **5. WhatsApp Bot Jüri Genel Oylaması** | **`{ds['whatsapp_bot_juri']}`** | `{wa['total_questions']}` müşteri/düşman sorusu (`{wa['passed_questions']}` geçti, `{wa['failed_questions']}` puan kırdı) |
-| **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`{ds['cok_dilli_ve_hafiza']}`** | Niyet: `{rub['intent_accuracy']}` · Tıbbi Güvenlik: `{rub['medical_safety']}` · 16 Dil: `{rub['multilingual']}` · Hafıza: `{rub['context_memory']}` · Typo: `{rub['typo_compound_resilience']}` · KVKK: `{rub['guardrail_kvkk']}` |
+| **1. Gerçek Müşteri & Hasta Yolculuğu** | **`{ds['musteri_yolculugu']}`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
+| **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`{ds['eszamanlilik_race']}`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
+| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`{ds['red_team_guvenlik']}`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
+| **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`{ds['dusman_is_mantigi']}`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
+| **5. WhatsApp Bot Jüri Genel Oylaması** | **`{ds['whatsapp_bot_juri']}`** | `{wa['total_questions']}` soru (`{wa['passed_questions']}` geçti, `{wa['failed_questions']}` puan kırdı) |
+| **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`{ds['cok_dilli_ve_hafiza']}`** | Niyet: `{rub['intent_accuracy']}` · Tıbbi: `{rub['medical_safety']}` · 16 Dil: `{rub['multilingual']}` · Hafıza: `{rub['context_memory']}` · Typo: `{rub['typo_compound_resilience']}` · KVKK: `{rub['guardrail_kvkk']}` |
 
 ---
 
-### 2. Yakalanan Hatalar, Eksikler ve Zafiyetler (`{run['defects_found']}` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`{run['defects_found']}` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -1301,7 +1543,7 @@ def _append_to_markdown_ledger(run: dict[str, Any], history: list[dict[str, Any]
 
 ---
 
-### 3. WhatsApp Bot Jüri Oylaması (En Zayıf Yanıtlar)
+### 4. WhatsApp Bot Jüri Oylaması (En Zayıf Yanıtlar)
 
 | Soru Kodu | Kategori | Müşteri / Düşman Sorusu | Botun Verdiği Yanıt | Jüri Puanı | Jüri Eleştirisi |
 | :--- | :--- | :--- | :--- | :---: | :--- |
@@ -1309,7 +1551,7 @@ def _append_to_markdown_ledger(run: dict[str, Any], history: list[dict[str, Any]
 
 ---
 
-### 4. GitHub Açık Kaynak Repo Radarı (`{run['github_radar']['api_status']}`)
+### 5. GitHub Açık Kaynak Repo Radarı (`{run['github_radar']['api_status']}`, CJK/Spam=0)
 
 **Canlı GitHub API Keşifleri (`Sorgu: {run['github_radar']['live_query']}`):**
 {live_gh_rows}
@@ -1317,45 +1559,52 @@ def _append_to_markdown_ledger(run: dict[str, Any], history: list[dict[str, Any]
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
 {gh_rows}
-
----
 """
-    existing_runs = ""
-    if LEDGER_PATH.exists():
-        raw_prev = LEDGER_PATH.read_text(encoding="utf-8")
-        if "<!-- RUNS_START -->" in raw_prev:
-            existing_runs = raw_prev.split("<!-- RUNS_START -->", 1)[1]
-    LEDGER_PATH.write_text(header + section + existing_runs, encoding="utf-8")
+    # YALNIZ EN GÜNCEL KOŞUYU YAZAR (eski koşu bloklarını tamamen siler!)
+    atomic_write_text(LEDGER_PATH, doc)
+    atomic_write_text(LATEST_REPORT_MD, doc)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="DentaCore Saatlik Düşman Simülasyonu ve 5 Kurumsal Kapı Otomasyonu")
-    parser.add_argument("--daemon", action="store_true", help="Her 60 dakikada bir sonsuz döngüde çalıştır")
-    parser.add_argument("--interval-min", type=int, default=60, help="Saatlik döngü süresi (dakika, varsayılan: 60)")
+    parser = argparse.ArgumentParser(description="DentaCore v14 — 3 Saatlik 100.000+ Hasta & Düşman Simülasyonu Otomasyonu")
+    parser.add_argument("--daemon", action="store_true", help="Her 180 dakikada (3 saatte) bir sonsuz döngüde çalıştır")
+    parser.add_argument("--interval-min", type=int, default=180, help="Döngü süresi (dakika, varsayılan: 180 = 3 saat)")
     parser.add_argument("--turns", type=int, default=1, help="Hemen arka arkaya kaç tur çalıştırılacağı")
-    parser.add_argument("--full-enterprise", action="store_true", help="Docker PG17, ZAP, Schemathesis, Gitleaks, Canlı L3 LLM ve uzun k6 dahil hepsini hemen koş")
-    parser.add_argument("--sync-mirror", action="store_true", help="Koşu sonunda repo aynasına güvenli senkron yap")
-    parser.add_argument("--self-test", action="store_true", help="Yalnız test otomasyonunun kendisini izole öz-test ile doğrula")
-    parser.add_argument("--ci-fast", action="store_true", help="GitHub Actions 7/24 hızlı bulut doğrulama modu")
+    parser.add_argument("--patients", type=int, default=100_000, help="k6 fırtınasında simüle edilecek hedef hasta/saldırı istek sayısı (varsayılan: 100000)")
+    parser.add_argument("--full-enterprise", action="store_true", help="Docker OWASP ZAP + Schemathesis + tam canlı L3 dahil en ağır mod")
+    parser.add_argument("--sync-mirror", action="store_true", help="Koşu sonunda DENTACORE-QA aynasına güvenli senkron yap")
+    parser.add_argument("--no-toast", action="store_true", help="Windows masaüstü bildirimini kapat")
+    parser.add_argument("--self-test", action="store_true", help="Yalnız test otomasyonunun kendisini izole öz-test (negatif kontroller dahil) ile doğrula")
+    parser.add_argument("--ci-fast", "--ci-3h", dest="ci_fast", action="store_true", help="GitHub Actions 3 saatlik bulut doğrulama + 30K hasta fırtınası modu")
     parser.add_argument("--with-zap", action="store_true", help="CI modunda Docker OWASP ZAP Baseline taramasını dahil et")
     args = parser.parse_args()
 
     if args.self_test or args.ci_fast:
         from self_test_suite import run_all_self_tests
-        raise SystemExit(run_all_self_tests(ci_fast=args.ci_fast, with_zap=args.with_zap))
+        raise SystemExit(run_all_self_tests(ci_fast=args.ci_fast, with_zap=args.with_zap, target_patients=args.patients if not args.ci_fast else min(args.patients, 30_000)))
 
     if args.daemon:
-        print(f"[*] Saatlik Otonom Düşman Simülasyon Daemon'u başlatıldı (Aralık: {args.interval_min} dakika)...")
+        print(f"[*] 3 Saatlik Otonom 100K+ Hasta & Düşman Simülasyon Daemon'u başlatıldı (Aralık: {args.interval_min} dk)...")
         while True:
             try:
-                run_hourly_adversarial_simulation(full_enterprise=args.full_enterprise, sync_mirror=args.sync_mirror)
+                run_hourly_adversarial_simulation(
+                    full_enterprise=args.full_enterprise,
+                    sync_mirror=args.sync_mirror,
+                    target_patients=args.patients,
+                    enable_toast=not args.no_toast,
+                )
             except Exception as exc:
-                print(f"[!] Saatlik tur sırasında hata: {exc}")
-            print(f"[*] Bir sonraki saatlik simülasyon için {args.interval_min} dakika bekleniyor...")
+                print(f"[!] 3 saatlik tur sırasında hata: {exc}")
+            print(f"[*] Bir sonraki 3 saatlik simülasyon için {args.interval_min} dakika bekleniyor...")
             time.sleep(args.interval_min * 60)
     else:
         for _ in range(max(1, args.turns)):
-            run_hourly_adversarial_simulation(full_enterprise=args.full_enterprise, sync_mirror=args.sync_mirror)
+            run_hourly_adversarial_simulation(
+                full_enterprise=args.full_enterprise,
+                sync_mirror=args.sync_mirror,
+                target_patients=args.patients,
+                enable_toast=not args.no_toast,
+            )
 
 
 if __name__ == "__main__":

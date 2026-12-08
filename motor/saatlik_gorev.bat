@@ -1,3 +1,4 @@
 @echo off
 chcp 65001 >nul
-"C:\Users\onura\anaconda3\python.exe" -X utf8 "%~dp0adversarial_engine.py" --turns 1 >> "%~dp0..\veri\saatlik_gorev.log" 2>&1
+set PYTHONDONTWRITEBYTECODE=1
+"C:\Users\onura\anaconda3\python.exe" -B -X utf8 "%~dp0adversarial_engine.py" --turns 1 --patients 100000 > "%~dp0..\veri\son_3saat_gorev.log" 2>&1

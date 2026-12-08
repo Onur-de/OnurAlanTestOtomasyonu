@@ -1,4 +1,4 @@
-name: OnurAlanTestOtomasyonu - 7/24 Bulut Test ve Canlı Komuta Merkezi
+name: OnurAlanTestOtomasyonu - 3 Saatlik Bulut 100K+ Hasta ve Komuta Merkezi
 
 on:
   push:
@@ -6,9 +6,18 @@ on:
     paths-ignore:
       - "veri/cloud_enterprise_history.jsonl"
   schedule:
-    - cron: "0 * * * *"
+    - cron: "0 */3 * * *"
   workflow_dispatch:
     inputs:
+      patients_tier:
+        description: "Simüle edilecek sentetik hasta istek hacmi"
+        required: false
+        default: "30000"
+        type: choice
+        options:
+          - "30000"
+          - "50000"
+          - "100000"
       run_owasp_zap:
         description: "Ağır Docker OWASP ZAP Baseline taramasını dahil et"
         required: false
@@ -28,9 +37,9 @@ concurrency:
 
 jobs:
   test-and-deploy:
-    name: 12 Kapılı Bulut Testi ve Canlı Panel Yayını
+    name: 3 Saatlik 8 Kapılı Hasta Fırtınası ve Canlı Panel Yayını
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 15
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
@@ -39,14 +48,16 @@ jobs:
       - name: Depoyu indir
         uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
-      - name: Hızlı paralel araç hazırlığı (PostgreSQL 17, Gitleaks, k6)
+      - name: Paralel araç hazırlığı (PG17, Toxiproxy, Gitleaks, k6)
         shell: bash
         run: |
           set -euo pipefail
           docker pull -q postgres:17-alpine &
           PID_PG=$!
+          docker pull -q ghcr.io/shopify/toxiproxy:latest &
+          PID_TX=$!
           docker pull -q ghcr.io/gitleaks/gitleaks:v8.30.1 &
           PID_GL=$!
           curl -fsSL "https://github.com/grafana/k6/releases/download/v2.4.0/k6-v2.4.0-linux-amd64.tar.gz" -o /tmp/k6.tgz &
@@ -58,6 +69,7 @@ jobs:
             PID_ZAP=""
           fi
           wait "$PID_PG"
+          wait "$PID_TX"
           wait "$PID_GL"
           wait "$PID_K6"
           if [ -n "$PID_ZAP" ]; then
@@ -86,15 +98,18 @@ jobs:
             python -m playwright install chromium --with-deps
           fi
 
-      - name: 12 Kapılı Bulut Test Otomasyonunu Çalıştır
+      - name: 3 Saatlik 8 Kapılı Bulut Test Otomasyonunu Çalıştır (Eski Sonuçları Temizler)
         shell: bash
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
         run: |
           set -euo pipefail
           EXTRA_ARGS=""
           if [[ "${{ inputs.run_owasp_zap == true }}" == "true" || ( "${{ github.event_name }}" == "schedule" && "$(date -u +%H)" == "03" ) ]]; then
             EXTRA_ARGS="--with-zap"
           fi
-          python -X utf8 motor/adversarial_engine.py --ci-fast $EXTRA_ARGS
+          PATIENTS="${{ inputs.patients_tier || '30000' }}"
+          python -B -X utf8 motor/adversarial_engine.py --ci-3h --patients "$PATIENTS" $EXTRA_ARGS
 
       - name: Canlı GitHub Pages paketini hazırla (_site)
         shell: bash
@@ -106,6 +121,7 @@ jobs:
           cp BIRLESIK_KOMUTA_MERKEZI.html _site/BIRLESIK_KOMUTA_MERKEZI.html
           [ -f canli_denetim_paneli.html ] && cp canli_denetim_paneli.html _site/canli_denetim_paneli.html || true
           [ -f BU_KLASOR_NE_ISE_YARAR.html ] && cp BU_KLASOR_NE_ISE_YARAR.html _site/BU_KLASOR_NE_ISE_YARAR.html || true
+          [ -f SON_3SAATLIK_SIMULASYON_RAPORU.md ] && cp SON_3SAATLIK_SIMULASYON_RAPORU.md _site/SON_3SAATLIK_SIMULASYON_RAPORU.md || true
           [ -f SAATLIK_NOT_VE_EKSIK_DEFTERI.md ] && cp SAATLIK_NOT_VE_EKSIK_DEFTERI.md _site/SAATLIK_NOT_VE_EKSIK_DEFTERI.md || true
           [ -f veri/unified_data.js ] && cp veri/unified_data.js _site/veri/unified_data.js || true
           [ -f veri/dashboard_data.js ] && cp veri/dashboard_data.js _site/veri/dashboard_data.js || true
@@ -130,16 +146,14 @@ jobs:
             CODE=$(curl -s -o /tmp/pg_dep.json -w "%{http_code}" \
               -H "Authorization: Bearer ${GH_TOKEN}" \
               -H "Accept: application/vnd.github+json" "$API" || echo "000")
-            if [ "$CODE" != "200" ]; then
-              break
-            fi
-            ST=$(python3 -c "import json; d=json.load(open('/tmp/pg_dep.json')); print(d.get('status',''))" 2>/dev/null || echo "")
-            if [[ "$ST" == "queued" || "$ST" == "in_progress" || "$ST" == "building" ]]; then
-              echo "Açık Pages dağıtımı bekleniyor ($i/4): $ST"
-              sleep 5
-              if [ "$i" == "4" ]; then
+            if [ "$CODE" = "200" ]; then
+              ST=$(python3 -c "import json; print((json.load(open('/tmp/pg_dep.json')).get('status') or '').lower())" 2>/dev/null || echo "")
+              if [ "$ST" = "queued" ] || [ "$ST" = "in_progress" ] || [ "$ST" = "building" ]; then
                 curl -s -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
                   -H "Accept: application/vnd.github+json" "${API}/cancel" || true
+                sleep 5
+              else
+                break
               fi
             else
               break
@@ -168,7 +182,7 @@ jobs:
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
 
-      - name: Bulut saatlik test geçmişini kaydet (sıfır çakışma)
+      - name: Yalnız en güncel 3 saatlik bulut özetini kaydet (sıfır şişme)
         shell: bash
         run: |
           set -euo pipefail
@@ -176,10 +190,10 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add veri/cloud_enterprise_history.jsonl
-            git commit -m "chore(ci-hourly): saatlik bulut test sonucu [skip ci]"
+            git commit -m "chore(ci-3h): 3 saatlik bulut 30K+ test sonucu (eski kayıtlar budandı) [skip ci]"
             git checkout -- .
             for attempt in 1 2 3; do
-              git fetch origin main
+              git fetch origin main --depth=1
               git rebase origin/main
               if git push origin HEAD:main; then
                 break

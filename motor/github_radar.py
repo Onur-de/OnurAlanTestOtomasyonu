@@ -108,14 +108,14 @@ GITHUB_TOPICS_MATRIX: list[dict[str, Any]] = [
                 ),
             },
             {
-                "full_name": "CampbellSoftware/open-odontogram",
+                "full_name": "AlexCorvis84/odontograma",
                 "html_url": "https://github.com/AlexCorvis84/odontograma",
                 "stargazers_count": 190,
                 "language": "JavaScript",
                 "description": "Interactive SVG/Canvas FDI dental odontogram chart with 5-surface tooth selection and clinical status states.",
                 "dentacore_recipe": (
-                    "`api/app/web/app.js` içindeki statik diş şemasını 5 yüzeyli (Mesial, Distal, Occlusal, Buccal, Lingual) SVG seçiciye dönüştürüp "
-                    "her tıklamayı `POST /app/api/patients/{pid}/odontogram` uç noktasına ve `charges` (kasa hizmet) tablosuna otomatik bağlayın."
+                    "`api/app/web/src/lazy_clinical.js` içindeki 52 dişlik 5 yüzeyli (M,D,O,B,L) SVG seçiciyi "
+                    "`POST /app/api/patients/{pid}/odontogram` uç noktası ve soft-void (`011_tooth_records_soft_void.sql`) sözleşmesiyle doğrulayın."
                 ),
             },
         ],
@@ -231,48 +231,99 @@ GITHUB_TOPICS_MATRIX: list[dict[str, Any]] = [
                 "stargazers_count": 8395,
                 "language": "Python",
                 "description": "Python AST static security vulnerability scanner (B608 SQL injection, unsafe deserialization, hardcoded secrets).",
-                "dentacore_recipe": "Her saatlik turda api/app/*.py ve run_local.py üzerinde Bandit AST taraması koşarak 0 Yüksek/Orta güvenlik uyarısı garantileyin.",
+                "dentacore_recipe": "Her 3 saatlik turda api/app/*.py ve run_local.py üzerinde Bandit AST taraması koşarak 0 Yüksek/Orta güvenlik uyarısı garantileyin.",
+            },
+            {
+                "full_name": "grafana/k6",
+                "html_url": "https://github.com/grafana/k6",
+                "stargazers_count": 29800,
+                "language": "Go / JavaScript",
+                "description": "Modern high-scale load testing engine supporting multi-scenario executors (100,000+ requests) and strict SLO thresholds.",
+                "dentacore_recipe": "`motor/massive_patient_storm.py` içinde 5 paralel senaryoyla 100.000+ sentetik hasta + eşzamanlı Red-Team saldırısı ve `dc_server_5xx==0` kapısını işletin.",
+            },
+            {
+                "full_name": "Shopify/toxiproxy",
+                "html_url": "https://github.com/Shopify/toxiproxy",
+                "stargazers_count": 11500,
+                "language": "Go",
+                "description": "TCP proxy to simulate real network latency, timeouts, and reset_peer outages for chaos engineering.",
+                "dentacore_recipe": "`motor/toxiproxy_chaos_engine.py` ile `ghcr.io/shopify/toxiproxy:latest` üzerinden 350ms gecikme + `reset_peer` enjeksiyonu ve toparlanma kanıtı koşun.",
+            },
+            {
+                "full_name": "joke2k/faker",
+                "html_url": "https://github.com/joke2k/faker",
+                "stargazers_count": 19100,
+                "language": "Python",
+                "description": "Multilingual synthetic patient persona generator (tr_TR, en_US, de_DE, ar_SA, ru_RU) for realistic scale testing.",
+                "dentacore_recipe": "`motor/massive_patient_storm.py` içinde çok dilli gerçekçi hasta adı, telefon ve diş kliniği şikayeti üretiminde kullanın.",
             },
         ],
     },
 ]
 
+import re as _re
+
+_CJK_OR_CTRL_RE = _re.compile(r"[\u2e80-\u2eff\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\x00-\x08\u200b-\u200f\u202a-\u202e]")
+_SPAM_REPO_RE = _re.compile(r"(dictatorship|propaganda|cirosantilli|gege-circle|/\.github$|/\.config$|/\.dotfiles$)", _re.I)
+
+
+def _build_safe_github_query(q_pick: str) -> str:
+    """Parenthesizes OR queries and enforces clean software repo filters (no spam/archived/forks)."""
+    clean_q = " ".join((q_pick or "k6 load testing").split())
+    return f"({clean_q}) in:name,description,topics archived:false fork:false stars:>=50"
+
+
+def _is_clean_github_repo(full_name: str, desc: str) -> bool:
+    blob = f"{full_name} {desc}"
+    if not full_name or "/" not in full_name:
+        return False
+    if _CJK_OR_CTRL_RE.search(blob) or _SPAM_REPO_RE.search(blob):
+        return False
+    return True
+
 
 def fetch_github_recommendations(run_number: int = 1, cache_dir: Path | None = None) -> dict[str, Any]:
     """
-    GitHub REST API'den canlı arama yapar, hız sınırına takılırsa veya çevrimdışıysa
+    GitHub REST API'den canlı arama yapar (CJK/spam filtreli), hız sınırına takılırsa veya çevrimdışıysa
     küratörlü gerçek repo verileriyle zenginleştirerek DentaCore entegrasyon önerilerini döndürür.
     """
     live_hits: list[dict[str, Any]] = []
     api_status = "LIVE_GITHUB_API"
 
-    # Her saat başı 12 farklı GitHub test formasyonunun canlı arama sorgusunu GitHub REST API'den çek
+    # Her 3 saatlik turda 12 farklı GitHub test formasyonunun canlı arama sorgusunu GitHub REST API'den çek
     from polymorphic_formations import get_active_formation
     active_form = get_active_formation(run_number)
     q_pick = active_form["github_query"]
+    safe_q = _build_safe_github_query(q_pick)
 
     try:
         headers = {
             "Accept": "application/vnd.github+json",
-            "User-Agent": "DentaCore-Adversarial-Sentinel/1.0",
+            "User-Agent": "DentaCore-Adversarial-Sentinel/14.0",
         }
         with httpx.Client(timeout=6.0, headers=headers) as client:
             resp = client.get(
                 "https://api.github.com/search/repositories",
-                params={"q": q_pick, "sort": "stars", "order": "desc", "per_page": 4},
+                params={"q": safe_q, "sort": "stars", "order": "desc", "per_page": 10},
             )
             if resp.status_code == 200:
                 items = resp.json().get("items") or []
-                for it in items[:4]:
+                for it in items:
+                    fn = str(it.get("full_name") or "")
+                    desc = str(it.get("description") or "Açık kaynak referans proje")
+                    if not _is_clean_github_repo(fn, desc):
+                        continue
                     live_hits.append({
-                        "full_name": it.get("full_name"),
+                        "full_name": fn,
                         "html_url": it.get("html_url"),
                         "stargazers_count": it.get("stargazers_count", 0),
                         "language": it.get("language") or "Multi",
-                        "description": (it.get("description") or "Açık kaynak referans proje")[:180],
+                        "description": desc[:180],
                         "updated_at": (it.get("updated_at") or "")[:10],
                         "query_used": q_pick,
                     })
+                    if len(live_hits) >= 4:
+                        break
             else:
                 api_status = f"CACHE_FALLBACK (HTTP {resp.status_code})"
     except Exception as exc:

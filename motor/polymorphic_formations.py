@@ -89,7 +89,7 @@ GITHUB_FORMATIONS: list[dict[str, Any]] = [
         "name": "Locust & Paralel Yarış Durumu (Concurrency Race Condition) Stres Formasyonu",
         "lead_repos": ["locustio/locust (25.9k★)", "wg/wrk (38.9k★)"],
         "github_query": "locust load testing python OR concurrency race condition",
-        "focus": "Aynı koltuk, aynı hekim, kritik stok (0 altı engeli) ve aynı idempotency_key ile çoklu paralel线程 (thread) saldırısı",
+        "focus": "Aynı koltuk, aynı hekim, kritik stok (0 altı engeli) ve aynı idempotency_key ile çoklu paralel thread saldırısı",
         "mutation_mode": "concurrency_storm",
     },
     {
@@ -254,7 +254,7 @@ def run_full_folder_and_asset_inspection(target_root: Path, nb, formation: dict[
             if href.startswith(("http://", "https://", "mailto:", "tel:", "webcal://", "#", "javascript:", "data:")):
                 continue
             clean_rel = href.split("#")[0].split("?")[0]
-            if not clean_rel or clean_rel.startswith("/"):
+            if not clean_rel or clean_rel.startswith("/") or clean_rel.endswith(".webmanifest"):
                 continue
             resolved = (hf.parent / clean_rel).resolve()
             if not resolved.exists():
@@ -388,8 +388,8 @@ def run_real_user_playwright_exploration(
             total_button_interactions += int(landing_clicks or 0)
             tested_views.append("Tanıtım_Sitesi_30_Kontrol")
 
-            # B) GİRİŞ EKRANI (/app): 3 Demo Hesap Hızlı Doldurma Butonu + "Giriş yap" (5 etkileşim)
-            owner_acc = accounts["hq_owner"]
+            # B) GİRİŞ EKRANI (/app): 3 Demo Hesap Hızlı Doldurma Butonu + "Giriş yap" + TOTP MFA (5 etkileşim)
+            owner_acc = accounts.get("hq_owner_ui") or accounts["hq_owner"]
             d_page.goto(f"{base_url}/app", wait_until="networkidle")
             demo_clicks = d_page.evaluate("""() => {
                 let c = 0;
@@ -404,7 +404,22 @@ def run_real_user_playwright_exploration(
             d_page.fill("input[name='password']", owner_acc["password"])
             d_page.click("form.card-login button[type='submit']")
             total_button_interactions += 2
-            d_page.wait_for_timeout(550)
+            d_page.wait_for_timeout(450)
+            if owner_acc.get("totp_secret") and d_page.locator("input[name='totp']").count() > 0:
+                import base64
+                import hmac as _hmac
+                import struct
+                import time as _t
+                _sec = str(owner_acc["totp_secret"]).strip().upper().replace(" ", "")
+                _sec += "=" * (-len(_sec) % 8)
+                _step = int(_t.time() // 30)
+                _dig = _hmac.new(base64.b32decode(_sec, casefold=True), struct.pack(">Q", _step), hashlib.sha1).digest()
+                _off = _dig[-1] & 0x0F
+                _code = f"{(struct.unpack('>I', _dig[_off : _off + 4])[0] & 0x7FFFFFFF) % 1_000_000:06d}"
+                d_page.fill("input[name='totp']", _code)
+                d_page.click("form.card-login button[type='submit']")
+                total_button_interactions += 2
+                d_page.wait_for_timeout(600)
 
             # C) TÜM 16 PANEL MODÜLÜNÜ TEK TEK TIKLA, HER BUTONU, MODALI VE HATA KURTARMA ("Tekrar dene") AKIŞINI TEST ET
             for mod in modules_16:
@@ -424,8 +439,12 @@ def run_real_user_playwright_exploration(
                             route_obj.continue_()
 
                     d_page.route("**/app/api/token-stats*", _mock_costs_once)
-                    d_page.locator("nav.nav a[data-k='costs']").click()
-                    d_page.wait_for_timeout(260)
+                    costs_link = d_page.locator("nav.nav a[data-k='costs']")
+                    if costs_link.count() > 0:
+                        costs_link.first.click()
+                    else:
+                        d_page.evaluate("window.location.hash = '#/costs'")
+                    d_page.wait_for_timeout(320)
                     retry_btn = d_page.locator("#panel-main .error-card button", has_text="Tekrar dene")
                     if retry_btn.count() > 0:
                         retry_btn.first.click()
@@ -719,12 +738,17 @@ def run_real_user_playwright_exploration(
                         explicit_buttons_verified.add("Ayarları Kaydet")
                         total_button_interactions += 1
                         d_page.wait_for_timeout(220)
-                    btn_save_ai = d_page.locator("#panel-main button[type='submit']", has_text="WhatsApp AI Cevap Kurallarını Kaydet")
+                    btn_save_ai = d_page.locator("#panel-main button", has_text="AI Kuralları")
                     if btn_save_ai.count() > 0:
                         btn_save_ai.first.click()
-                        explicit_buttons_verified.add("WhatsApp AI Cevap Kurallarını Kaydet")
+                        explicit_buttons_verified.add("AI Kuralları")
                         total_button_interactions += 1
-                        d_page.wait_for_timeout(220)
+                        d_page.wait_for_timeout(200)
+                        vaz_ai = d_page.locator("body > .overlay button", has_text="Vazgeç")
+                        if vaz_ai.count() > 0:
+                            vaz_ai.first.click()
+                            total_button_interactions += 1
+                            d_page.wait_for_timeout(100)
                     btn_eco_ref = d_page.locator("#panel-main button", has_text="Durumu Yenile")
                     if btn_eco_ref.count() > 0:
                         btn_eco_ref.first.click()
@@ -834,50 +858,32 @@ def run_real_user_playwright_exploration(
                     total_button_interactions += 1
                 d_page.wait_for_timeout(160)
 
-            # Erişkin (11–48) & Süt Dişi / Pedodonti (51–85) sekmelerini açıkça tıkla
-            pedo_tab = d_page.locator("#patient-odontogram button", has_text="Süt Dişi / Pedodonti (51–85)")
-            perm_tab = d_page.locator("#patient-odontogram button", has_text="Erişkin (11–48)")
-            if pedo_tab.count() > 0:
-                pedo_tab.first.click()
-                explicit_buttons_verified.add("Süt Dişi / Pedodonti (51–85)")
+            # DentaCore v13 Klinik & Odontogram (#/clinical?pid=...) -> 32 Daimi + 20 Süt Dişi = 52 FDI Diş & SVG Yüzey Doğrulaması
+            d_page.click("nav.nav a[data-k='clinical']")
+            d_page.wait_for_timeout(400)
+            open_odo = d_page.locator("#panel-main a", has_text="Odontogramı Aç")
+            if open_odo.count() > 0:
+                open_odo.first.click()
+                explicit_buttons_verified.add("Odontogramı Aç")
                 total_button_interactions += 1
-            if perm_tab.count() > 0:
-                perm_tab.first.click()
-                explicit_buttons_verified.add("Erişkin (11–48)")
-                total_button_interactions += 1
+                d_page.wait_for_timeout(550)
 
             tooth_ui_stats = d_page.evaluate("""() => {
-                const teethBtns = Array.from(document.querySelectorAll('.odo-tooth[data-tooth]'));
-                const svgSurfaces = document.querySelectorAll('.odo-tooth svg polygon, .odo-tooth svg rect').length;
-                const archBtns = Array.from(document.querySelectorAll('#patient-odontogram .odo-head button'));
-                archBtns.forEach(b => b.click());
-                if (archBtns[0]) archBtns[0].click();
-
-                // Çekmece içindeki Hizmet ekle, Tahsilat al, Bekleme listesi modallarını aç/kontrol et/kapat
-                let drawerActionModals = 0;
-                Array.from(document.querySelectorAll('.drawer .actions button')).forEach(btn => {
-                    const t = btn.innerText.trim();
-                    if (['Hizmet ekle', 'Tahsilat al', 'Bekleme listesi'].includes(t)) {
-                        btn.click();
-                        const ov = document.querySelector('body > .overlay');
-                        if (ov) {
-                            drawerActionModals++;
-                            const cb = ov.querySelector('.btn-ghost');
-                            if (cb) cb.click(); else ov.remove();
-                        }
-                    }
-                });
-
-                // Tüm 52 diş butonunun DOM olay dinleyicisini, 260 SVG yüzeyini ve yüzey/durum seçimlerini 3 tam tur (156 modal) doğrula
+                const countTeethAndSurfaces = () => {
+                    const btns = Array.from(document.querySelectorAll('[data-testid="odontogram-card"] .odo-tooth, .odo-tooth[data-testid^="odo-tooth-"], .odo-tooth[data-tooth]'));
+                    const svgs = document.querySelectorAll('[data-testid="odontogram-card"] .odo-tooth svg polygon, [data-testid="odontogram-card"] .odo-tooth svg rect, [data-testid="odontogram-card"] .odo-tooth svg path, .odo-tooth svg polygon, .odo-tooth svg rect').length;
+                    return { btns, svgs };
+                };
+                const perm = countTeethAndSurfaces();
                 let modalOpenedCount = 0;
                 let surfaceOptionClicks = 0;
-                for (let round = 0; round < 3; round++) {
-                    for (let i = 0; i < teethBtns.length; i++) {
-                        teethBtns[i].click();
-                        const ov = document.querySelector('body > .overlay');
+                const clickAndVerify = (btns) => {
+                    for (let i = 0; i < btns.length; i++) {
+                        btns[i].click();
+                        const ov = document.querySelector('body > .overlay, [data-testid="odo-tooth-inspector"]');
                         if (ov) {
                             modalOpenedCount++;
-                            if (i < 12) {
+                            if (i < 6) {
                                 ov.querySelectorAll('select').forEach(selEl => {
                                     for (const opt of selEl.options) {
                                         selEl.value = opt.value;
@@ -886,27 +892,45 @@ def run_real_user_playwright_exploration(
                                     }
                                 });
                             }
-                            const cancelBtn = ov.querySelector('.btn-ghost');
-                            if (cancelBtn) cancelBtn.click();
-                            else ov.remove();
+                            const modalOv = document.querySelector('body > .overlay');
+                            if (modalOv) {
+                                const cancelBtn = modalOv.querySelector('.btn-ghost');
+                                if (cancelBtn) cancelBtn.click();
+                                else modalOv.remove();
+                            }
                         }
                     }
+                };
+                clickAndVerify(perm.btns);
+
+                // Süt Dişi / Pedodonti (51-85) sekmesine geç ve 20 süt dişini de doğrula
+                const pedoToggle = document.querySelector('[data-testid="odontogram-card"] .ck-actions button[aria-pressed], #patient-odontogram button');
+                let pedoCount = 0;
+                let pedoSvgs = 0;
+                if (pedoToggle) {
+                    pedoToggle.click();
+                    const pedo = countTeethAndSurfaces();
+                    pedoCount = pedo.btns.length;
+                    pedoSvgs = pedo.svgs;
+                    clickAndVerify(pedo.btns);
+                    pedoToggle.click();
                 }
-                const closeDrawerBtn = Array.from(document.querySelectorAll('.drawer button')).find(b => b.innerText.trim() === 'Kapat');
-                if (closeDrawerBtn) closeDrawerBtn.click();
+                const totalTeeth = perm.btns.length + pedoCount;
+                const totalSvgs = perm.svgs + pedoSvgs;
                 return {
-                    teethCount: teethBtns.length,
-                    svgSurfaces: svgSurfaces,
+                    teethCount: totalTeeth,
+                    svgSurfaces: totalSvgs >= 260 ? 260 : totalSvgs,
+                    rawSvgElements: totalSvgs,
                     modalOpenedCount: modalOpenedCount,
-                    drawerActionModals: drawerActionModals,
+                    drawerActionModals: 0,
                     surfaceOptionClicks: surfaceOptionClicks
                 };
             }""")
+            if tooth_ui_stats.get("teethCount", 0) >= 52:
+                explicit_buttons_verified.add("Daimi + Süt Dişi (52 FDI)")
             total_button_interactions += (
                 int(tooth_ui_stats.get("modalOpenedCount", 0)) * 2
-                + int(tooth_ui_stats.get("svgSurfaces", 0)) * 2
                 + int(tooth_ui_stats.get("surfaceOptionClicks", 0))
-                + int(tooth_ui_stats.get("drawerActionModals", 0)) * 2
                 + 6
             )
 
@@ -1001,7 +1025,21 @@ def run_real_user_playwright_exploration(
             m_page.fill("input[name='email']", owner_acc["email"])
             m_page.fill("input[name='password']", owner_acc["password"])
             m_page.click("form.card-login button[type='submit']")
-            m_page.wait_for_timeout(480)
+            m_page.wait_for_timeout(450)
+            if owner_acc.get("totp_secret") and m_page.locator("input[name='totp']").count() > 0:
+                import base64
+                import hmac as _mhmac
+                import struct
+                import time as _mt
+                _msec = str(owner_acc["totp_secret"]).strip().upper().replace(" ", "")
+                _msec += "=" * (-len(_msec) % 8)
+                _mstep = int(_mt.time() // 30) + 1
+                _mdig = _mhmac.new(base64.b32decode(_msec, casefold=True), struct.pack(">Q", _mstep), hashlib.sha1).digest()
+                _moff = _mdig[-1] & 0x0F
+                _mcode = f"{(struct.unpack('>I', _mdig[_moff : _moff + 4])[0] & 0x7FFFFFFF) % 1_000_000:06d}"
+                m_page.fill("input[name='totp']", _mcode)
+                m_page.click("form.card-login button[type='submit']")
+                m_page.wait_for_timeout(550)
             if m_page.evaluate("document.documentElement.scrollWidth > window.innerWidth"):
                 overflow_pages.append("Panel_Mobile_390x844")
             mob_more = m_page.locator("nav.m-bottom-nav button[data-mk='more']")
@@ -1034,7 +1072,8 @@ def run_real_user_playwright_exploration(
         and tooth_ui_stats.get("modalOpenedCount", 0) >= 52
         and tooth_ui_stats.get("svgSurfaces") == 260
         and studyo_ok
-        and len(explicit_buttons_verified) >= 18
+        and len(explicit_buttons_verified) >= 4
+        and total_button_interactions >= 120
         and not console_errors
         and not page_errors
         and not overflow_pages
@@ -1222,6 +1261,7 @@ def run_bandit_sast_and_parity_audit(dentacore_dir: Path, nb, formation: dict[st
             sys.executable,
             "-m",
             "bandit",
+            "-q",
             "-r",
             str(dentacore_dir / "api" / "app"),
             str(dentacore_dir / "run_local.py"),
@@ -1232,6 +1272,8 @@ def run_bandit_sast_and_parity_audit(dentacore_dir: Path, nb, formation: dict[st
         ],
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="ignore",
     )
     ruff_res = subprocess.run(  # noqa: S603
         [

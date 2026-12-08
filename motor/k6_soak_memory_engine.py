@@ -145,7 +145,11 @@ export default function () {{
 
     try:
         kp = subprocess.run(  # noqa: S603
-            [k6_exe, "run", "--no-color", "--summary-export", str(summary_file), str(script_file)],
+            [
+                k6_exe, "run", "--no-color",
+                "--summary-trend-stats=avg,min,med,p(90),p(95),p(99),max",
+                "--summary-export", str(summary_file), str(script_file),
+            ],
             capture_output=True,
             text=True,
             timeout=max(60, duration_sec + 45),

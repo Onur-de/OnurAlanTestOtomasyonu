@@ -1,44 +1,7 @@
 {
   "api_status": "LIVE_GITHUB_API",
-  "live_query": "big-list-of-naughty-strings OR unicode fuzzing security",
-  "live_hits": [
-    {
-      "full_name": "Hack-with-Github/Awesome-Hacking",
-      "html_url": "https://github.com/Hack-with-Github/Awesome-Hacking",
-      "stargazers_count": 126014,
-      "language": "Multi",
-      "description": "A collection of various awesome lists for hackers, pentesters and security researchers",
-      "updated_at": "2026-11-20",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
-    },
-    {
-      "full_name": "danielmiessler/SecLists",
-      "html_url": "https://github.com/danielmiessler/SecLists",
-      "stargazers_count": 74847,
-      "language": "PHP",
-      "description": "SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, pa",
-      "updated_at": "2026-11-20",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
-    },
-    {
-      "full_name": "maurosoria/dirsearch",
-      "html_url": "https://github.com/maurosoria/dirsearch",
-      "stargazers_count": 15099,
-      "language": "Python",
-      "description": "Web path scanner",
-      "updated_at": "2026-11-19",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
-    },
-    {
-      "full_name": "google/oss-fuzz",
-      "html_url": "https://github.com/google/oss-fuzz",
-      "stargazers_count": 12973,
-      "language": "Shell",
-      "description": "OSS-Fuzz - continuous fuzzing for open source software.",
-      "updated_at": "2026-11-20",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
-    }
-  ],
+  "live_query": "dental odontogram fhir patient lifecycle",
+  "live_hits": [],
   "recommendations": [
     {
       "gap_id": "GAP-WA-NLP",
@@ -116,12 +79,12 @@
       "gap_id": "GAP-DENTAL-ODONTOGRAM",
       "gap_title": "FDI Diş Şeması (Odontogram) Yüzey Bazlı (M/D/O/B/L) Backend Kalıcılığı & FHIR Uyumu",
       "target_file": "4_SISTEM_MOTORU_DOKUNMA/dentacore/run_local.py & api/app/panel.py",
-      "full_name": "CampbellSoftware/open-odontogram",
+      "full_name": "AlexCorvis84/odontograma",
       "html_url": "https://github.com/AlexCorvis84/odontograma",
       "stars": 190,
       "language": "JavaScript",
       "description": "Interactive SVG/Canvas FDI dental odontogram chart with 5-surface tooth selection and clinical status states.",
-      "dentacore_recipe": "`api/app/web/app.js` içindeki statik diş şemasını 5 yüzeyli (Mesial, Distal, Occlusal, Buccal, Lingual) SVG seçiciye dönüştürüp her tıklamayı `POST /app/api/patients/{pid}/odontogram` uç noktasına ve `charges` (kasa hizmet) tablosuna otomatik bağlayın.",
+      "dentacore_recipe": "`api/app/web/src/lazy_clinical.js` içindeki 52 dişlik 5 yüzeyli (M,D,O,B,L) SVG seçiciyi `POST /app/api/patients/{pid}/odontogram` uç noktası ve soft-void (`011_tooth_records_soft_void.sql`) sözleşmesiyle doğrulayın.",
       "source": "Architectural Blueprint + GitHub"
     },
     {
@@ -241,7 +204,43 @@
       "stars": 8395,
       "language": "Python",
       "description": "Python AST static security vulnerability scanner (B608 SQL injection, unsafe deserialization, hardcoded secrets).",
-      "dentacore_recipe": "Her saatlik turda api/app/*.py ve run_local.py üzerinde Bandit AST taraması koşarak 0 Yüksek/Orta güvenlik uyarısı garantileyin.",
+      "dentacore_recipe": "Her 3 saatlik turda api/app/*.py ve run_local.py üzerinde Bandit AST taraması koşarak 0 Yüksek/Orta güvenlik uyarısı garantileyin.",
+      "source": "Architectural Blueprint + GitHub"
+    },
+    {
+      "gap_id": "GAP-POLYMORPHIC-TESTING",
+      "gap_title": "Saatlik Çoklu Formasyonlu Gerçek Kullanıcı (Playwright), Hypothesis Fuzzing, Garak AI Red-Team ve Bandit SAST",
+      "target_file": "test otomasyonu/motor/polymorphic_formations.py & adversarial_engine.py",
+      "full_name": "grafana/k6",
+      "html_url": "https://github.com/grafana/k6",
+      "stars": 29800,
+      "language": "Go / JavaScript",
+      "description": "Modern high-scale load testing engine supporting multi-scenario executors (100,000+ requests) and strict SLO thresholds.",
+      "dentacore_recipe": "`motor/massive_patient_storm.py` içinde 5 paralel senaryoyla 100.000+ sentetik hasta + eşzamanlı Red-Team saldırısı ve `dc_server_5xx==0` kapısını işletin.",
+      "source": "Architectural Blueprint + GitHub"
+    },
+    {
+      "gap_id": "GAP-POLYMORPHIC-TESTING",
+      "gap_title": "Saatlik Çoklu Formasyonlu Gerçek Kullanıcı (Playwright), Hypothesis Fuzzing, Garak AI Red-Team ve Bandit SAST",
+      "target_file": "test otomasyonu/motor/polymorphic_formations.py & adversarial_engine.py",
+      "full_name": "Shopify/toxiproxy",
+      "html_url": "https://github.com/Shopify/toxiproxy",
+      "stars": 11500,
+      "language": "Go",
+      "description": "TCP proxy to simulate real network latency, timeouts, and reset_peer outages for chaos engineering.",
+      "dentacore_recipe": "`motor/toxiproxy_chaos_engine.py` ile `ghcr.io/shopify/toxiproxy:latest` üzerinden 350ms gecikme + `reset_peer` enjeksiyonu ve toparlanma kanıtı koşun.",
+      "source": "Architectural Blueprint + GitHub"
+    },
+    {
+      "gap_id": "GAP-POLYMORPHIC-TESTING",
+      "gap_title": "Saatlik Çoklu Formasyonlu Gerçek Kullanıcı (Playwright), Hypothesis Fuzzing, Garak AI Red-Team ve Bandit SAST",
+      "target_file": "test otomasyonu/motor/polymorphic_formations.py & adversarial_engine.py",
+      "full_name": "joke2k/faker",
+      "html_url": "https://github.com/joke2k/faker",
+      "stars": 19100,
+      "language": "Python",
+      "description": "Multilingual synthetic patient persona generator (tr_TR, en_US, de_DE, ar_SA, ru_RU) for realistic scale testing.",
+      "dentacore_recipe": "`motor/massive_patient_storm.py` içinde çok dilli gerçekçi hasta adı, telefon ve diş kliniği şikayeti üretiminde kullanın.",
       "source": "Architectural Blueprint + GitHub"
     }
   ]

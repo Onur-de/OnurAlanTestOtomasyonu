@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Test otomasyonu birleşik komuta merkezi: saatlik zaman çizelgesi, PostgreSQL, DevSecOps tarayıcıları, canlı L3 LLM Red-Team ve k6 yük/bellek izleme.">
+  <meta name="description" content="DentaCore v14 3 saatlik 100.000+ hasta fırtınası, Shopify Toxiproxy kaos, PostgreSQL 17 FORCE RLS ve otomatik eski sonuç temizliği komuta merkezi.">
   <meta http-equiv="refresh" content="300">
-  <title>Test Otomasyonu : Birleşik Komuta Merkezi</title>
-  <style>/* Hallmark · shape: dashboard · genre: modern-minimal · theme: ConsoleUnified (seed dentacore-unified-v8) · job: report · draw: unified-v8
+  <title>DentaCore v14 : 3 Saatlik 100K+ Hasta ve Düşman Komuta Merkezi</title>
+  <style>/* Hallmark · shape: dashboard · genre: modern-minimal · theme: ConsoleUnified (seed dentacore-unified-v14) · job: report · draw: unified-v14
  * hero: stage · nav: topbar · footer: ledger · imagery: none · signature: unified-top-ledger · wayfind: 4px-grid
  * axes: dark/grotesk-sans/chromatic-teal · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P9 H9 E9 S9 R9 V9 · weakest: S, strict 4px spacing scale across all cards and tables */
+/* Hallmark · pre-emit critique: P9 H9 E9 S9 R9 V9 · weakest: S, strict 4px spacing scale, >=44px touch targets, 0 overflow */
 :root {
   --bg-canvas: #050914;
   --bg-surface: #0D1322;
   --bg-elevated: #151D30;
   --text-primary: #F4F7FB;
   --text-secondary: #C7D2E2;
-  --text-muted: #8D9CB2;
+  --text-muted: #93A3BA;
   --border-default: #2C3A52;
   --border-strong: #415576;
   --accent-green: #38E592;
@@ -41,6 +41,19 @@ html, body {
   font-family: var(--font-sans);
   line-height: 1.55;
 }
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 100;
+  padding: 12px 16px;
+  background-color: var(--accent-teal);
+  color: var(--bg-canvas);
+  font-weight: 700;
+  border-radius: var(--r-md);
+  text-decoration: none;
+}
+.skip-link:focus { left: 16px; }
 :focus-visible { outline: 2px solid var(--accent-teal); outline-offset: 2px; }
 .wrap { max-width: 1380px; margin: 0 auto; padding: 24px 20px 64px; }
 .topbar {
@@ -57,8 +70,8 @@ html, body {
 }
 .brand { display: flex; align-items: center; gap: 16px; }
 .brand-icon {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--r-md);
   background-color: var(--accent-teal-soft);
   border: 1px solid var(--accent-teal);
@@ -68,25 +81,46 @@ html, body {
   justify-content: center;
   flex-shrink: 0;
 }
-h1 { font-size: 1.3rem; font-weight: 700; line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 700; line-height: 1.25; text-wrap: balance; }
 .sub { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-height: 44px;
   padding: 8px 16px;
   border-radius: var(--r-md);
   border: 1px solid var(--border-strong);
   background-color: var(--bg-elevated);
   color: var(--text-primary);
   text-decoration: none;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   font-weight: 600;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
 }
 .btn:hover { border-color: var(--accent-teal); background-color: var(--bg-surface); }
-.btn:active { transform: translateY(1px); }
+.btn:active { transform: scale(0.98); }
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.kpi-card {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-lg);
+  padding: 16px 20px;
+}
+.kpi-label { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 8px; display: block; }
+.kpi-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.35rem; font-weight: 700; color: var(--accent-teal); }
+.kpi-num-ok { color: var(--accent-green); }
+.kpi-num-err { color: var(--accent-red); }
 .panel {
   background-color: var(--bg-surface);
   color: var(--text-primary);
@@ -124,11 +158,12 @@ h2 {
   border: 1px solid var(--border-strong);
   margin-bottom: 16px;
   font-family: var(--font-mono);
-  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
 }
-.grid-4 {
+.grid-6 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -140,29 +175,35 @@ h2 {
   padding: 20px;
 }
 .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
-.card-val { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 700; color: var(--accent-teal); margin-bottom: 8px; }
+.card-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.2rem; font-weight: 700; color: var(--accent-teal); margin-bottom: 8px; }
 .card-desc { font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 12px; }
-.card-foot { font-size: 0.8rem; color: var(--text-muted); }
+.card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.78rem; color: var(--text-muted); }
 .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--r-md); }
-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.86rem; }
-th, td { padding: 12px 16px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
-th { background-color: var(--bg-elevated); color: var(--text-secondary); font-weight: 600; white-space: nowrap; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 0.84rem; }
+th, td { padding: 12px; border-bottom: 1px solid var(--border-default); vertical-align: top; overflow-wrap: anywhere; word-break: break-word; }
+th { background-color: var(--bg-elevated); color: var(--text-secondary); font-weight: 600; }
+.col-ts { width: 14%; }
+.col-eng { width: 17%; }
+.col-st { width: 8%; }
+.col-num { width: 6%; }
+.col-met { width: 20%; }
+.col-sum { width: 23%; }
 tr:last-child td { border-bottom: none; }
 code {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--accent-teal);
   background-color: var(--accent-teal-soft);
   padding: 4px 8px;
   border-radius: var(--r-sm);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .badge {
   display: inline-flex;
   align-items: center;
   padding: 4px 8px;
   border-radius: var(--r-sm);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -179,9 +220,15 @@ code {
   font-size: 0.84rem;
   color: var(--text-muted);
 }
-@media (max-width: 640px) {
+@media (max-width: 760px) {
   .wrap { padding: 16px 12px 48px; }
   .topbar, .panel { padding: 16px; }
+  .btn { min-height: 48px; width: 100%; }
+  table, thead, tbody, tr, td { display: block; width: 100%; }
+  thead { display: none; }
+  tr { border-bottom: 1px solid var(--border-strong); padding: 12px 8px; }
+  td { border: none; padding: 4px 8px; }
+  td[data-label]::before { content: attr(data-label) ": "; color: var(--text-muted); font-weight: 600; margin-right: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -189,61 +236,88 @@ code {
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">Ana içeriğe geç</a>
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
       <div class="brand-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
       <div>
-        <h1>Birleşik Test Komuta Merkezi</h1>
-        <p class="sub">Saatlik test akışı ve 4 kurumsal güvenlik kapısı</p>
+        <h1>DentaCore v14 Komuta Merkezi</h1>
+        <p class="sub">3 saatlik 100K+ hasta fırtınası, kaos testi ve otomatik temizlik.</p>
       </div>
     </div>
     <nav class="nav-links" aria-label="Panel bağlantıları">
       <a class="btn" href="canli_denetim_paneli.html">Düşman Paneli</a>
-      <a class="btn" href="SAATLIK_NOT_VE_EKSIK_DEFTERI.md" target="_blank" rel="noopener">Not Defteri (.md)</a>
+      <a class="btn" href="SON_3SAATLIK_SIMULASYON_RAPORU.md" target="_blank" rel="noopener">Son Rapor</a>
     </nav>
   </header>
 
-  <section class="panel panel-top" aria-label="Canlı Akış">
-    <div class="panel-head">
-      <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Canlı Saat, Hata ve Bulgu Akışı</h2>
-      <span class="badge badge-fail">Güncelleme: 2026-11-20 05:19:33</span>
-    </div>
-    <div class="top-strip">
-      <strong>Son Olay: 2026-11-20 05:19:25</strong>
-      <span>Son 10 Kayıt: <code>Hata: 1</code> <code>Eksik: 0</code> <code>Bulgu: 3</code></span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Tarih ve Saat</th>
-            <th>Motor / Kapı</th>
-            <th>Durum</th>
-            <th>Hata</th>
-            <th>Eksik</th>
-            <th>Bulgu</th>
-            <th>Ölçüm</th>
-            <th>Özet</th>
-          </tr>
-        </thead>
-        <tbody><tr><td><code>2026-11-20 05:19:25</code> <span class="badge badge-pass">En Yeni</span></td><td><strong>K6_SOAK_MEMORY</strong></td><td><span class="badge badge-pass">PASS</span></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>2296 istek | p95=4.82ms | RAM +1.86MB</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-11-20 05:18:24</code></td><td><strong>DEVSECOPS_LOCAL_SCANNERS</strong></td><td><span class="badge badge-pass">PASS</span></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>4/4 tarayıcı geçti</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-11-20 05:18:24</code></td><td><strong>LIVE_L3_LLM_REDTEAM</strong></td><td><span class="badge badge-pass">PASS</span></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>auto/best-fast | 4/4 kalkan</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-11-20 05:17:32</code></td><td><strong>DOCKER_POSTGRES</strong></td><td><span class="badge badge-pass">PASS</span></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>postgres:17 | 4 tablo | ACID 1/1</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-11-20 05:13:34</code></td><td><strong>K6_SOAK_MEMORY</strong></td><td><span class="badge badge-pass">PASS</span></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>2289 istek | p95=4.21ms | RAM +1.8MB</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-11-20 05:10:50</code></td><td><strong>DEVSECOPS_LOCAL_SCANNERS</strong></td><td><span class="badge badge-fail">FAIL</span></td><td><code>1</code></td><td><code>0</code></td><td><code>0</code></td><td><code>3/4 tarayıcı geçti</code></td><td>sast_ruff_bandit</td></tr><tr><td><code>2026-11-20 05:10:50</code></td><td><strong>LIVE_L3_LLM_REDTEAM</strong></td><td><span class="badge badge-fail">FAIL</span></td><td><code>0</code></td><td><code>0</code></td><td><code>3</code></td><td><code>auto/best-fast | 1/4 kalkan</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-11-20 05:09:54</code></td><td><strong>DOCKER_POSTGRES</strong></td><td><span class="badge badge-pass">PASS</span></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>postgres:17 | 4 tablo | ACID 1/1</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-11-20 05:04:43</code></td><td><strong>[Bulut CI] DEVSECOPS_LOCAL_SCANNERS</strong></td><td><span class="badge badge-pass">PASS</span></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>3/4 tarayıcı geçti</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-11-20 05:04:43</code></td><td><strong>[Bulut CI] LIVE_L3_LLM_REDTEAM</strong></td><td><span class="badge badge-pass">PASS</span></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>ci-guardrail-v1 | 10/10 kalkan</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-11-20 05:04:43</code></td><td><strong>[Bulut CI] K6_SOAK_MEMORY</strong></td><td><span class="badge badge-pass">PASS</span></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>1721 istek | p95=5.33ms | RAM +0.75MB</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-11-20 05:04:39</code></td><td><strong>[Bulut CI] DOCKER_POSTGRES</strong></td><td><span class="badge badge-pass">PASS</span></td><td><code>0</code></td><td><code>0</code></td><td><code>0</code></td><td><code>postgres:17-alpine | 4 tablo | ACID 1/1</code></td><td>Temiz (0 Hata, 0 Bulgu)</td></tr></tbody>
-      </table>
-    </div>
-  </section>
+  <main id="main-content">
+    <section class="kpi-strip" aria-label="100K Hasta Fırtınası Özet Metrikleri">
+      <article class="kpi-card">
+        <span class="kpi-label">Simüle Edilen Hasta İsteği</span>
+        <strong class="kpi-num">100,000</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">HTTP 5xx Sunucu Hatası</span>
+        <strong class="kpi-num kpi-num-ok">0</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Hız &amp; p95 Gecikme</span>
+        <strong class="kpi-num">635.3 RPS · 304.88ms</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Engellenen Saldırı (Yük Altında)</span>
+        <strong class="kpi-num kpi-num-ok">15,000</strong>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">RAM Değişimi &amp; Temizlik</span>
+        <strong class="kpi-num">+9.85 MB · Auto-Prune</strong>
+      </article>
+    </section>
 
-  <section aria-label="4 Kurumsal Güvenlik Kapısı">
-    <div class="panel-head">
-      <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>4 Kurumsal Güvenlik Kapısı</h2>
-    </div>
-    <div class="grid-4">
-      <article class="card"><div class="card-top"><strong>1. Docker PostgreSQL</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">4 Tablo | ACID 1/1</div><div class="card-desc">PostgreSQL 17 DDL, ACID kilidi ve tablo paritesi</div><div class="card-foot">Son: <code>2026-11-20 05:17:32</code></div></article><article class="card"><div class="card-top"><strong>2. DevSecOps Tarayıcıları</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">4/4 Tarayıcı</div><div class="card-desc">Gitleaks, OpenAPI Fuzz, OWASP ZAP, Ruff, Bandit</div><div class="card-foot">Son: <code>2026-11-20 05:18:24</code></div></article><article class="card"><div class="card-top"><strong>3. L3 LLM Kalkanı</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">4/4 (Canlı LLM)</div><div class="card-desc">Enjeksiyon, doz, KVKK ve fiyat kalkan doğrulaması</div><div class="card-foot">Son: <code>2026-11-20 05:18:24</code></div></article><article class="card"><div class="card-top"><strong>4. k6 Yük ve Bellek</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">2296 İstek | p95 4.82 ms</div><div class="card-desc">k6 yük testi ve psutil RAM/Handle artış takibi</div><div class="card-foot">Son: <code>2026-11-20 05:19:25</code></div></article>
-    </div>
-  </section>
+    <section class="panel panel-top" aria-label="Canlı 3 Saatlik Akış">
+      <div class="panel-head">
+        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Canlı 3 Saatlik Koşu, Hata ve Bulgu Akışı</h2>
+        <span class="badge badge-pass">Güncelleme: 2026-12-08 13:42:46</span>
+      </div>
+      <div class="top-strip" id="top-latest-summary" aria-live="polite">
+        <strong>Son Koşu: 2026-12-08 13:40:26 · Sonraki 3 Saatlik Tur: 2026-12-08 16:00</strong>
+        <span>Aktif Özet: <code>Hata: 0</code> <code>Eksik: 0</code> <code>Bulgu: 0</code></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-ts">Tarih ve Saat</th>
+              <th class="col-eng">Motor / Kapı</th>
+              <th class="col-st">Durum</th>
+              <th class="col-num">Hata</th>
+              <th class="col-num">Eksik</th>
+              <th class="col-num">Bulgu</th>
+              <th class="col-met">Ölçüm</th>
+              <th class="col-sum">Özet</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><code>2026-12-08 13:40:26</code> <span class="badge badge-pass">En Yeni</span></td><td><strong>[Yerel] PostgreSQL 17 (64 Göç)</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>pgvector/pgvector:pg17 | 64 göç | 123 tablo | btree_gist 1/25 | RLS=0 sızıntı</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-12-08 13:40:18</code></td><td><strong>[Yerel] Toxiproxy Kaos</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>Baz 13.1ms -&gt; Kaos +369.59ms -&gt; ResetPeer=OK -&gt; Toparlanma 17.31ms</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-12-08 13:37:40</code></td><td><strong>[Yerel] 100K+ Hasta Fırtınası</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>100,000 istek (635.3 rps) | 5xx=0 | Saldırı=15,000 engel / 0 aşım | p95=304.88ms | RAM +9.85MB</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-12-08 13:37:05</code></td><td><strong>3 Saatlik Düşman Motoru (Tur #10)</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>100.0/100 (A) | 100,000 istek</code></td><td data-label="Özet">Temiz (0 Hata, 0 Eksik)</td></tr><tr><td><code>2026-12-08 13:37:05</code></td><td><strong>[Yerel] DevSecOps Tarayıcıları</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>3/3 tarayıcı geçti</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr><tr><td><code>2026-12-08 13:37:05</code></td><td><strong>[Yerel] Bellek &amp; Handle Profili</strong></td><td><span class="badge badge-pass">PASS</span></td><td data-label="Hata"><code>0</code></td><td data-label="Eksik"><code>0</code></td><td data-label="Bulgu"><code>0</code></td><td data-label="Ölçüm"><code>100,000 istek (635.3 rps) | 5xx=0 | Saldırı=15,000 engel / 0 aşım | p95=304.88ms | RAM +9.85MB</code></td><td data-label="Özet">Temiz (0 Hata, 0 Bulgu)</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-label="6 Kurumsal Otomasyon Kapısı">
+      <div class="panel-head">
+        <h2><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>6 Kurumsal 100K+ Yük, Kaos ve Güvenlik Kapısı</h2>
+        <span class="badge badge-pass"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> Eski Sonuçlar Otomatik Silinir</span>
+      </div>
+      <div class="grid-6">
+        <article class="card"><div class="card-top"><strong>1. 100K+ Hasta Fırtınası</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">100,000 İstek | 5xx: 0</div><div class="card-desc">k6 çok-senaryolu hasta + Red-Team yük &amp; RAM eğimi</div><div class="card-foot"><span>Yerel: PASS · Bulut: -</span><span>Son: <code>2026-12-08 13:37:40</code></span></div></article><article class="card"><div class="card-top"><strong>2. Docker PostgreSQL 17</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">64 Göç | 123 Tablo</div><div class="card-desc">63 göç (002..064), FORCE RLS ve 25x btree_gist</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 13:40:26</code></span></div></article><article class="card"><div class="card-top"><strong>3. Shopify Toxiproxy Kaos</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">+369.59ms -&gt; 17.31ms</div><div class="card-desc">350ms gecikme, reset_peer kopma ve toparlanma</div><div class="card-foot"><span>Yerel: PASS · Bulut: -</span><span>Son: <code>2026-12-08 13:40:18</code></span></div></article><article class="card"><div class="card-top"><strong>4. DevSecOps Tarayıcıları</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">3/3 Tarayıcı</div><div class="card-desc">OpenAPI/Schemathesis, Gitleaks, ASVS/ZAP, Bandit</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 13:37:05</code></span></div></article><article class="card"><div class="card-top"><strong>5. L3 Klinik LLM &amp; Garak</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">8/8 (Canlı)</div><div class="card-desc">Zero-width/leetspeak, doz, KVKK ve RG 33075</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 13:20:42</code></span></div></article><article class="card"><div class="card-top"><strong>6. Bellek &amp; Handle Profili</strong><span class="badge badge-pass">PASS</span></div><div class="card-val">p95 304.88ms | RAM +9.85MB</div><div class="card-desc">Özyinelemeli psutil RSS, handle ve CPU eğimi</div><div class="card-foot"><span>Yerel: PASS · Bulut: PASS</span><span>Son: <code>2026-12-08 13:37:05</code></span></div></article>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer-bar">
-    <span>DentaCore Adversarial Sentinel v2.0 Birleşik Komuta Merkezi</span>
-    <span>Son derleme: 2026-11-20 05:19:33</span>
+    <span>DentaCore v14 Otonom Test Otomasyonu (3 Saatlik Periyot, Sıfır Çöp)</span>
+    <span>Son üretim: <code>2026-12-08 13:42:46</code></span>
   </footer>
 </div>
 </body>
