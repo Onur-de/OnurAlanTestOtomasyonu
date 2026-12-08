@@ -36,13 +36,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test-and-deploy:
-    name: 3 Saatlik 8 Kapılı Hasta Fırtınası ve Canlı Panel Yayını
+  build-and-test:
+    name: 3 Saatlik 8 Kapılı Hasta Fırtınası ve Paketleme
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
 
     steps:
       - name: Depoyu indir
@@ -126,6 +123,7 @@ jobs:
           [ -f veri/unified_data.js ] && cp veri/unified_data.js _site/veri/unified_data.js || true
           [ -f veri/dashboard_data.js ] && cp veri/dashboard_data.js _site/veri/dashboard_data.js || true
           touch _site/.nojekyll
+          ls -la _site
 
       - name: GitHub Pages yapılandır
         uses: actions/configure-pages@v6
@@ -133,54 +131,8 @@ jobs:
       - name: Pages paketini yükle
         uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages
           path: "_site"
-
-      - name: Pre-deploy Pages Lock Guard
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          API="https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/deployments/${GITHUB_SHA}"
-          for i in 1 2 3 4; do
-            CODE=$(curl -s -o /tmp/pg_dep.json -w "%{http_code}" \
-              -H "Authorization: Bearer ${GH_TOKEN}" \
-              -H "Accept: application/vnd.github+json" "$API" || echo "000")
-            if [ "$CODE" = "200" ]; then
-              ST=$(python3 -c "import json; print((json.load(open('/tmp/pg_dep.json')).get('status') or '').lower())" 2>/dev/null || echo "")
-              if [ "$ST" = "queued" ] || [ "$ST" = "in_progress" ] || [ "$ST" = "building" ]; then
-                curl -s -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
-                  -H "Accept: application/vnd.github+json" "${API}/cancel" || true
-                sleep 5
-              else
-                break
-              fi
-            else
-              break
-            fi
-          done
-
-      - name: GitHub Pages canlı yayını
-        id: deployment
-        continue-on-error: true
-        uses: actions/deploy-pages@v5
-
-      - name: Recover Stuck Pages Lock Before Retry
-        if: steps.deployment.outcome == 'failure'
-        shell: bash
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          API="https://api.github.com/repos/${GITHUB_REPOSITORY}/pages/deployments/${GITHUB_SHA}"
-          curl -s -X POST -H "Authorization: Bearer ${GH_TOKEN}" \
-            -H "Accept: application/vnd.github+json" "${API}/cancel" || true
-          sleep 8
-
-      - name: GitHub Pages yedek yayını
-        id: deployment_retry
-        if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v5
 
       - name: Yalnız en güncel 3 saatlik bulut özetini kaydet (sıfır şişme)
         shell: bash
@@ -205,3 +157,16 @@ jobs:
               sleep 3
             done
           fi
+
+  deploy:
+    name: GitHub Pages Canlı Yayın
+    needs: build-and-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages canlı yayını
+        id: deployment
+        uses: actions/deploy-pages@v5
