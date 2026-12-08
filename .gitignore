@@ -33,5 +33,6 @@ backups/
 # Isolated ephemeral sandbox & daily local LLM cache (never push external project state)
 veri/ephemeral_sandbox/
 veri/llm_redteam_cache.json
+veri/*.log
 _site/
 _dry_run_only/
