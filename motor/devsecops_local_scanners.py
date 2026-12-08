@@ -166,7 +166,7 @@ def run_openapi_schema_fuzzer(
     ]
 
     paths = schema.get("paths") or {}
-    with httpx.Client(timeout=6.0, headers=hdrs) as cli:
+    with httpx.Client(timeout=12.0, headers=hdrs) as cli:
         for route, ops in paths.items():
             if any(skip in route for skip in ("/auth/logout", "/auth/password", "/sessions/revoke", "/permissions", "/active", "/backup/restore-test", "/anonymize")):
                 continue
@@ -240,7 +240,8 @@ def run_openapi_schema_fuzzer(
         res["schemathesis_docker_status"] = "SKIP(image_missing)"
 
     res["status"] = "PASS" if not res["http_5xx_errors"] else "FAIL"
-    res["detail"] = f"routes={res['routes_fuzzed']}, reqs={res['requests_sent']}, 5xx={len(res['http_5xx_errors'])}, schemathesis={res['schemathesis_docker_status']}"
+    err_hint = ("; ".join(res["http_5xx_errors"][:2]))[:160]
+    res["detail"] = f"routes={res['routes_fuzzed']}, reqs={res['requests_sent']}, 5xx={len(res['http_5xx_errors'])}, schemathesis={res['schemathesis_docker_status']}" + (f" [{err_hint}]" if err_hint else "")
     res["duration_sec"] = round(time.perf_counter() - t0, 2)
     return res
 

@@ -1,8 +1,9 @@
 @echo off
 chcp 65001 >nul
 set PYTHONDONTWRITEBYTECODE=1
+set PYTHONUNBUFFERED=1
 set "ROOT_DIR=%~dp0.."
-"C:\Users\onura\anaconda3\python.exe" -B -X utf8 "%~dp0adversarial_engine.py" --turns 1 --patients 100000 --sync-mirror > "%ROOT_DIR%\veri\son_3saat_gorev.log" 2>&1
+"C:\Users\onura\anaconda3\python.exe" -B -u -X utf8 "%~dp0adversarial_engine.py" --turns 1 --patients 100000 --sync-mirror > "%ROOT_DIR%\veri\son_3saat_gorev.log" 2>&1
 set "RUN_RC=%ERRORLEVEL%"
 
 REM Yerel 100K+ sonucu guvenli sekilde GitHub ve canli Pages'a senkronla (eski sonuclar zaten silindi)

@@ -30,6 +30,7 @@ import logging
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -586,6 +587,7 @@ def run_massive_patient_storm(
     prof_t.start()
 
     try:
+        k6_flags = getattr(subprocess, "NORMAL_PRIORITY_CLASS", 0x00000020) if sys.platform.startswith("win") else 0
         kp = subprocess.run(  # noqa: S603
             [
                 k6_exe,
@@ -601,6 +603,7 @@ def run_massive_patient_storm(
             encoding="utf-8",
             errors="ignore",
             timeout=timeout_sec,
+            creationflags=k6_flags,
         )
         stop_evt.set()
         prof_t.join(timeout=4)

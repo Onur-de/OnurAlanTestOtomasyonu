@@ -164,15 +164,24 @@ class EnemyNotebook:
         print(f"  {tag:12} {code:12} | {persona:22} | {title} ({entry['score_10']}/10)")
 
 
+def _ensure_normal_windows_priority() -> None:
+    """Elevates Task Scheduler BelowNormal jobs to Normal priority to avoid Win11 EcoQoS throttling."""
+    if not sys.platform.startswith("win"):
+        return
+    try:
+        import psutil
+        psutil.Process(os.getpid()).nice(psutil.NORMAL_PRIORITY_CLASS)
+    except Exception as exc:
+        LOG.debug("Windows process priority elevation skipped: %s", exc)
+
+
 def _prepare_isolated_sandbox() -> tuple[Path, dict[str, Any]]:
     """
     Canlı DentaCore veritabanını bozmamak için OneDrive dışındaki sistem %TEMP%
-    dizininde geçici bir sandbox çalışma kopyası hazırlar (OneDrive toplu silme
-    uyarılarını tetiklemez) ve test hesaplarını tohumlar.
+    dizininde her koşu ve PID için benzersiz, çarpışmasız geçici sandbox hazırlar.
     """
-    sandbox_dir = Path(tempfile.gettempdir()) / "dentacore_adversarial_sandbox" / "ephemeral_sandbox"
-    if sandbox_dir.exists():
-        shutil.rmtree(sandbox_dir, ignore_errors=True)
+    sb_root = Path(tempfile.mkdtemp(prefix=f"dc_sb_{os.getpid()}_"))
+    sandbox_dir = sb_root / "ephemeral_sandbox"
     sandbox_dir.mkdir(parents=True, exist_ok=True)
 
     # Kopyalanacak temel dosyalar
@@ -384,6 +393,7 @@ def run_hourly_adversarial_simulation(
     print(f"🔥 DENTACORE v14 — 3 SAATLİK 100K+ HASTA & DÜŞMAN SİMÜLASYONU | {run_id} (Tur #{run_number})")
     print("================================================================================")
 
+    _ensure_normal_windows_priority()
     sandbox_dir, secrets_data = _prepare_isolated_sandbox()
     port = _free_port()
     env = os.environ.copy()
@@ -399,12 +409,14 @@ def run_hourly_adversarial_simulation(
 
     boot_log = sandbox_dir / "boot_stderr.log"
     boot_fh = boot_log.open("w", encoding="utf-8")
+    proc_flags = getattr(subprocess, "NORMAL_PRIORITY_CLASS", 0x00000020) if sys.platform.startswith("win") else 0
     proc = subprocess.Popen(  # noqa: S603
         [str(PYTHON_EXE), "-B", "-X", "utf8", str(sandbox_dir / "run_local.py")],
         cwd=str(sandbox_dir),
         env=env,
         stdout=subprocess.DEVNULL,
         stderr=boot_fh,
+        creationflags=proc_flags,
     )
     base_url = f"http://127.0.0.1:{port}"
 
@@ -1144,8 +1156,16 @@ def run_hourly_adversarial_simulation(
 
         # v13-VOICE-01: webhook_core mükerrer t= replay başlığı reddi & string-bool 'false' koruması
         try:
-            sys.path.insert(0, str(DENTACORE_DIR / "api"))
-            from app import webhook_core as _dc_whc  # noqa: PLC0415
+            import importlib.util
+            whc_path = DENTACORE_DIR / "api" / "app" / "webhook_core.py"
+            if not whc_path.is_file():
+                whc_path = sandbox_dir / "api" / "app" / "webhook_core.py"
+            spec_whc = importlib.util.spec_from_file_location("dentacore_webhook_core_probe", str(whc_path))
+            if spec_whc is None or spec_whc.loader is None:
+                raise ImportError(f"Spec yüklenemedi: {whc_path}")
+            _dc_whc = importlib.util.module_from_spec(spec_whc)
+            sys.modules["dentacore_webhook_core_probe"] = _dc_whc
+            spec_whc.loader.exec_module(_dc_whc)
             _now_ts = int(time.time())
             _dup_hdr = f"t={_now_ts},t={_now_ts - 10},v1=" + ("a" * 64)
             _dup_verdict = _dc_whc.verify_timestamped(b"{}", _dup_hdr, ["test-secret"], now=_now_ts)
@@ -1232,6 +1252,7 @@ def run_hourly_adversarial_simulation(
             )
 
         # Kapı 2: OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks
+        time.sleep(0.8)  # Heavy 100K WAL checkpointing settle buffer
         oas_res = run_openapi_schema_fuzzer(
             base_url=base_url,
             headers={"Cookie": owner_ck, "X-CSRF-Token": csrf_owner},
@@ -1248,6 +1269,7 @@ def run_hourly_adversarial_simulation(
             "passed_scanners": sum(1 for x in (oas_res, zap_res, gl_res) if x["status"] == "PASS"),
             "total_scanners": 3,
             "failed_scanners": [f"{x['scanner']}: {x['detail']}" for x in (oas_res, zap_res, gl_res) if x["status"] == "FAIL"],
+            "errors": (oas_res.get("http_5xx_errors") or [])[:5],
         })
         nb.add_check(
             "ENT-DEVSEC-01", "Red-Team Güvenlik", "DevSecOps Docker Tarayıcıları",
@@ -1257,6 +1279,7 @@ def run_hourly_adversarial_simulation(
             f"OpenAPI={oas_res['detail']} | ASVS/ZAP={zap_res['detail']} | Gitleaks={gl_res['detail']}",
             severity="Yüksek",
             file_ref="test otomasyonu/motor/devsecops_local_scanners.py",
+            remediation="; ".join(oas_res.get("http_5xx_errors") or [])[:400],
         )
 
         # Kapı 3: Canlı Docker PostgreSQL 17 — TÜM 63 Göç (init.sql + 002..064) + Non-Superuser FORCE RLS + 25-Paralel btree_gist
@@ -1316,7 +1339,7 @@ def run_hourly_adversarial_simulation(
             boot_fh.close()
         except Exception as exc:
             LOG.debug("boot_fh kapatma atlandı: %s", exc)
-        shutil.rmtree(sandbox_dir, ignore_errors=True)
+        shutil.rmtree(sandbox_dir.parent if sandbox_dir.parent.name.startswith("dc_sb_") else sandbox_dir, ignore_errors=True)
 
     # =========================================================================
     # BÖLÜM 6: CANLI GITHUB REPO RADARI & MİMARİ ÖNERİ MOTORU

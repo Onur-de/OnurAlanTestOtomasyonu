@@ -229,10 +229,15 @@ def prune_old_results(
         except Exception as exc:
             LOG.debug("log kirpma atlandi (%s): %s", log_f, exc)
 
-    # 6. Clean temp sandbox leftovers outside OneDrive
-    tmp_sb = Path(tempfile.gettempdir()) / "dentacore_adversarial_sandbox"
-    if tmp_sb.is_dir():
-        _rm_path(tmp_sb)
+    # 6. Clean stale temp sandbox leftovers older than 2h (never touch another concurrent run's active sandbox)
+    tmp_root = Path(tempfile.gettempdir())
+    cutoff_ts = time.time() - 7200
+    for stale_sb in [tmp_root / "dentacore_adversarial_sandbox", *tmp_root.glob("dc_sb_*")]:
+        try:
+            if stale_sb.is_dir() and stale_sb.stat().st_mtime < cutoff_ts:
+                _rm_path(stale_sb)
+        except Exception as exc:
+            LOG.debug("Eski gecici sandbox temizleme atlandi (%s): %s", stale_sb, exc)
 
     return {
         "pruned_at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M:%S"),
