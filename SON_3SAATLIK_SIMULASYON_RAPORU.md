@@ -1,26 +1,26 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-09 17:18:21`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-09 18:09:19`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-09 17:06:29` | **Tur #15** | **98.5/100 (A)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
+| `2026-12-09 18:00:01` | **Tur #16** | **98.5/100 (A)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #15 : `RUN-20261209-170629-T15` (2026-12-09 17:06:29)
+## 3 SAATLİK DENETİM TURU #16 : `RUN-20261209-180001-T16` (2026-12-09 18:00:01)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`166.1 RPS`, `80 VU`, süre `604.42 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`210.0 RPS`, `80 VU`, süre `479.21 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=258.64ms` · `p90=794.13ms` · `p95=1085.52ms` · `p99=1806.64ms` · `TTFB p95=1072.83ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `130.45 -> 143.89 MB` (Fark `+13.44 MB`, Eğim `0.21 MB/dk`) · Handle `312 -> 264` · CPU Tepe `%4.3`
+- **Gecikme Dağılımı:** `p50=229.3ms` · `p90=658.19ms` · `p95=823.07ms` · `p99=1121.48ms` · `TTFB p95=809.49ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `132.91 -> 146.86 MB` (Fark `+13.95 MB`, Eğim `0.51 MB/dk`) · Handle `312 -> 364` · CPU Tepe `%4.1`
 - **Shopify Toxiproxy Kaos Kapısı:** `SKIP` (-)
 
 ### 2. Genel Karne (`98.5 / 100` — `A`)
-- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `-1.5 puan`
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
 - **Koşulan Derin Kontrol & Saldırı:** `44` senaryo (`43` tam geçiş, `1` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
@@ -52,11 +52,10 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: big-list-of-naughty-strings OR unicode fuzzing security`):**
-- **[danielmiessler/SecLists](https://github.com/danielmiessler/SecLists)** (75216 ★ | `PHP`): SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, pa
-- **[antonio-morales/Fuzzing101](https://github.com/antonio-morales/Fuzzing101)** (3950 ★ | `Multi`): An step by step fuzzing tutorial. A GitHub Security Lab initiative 
-- **[google/honggfuzz](https://github.com/google/honggfuzz)** (3419 ★ | `C`): Security oriented software fuzzer. Supports evolutionary, feedback-driven fuzzing based on code coverage (SW and HW based)
-- **[rtcatc/Packer-Fuzzer](https://github.com/rtcatc/Packer-Fuzzer)** (3245 ★ | `Python`): Packer Fuzzer is a fast and efficient scanner for security detection of websites constructed by javascript module bundler such as Webpack. 
+**Canlı GitHub API Keşifleri (`Sorgu: promptfoo OR garak llm red teaming prompt injection`):**
+- **[AISecurityConsortium/AIGoat](https://github.com/AISecurityConsortium/AIGoat)** (581 ★ | `Python`): AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th
+- **[requie/LLMSecurityGuide](https://github.com/requie/LLMSecurityGuide)** (166 ★ | `Multi`): A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def
+- **[NuGuardAI/nuguard](https://github.com/NuGuardAI/nuguard)** (74 ★ | `Python`): AI red-teaming tool and LLM security framework to evaluate agentic AI applications. Tests prompt injections, handles vulnerability assessment, SBOM generation, and static analysis.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |

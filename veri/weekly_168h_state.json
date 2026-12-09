@@ -1,16 +1,16 @@
 {
-  "last_run_number": 15,
+  "last_run_number": 16,
   "current_week_epoch": 1,
-  "current_slot_168": 15,
-  "remaining_unique_hours_in_week": 41,
-  "total_unique_payload_hashes_stored": 42,
+  "current_slot_168": 16,
+  "remaining_unique_hours_in_week": 40,
+  "total_unique_payload_hashes_stored": 45,
   "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-14",
-    "description": "Randevu İptali -> Bekleme Listesi (Waitlist) Otomatik Dalga Teklifi & Arşivlenen Hastanın 7 Uç Noktadan Tam İzolasyonu"
+    "code": "SUB-15",
+    "description": "Çok Şubeli Envanter Kritik Stok Alarmı, Negatif Stok Kalkanı & Şubeler Arası (İstanbul -> Bursa/Ankara) Stok Transferi"
   },
   "active_submethod_2": {
-    "code": "SUB-20",
-    "description": "Panoramik Röntgen / Ağız İçi Fotoğraf Laplacian Bulanıklık Kalite Kontrolü (QC) ve Fernet AES-128 Şifreli Medya Saklama"
+    "code": "SUB-21",
+    "description": "Brute-Force Parola Kilitlenme (failed_count / HTTP 423), TOTP 2FA Replay Engeli ve Oturum Boşta Kalma (Idle Revoke) Testi"
   }
 }
