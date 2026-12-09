@@ -1,35 +1,7 @@
 {
-  "api_status": "LIVE_GITHUB_API",
-  "live_query": "promptfoo OR garak llm red teaming prompt injection",
-  "live_hits": [
-    {
-      "full_name": "AISecurityConsortium/AIGoat",
-      "html_url": "https://github.com/AISecurityConsortium/AIGoat",
-      "stargazers_count": 581,
-      "language": "Python",
-      "description": "AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th",
-      "updated_at": "2026-12-09",
-      "query_used": "promptfoo OR garak llm red teaming prompt injection"
-    },
-    {
-      "full_name": "requie/LLMSecurityGuide",
-      "html_url": "https://github.com/requie/LLMSecurityGuide",
-      "stargazers_count": 166,
-      "language": "Multi",
-      "description": "A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def",
-      "updated_at": "2026-12-08",
-      "query_used": "promptfoo OR garak llm red teaming prompt injection"
-    },
-    {
-      "full_name": "NuGuardAI/nuguard",
-      "html_url": "https://github.com/NuGuardAI/nuguard",
-      "stargazers_count": 74,
-      "language": "Python",
-      "description": "AI red-teaming tool and LLM security framework to evaluate agentic AI applications. Tests prompt injections, handles vulnerability assessment, SBOM generation, and static analysis.",
-      "updated_at": "2026-12-07",
-      "query_used": "promptfoo OR garak llm red teaming prompt injection"
-    }
-  ],
+  "api_status": "CACHE_FALLBACK (ConnectError)",
+  "live_query": "playwright exploratory testing monkey testing web",
+  "live_hits": [],
   "recommendations": [
     {
       "gap_id": "GAP-WA-NLP",

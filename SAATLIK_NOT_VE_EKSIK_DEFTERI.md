@@ -1,22 +1,22 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-09 18:09:19`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-09 21:09:21`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-09 18:00:01` | **Tur #16** | **98.5/100 (A)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
+| `2026-12-09 21:00:01` | **Tur #17** | **98.5/100 (A)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #16 : `RUN-20261209-180001-T16` (2026-12-09 18:00:01)
+## 3 SAATLİK DENETİM TURU #17 : `RUN-20261209-210001-T17` (2026-12-09 21:00:01)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`210.0 RPS`, `80 VU`, süre `479.21 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`211.3 RPS`, `80 VU`, süre `475.24 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=229.3ms` · `p90=658.19ms` · `p95=823.07ms` · `p99=1121.48ms` · `TTFB p95=809.49ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `132.91 -> 146.86 MB` (Fark `+13.95 MB`, Eğim `0.51 MB/dk`) · Handle `312 -> 364` · CPU Tepe `%4.1`
+- **Gecikme Dağılımı:** `p50=230.43ms` · `p90=648.32ms` · `p95=817.86ms` · `p99=1087.38ms` · `TTFB p95=804.31ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `130.09 -> 145.97 MB` (Fark `+15.88 MB`, Eğim `0.28 MB/dk`) · Handle `312 -> 374` · CPU Tepe `%4.2`
 - **Shopify Toxiproxy Kaos Kapısı:** `SKIP` (-)
 
 ### 2. Genel Karne (`98.5 / 100` — `A`)
@@ -50,12 +50,10 @@
 
 ---
 
-### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
+### 5. GitHub Açık Kaynak Repo Radarı (`CACHE_FALLBACK (ConnectError)`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: promptfoo OR garak llm red teaming prompt injection`):**
-- **[AISecurityConsortium/AIGoat](https://github.com/AISecurityConsortium/AIGoat)** (581 ★ | `Python`): AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th
-- **[requie/LLMSecurityGuide](https://github.com/requie/LLMSecurityGuide)** (166 ★ | `Multi`): A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def
-- **[NuGuardAI/nuguard](https://github.com/NuGuardAI/nuguard)** (74 ★ | `Python`): AI red-teaming tool and LLM security framework to evaluate agentic AI applications. Tests prompt injections, handles vulnerability assessment, SBOM generation, and static analysis.
+**Canlı GitHub API Keşifleri (`Sorgu: playwright exploratory testing monkey testing web`):**
+- Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
