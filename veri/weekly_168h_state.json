@@ -1,16 +1,16 @@
 {
-  "last_run_number": 14,
+  "last_run_number": 15,
   "current_week_epoch": 1,
-  "current_slot_168": 14,
-  "remaining_unique_hours_in_week": 42,
-  "total_unique_payload_hashes_stored": 39,
+  "current_slot_168": 15,
+  "remaining_unique_hours_in_week": 41,
+  "total_unique_payload_hashes_stored": 42,
   "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-13",
-    "description": "Yüksek Riskli Hasta Yaşam Döngüsü (4 Kırmızı Bayraklı Anamnez -> Tek Kullanımlık Token Replay -> Post-Op 9/10 Ağrı Alarmı)"
+    "code": "SUB-14",
+    "description": "Randevu İptali -> Bekleme Listesi (Waitlist) Otomatik Dalga Teklifi & Arşivlenen Hastanın 7 Uç Noktadan Tam İzolasyonu"
   },
   "active_submethod_2": {
-    "code": "SUB-19",
-    "description": "Memnuniyetsiz Hasta (1-3 Yıldız) Google Haritalar Kalkanı (/form/geri-bildirim HMAC CSRF) & Başhekim İç Alarmı"
+    "code": "SUB-20",
+    "description": "Panoramik Röntgen / Ağız İçi Fotoğraf Laplacian Bulanıklık Kalite Kontrolü (QC) ve Fernet AES-128 Şifreli Medya Saklama"
   }
 }
