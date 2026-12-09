@@ -1,6 +1,6 @@
 {
-  "api_status": "CACHE_FALLBACK (ConnectError)",
-  "live_query": "playwright exploratory testing monkey testing web",
+  "api_status": "LIVE_GITHUB_API",
+  "live_query": "bandit python security ast scanner OR semgrep rules",
   "live_hits": [],
   "recommendations": [
     {

@@ -1,16 +1,16 @@
 {
-  "last_run_number": 17,
+  "last_run_number": 18,
   "current_week_epoch": 1,
-  "current_slot_168": 17,
-  "remaining_unique_hours_in_week": 39,
-  "total_unique_payload_hashes_stored": 48,
+  "current_slot_168": 18,
+  "remaining_unique_hours_in_week": 38,
+  "total_unique_payload_hashes_stored": 51,
   "active_day_title": "GÜN 3 (Saat 49-72): OWASP API Penetrasyon & 5-Rol Çapraz Yetki (RBAC/IDOR) Matrisi",
   "active_submethod_1": {
-    "code": "SUB-15",
-    "description": "Çok Şubeli Envanter Kritik Stok Alarmı, Negatif Stok Kalkanı & Şubeler Arası (İstanbul -> Bursa/Ankara) Stok Transferi"
+    "code": "SUB-16",
+    "description": "Kliniğe Özel 3 Farklı AI Fiyat Politikası (Ücretsiz Muayene / Başlangıç Aralığı / Doğrudan Uzman Devri) Canlı Geçiş Testi"
   },
   "active_submethod_2": {
-    "code": "SUB-22",
-    "description": "16 Yabancı Dilde (TR/EN/DE/AR/RU/FR/NL/ES/IT/FA/AZ/UK/BG/RO/EL/HE) Acil Triyaj (112) ve Nöbetçi Hekim Alarmı"
+    "code": "SUB-23",
+    "description": "SQLite (run_local.py) <-> PostgreSQL (api/app/panel.py & 002_platform.sql) 94 Route ve Tablo Şeması Tam Parite Denetimi"
   }
 }

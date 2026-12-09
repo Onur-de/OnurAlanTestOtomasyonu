@@ -1,22 +1,22 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-09 21:09:21`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-10 00:11:15`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-09 21:00:01` | **Tur #17** | **98.5/100 (A)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
+| `2026-12-10 00:00:01` | **Tur #18** | **98.5/100 (A)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #17 : `RUN-20261209-210001-T17` (2026-12-09 21:00:01)
+## 3 SAATLİK DENETİM TURU #18 : `RUN-20261210-000001-T18` (2026-12-10 00:00:01)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`211.3 RPS`, `80 VU`, süre `475.24 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`211.6 RPS`, `80 VU`, süre `477.01 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=230.43ms` · `p90=648.32ms` · `p95=817.86ms` · `p99=1087.38ms` · `TTFB p95=804.31ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `130.09 -> 145.97 MB` (Fark `+15.88 MB`, Eğim `0.28 MB/dk`) · Handle `312 -> 374` · CPU Tepe `%4.2`
+- **Gecikme Dağılımı:** `p50=234.14ms` · `p90=638.92ms` · `p95=802.22ms` · `p99=1076.48ms` · `TTFB p95=786.51ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `134.03 -> 146.41 MB` (Fark `+12.38 MB`, Eğim `0.24 MB/dk`) · Handle `312 -> 364` · CPU Tepe `%4.3`
 - **Shopify Toxiproxy Kaos Kapısı:** `SKIP` (-)
 
 ### 2. Genel Karne (`98.5 / 100` — `A`)
@@ -50,9 +50,9 @@
 
 ---
 
-### 5. GitHub Açık Kaynak Repo Radarı (`CACHE_FALLBACK (ConnectError)`, CJK/Spam=0)
+### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: playwright exploratory testing monkey testing web`):**
+**Canlı GitHub API Keşifleri (`Sorgu: bandit python security ast scanner OR semgrep rules`):**
 - Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
