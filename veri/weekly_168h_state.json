@@ -1,16 +1,16 @@
 {
-  "last_run_number": 18,
+  "last_run_number": 19,
   "current_week_epoch": 1,
-  "current_slot_168": 18,
-  "remaining_unique_hours_in_week": 38,
-  "total_unique_payload_hashes_stored": 51,
+  "current_slot_168": 19,
+  "remaining_unique_hours_in_week": 37,
+  "total_unique_payload_hashes_stored": 54,
   "active_day_title": "GÜN 3 (Saat 49-72): OWASP API Penetrasyon & 5-Rol Çapraz Yetki (RBAC/IDOR) Matrisi",
   "active_submethod_1": {
-    "code": "SUB-16",
-    "description": "Kliniğe Özel 3 Farklı AI Fiyat Politikası (Ücretsiz Muayene / Başlangıç Aralığı / Doğrudan Uzman Devri) Canlı Geçiş Testi"
+    "code": "SUB-17",
+    "description": "WhatsApp & Instagram Webhook HMAC-SHA256 İmza Doğrulama, Sahte İmza Reddi (HTTP 401) ve Mükerrer Mesaj (Idempotency) Testi"
   },
   "active_submethod_2": {
-    "code": "SUB-23",
-    "description": "SQLite (run_local.py) <-> PostgreSQL (api/app/panel.py & 002_platform.sql) 94 Route ve Tablo Şeması Tam Parite Denetimi"
+    "code": "SUB-24",
+    "description": "8 Ana Klasör, 9 Satış Paketi (MP4/PPTX/XLSX/PDF/DOCX), 18 HTML Rehberi (Sloplint) ve 35 Python Dosyası Tam Bütünlük Taraması"
   }
 }
