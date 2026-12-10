@@ -1,16 +1,16 @@
 {
-  "last_run_number": 20,
+  "last_run_number": 21,
   "current_week_epoch": 1,
-  "current_slot_168": 20,
-  "remaining_unique_hours_in_week": 36,
-  "total_unique_payload_hashes_stored": 57,
+  "current_slot_168": 21,
+  "remaining_unique_hours_in_week": 35,
+  "total_unique_payload_hashes_stored": 60,
   "active_day_title": "GÜN 3 (Saat 49-72): OWASP API Penetrasyon & 5-Rol Çapraz Yetki (RBAC/IDOR) Matrisi",
   "active_submethod_1": {
-    "code": "SUB-18",
-    "description": "RFC 5545 iPhone/Android (.ics & webcal://) Takvim Beslemesi, 2 VALARM Hatırlatıcı ve HMAC Token Manipülasyon Engeli"
+    "code": "SUB-19",
+    "description": "Memnuniyetsiz Hasta (1-3 Yıldız) Google Haritalar Kalkanı (/form/geri-bildirim HMAC CSRF) & Başhekim İç Alarmı"
   },
   "active_submethod_2": {
-    "code": "SUB-01",
-    "description": "Durumlu Muhasebe & Bakiye Denkliği Zinciri (Hasta -> 3 Borç -> İndirim -> 2 Tahsilat -> İptal -> Bakiye=Kuruş Kontrolü)"
+    "code": "SUB-02",
+    "description": "5-Turlu Gurbetçi Hasta Sohbet Ağacı (Selam -> Şube -> Tedavi Süresi -> Fiyat/Nakit -> Randevu Saati Bağlama)"
   }
 }

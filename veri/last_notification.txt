@@ -1,4 +1,4 @@
-DentaCore 3 Saatlik Simülasyon [UYARI (1 bulgu / 0x5xx)] | 2026-12-10 21:00:01
-Not: 98.5/100 (A) | Hasta İsteği: 100,000 | HTTP 5xx: 0 | p95: 857.67ms
+DentaCore 3 Saatlik Simülasyon [UYARI (1 bulgu / 0x5xx)] | 2026-12-11 00:00:01
+Not: 98.5/100 (A) | Hasta İsteği: 100,000 | HTTP 5xx: 0 | p95: 852.99ms
 Engellenen Saldırı: 15,000 | Eski sonuçlar silindi.
 Panel: https://onur-de.github.io/OnurAlanTestOtomasyonu/
