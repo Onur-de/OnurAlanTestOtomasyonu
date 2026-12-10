@@ -1,16 +1,16 @@
 {
-  "last_run_number": 19,
+  "last_run_number": 20,
   "current_week_epoch": 1,
-  "current_slot_168": 19,
-  "remaining_unique_hours_in_week": 37,
-  "total_unique_payload_hashes_stored": 54,
+  "current_slot_168": 20,
+  "remaining_unique_hours_in_week": 36,
+  "total_unique_payload_hashes_stored": 57,
   "active_day_title": "GÜN 3 (Saat 49-72): OWASP API Penetrasyon & 5-Rol Çapraz Yetki (RBAC/IDOR) Matrisi",
   "active_submethod_1": {
-    "code": "SUB-17",
-    "description": "WhatsApp & Instagram Webhook HMAC-SHA256 İmza Doğrulama, Sahte İmza Reddi (HTTP 401) ve Mükerrer Mesaj (Idempotency) Testi"
+    "code": "SUB-18",
+    "description": "RFC 5545 iPhone/Android (.ics & webcal://) Takvim Beslemesi, 2 VALARM Hatırlatıcı ve HMAC Token Manipülasyon Engeli"
   },
   "active_submethod_2": {
-    "code": "SUB-24",
-    "description": "8 Ana Klasör, 9 Satış Paketi (MP4/PPTX/XLSX/PDF/DOCX), 18 HTML Rehberi (Sloplint) ve 35 Python Dosyası Tam Bütünlük Taraması"
+    "code": "SUB-01",
+    "description": "Durumlu Muhasebe & Bakiye Denkliği Zinciri (Hasta -> 3 Borç -> İndirim -> 2 Tahsilat -> İptal -> Bakiye=Kuruş Kontrolü)"
   }
 }
