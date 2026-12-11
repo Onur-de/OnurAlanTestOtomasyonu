@@ -1,16 +1,16 @@
 {
-  "last_run_number": 22,
+  "last_run_number": 23,
   "current_week_epoch": 1,
-  "current_slot_168": 22,
-  "remaining_unique_hours_in_week": 34,
-  "total_unique_payload_hashes_stored": 63,
+  "current_slot_168": 23,
+  "remaining_unique_hours_in_week": 33,
+  "total_unique_payload_hashes_stored": 66,
   "active_day_title": "GÜN 3 (Saat 49-72): OWASP API Penetrasyon & 5-Rol Çapraz Yetki (RBAC/IDOR) Matrisi",
   "active_submethod_1": {
-    "code": "SUB-20",
-    "description": "Panoramik Röntgen / Ağız İçi Fotoğraf Laplacian Bulanıklık Kalite Kontrolü (QC) ve Fernet AES-128 Şifreli Medya Saklama"
+    "code": "SUB-21",
+    "description": "Brute-Force Parola Kilitlenme (failed_count / HTTP 423), TOTP 2FA Replay Engeli ve Oturum Boşta Kalma (Idle Revoke) Testi"
   },
   "active_submethod_2": {
-    "code": "SUB-03",
-    "description": "5-Rol x Kritik Uç Nokta Çapraz Yetki (RBAC & IDOR) Sızma Taraması (Anonim/Sekreter/Hekim/Bursa/Ankara/HQ)"
+    "code": "SUB-04",
+    "description": "Adli Bilişim Bit-Flip & Denetim Zinciri Sabotaj Testi (Şifreli Yedek 1-Bayt Bozma & SHA-256 Audit Zincir Doğrulama)"
   }
 }
