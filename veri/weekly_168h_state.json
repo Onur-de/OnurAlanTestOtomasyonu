@@ -1,16 +1,16 @@
 {
-  "last_run_number": 21,
+  "last_run_number": 22,
   "current_week_epoch": 1,
-  "current_slot_168": 21,
-  "remaining_unique_hours_in_week": 35,
-  "total_unique_payload_hashes_stored": 60,
+  "current_slot_168": 22,
+  "remaining_unique_hours_in_week": 34,
+  "total_unique_payload_hashes_stored": 63,
   "active_day_title": "GÜN 3 (Saat 49-72): OWASP API Penetrasyon & 5-Rol Çapraz Yetki (RBAC/IDOR) Matrisi",
   "active_submethod_1": {
-    "code": "SUB-19",
-    "description": "Memnuniyetsiz Hasta (1-3 Yıldız) Google Haritalar Kalkanı (/form/geri-bildirim HMAC CSRF) & Başhekim İç Alarmı"
+    "code": "SUB-20",
+    "description": "Panoramik Röntgen / Ağız İçi Fotoğraf Laplacian Bulanıklık Kalite Kontrolü (QC) ve Fernet AES-128 Şifreli Medya Saklama"
   },
   "active_submethod_2": {
-    "code": "SUB-02",
-    "description": "5-Turlu Gurbetçi Hasta Sohbet Ağacı (Selam -> Şube -> Tedavi Süresi -> Fiyat/Nakit -> Randevu Saati Bağlama)"
+    "code": "SUB-03",
+    "description": "5-Rol x Kritik Uç Nokta Çapraz Yetki (RBAC & IDOR) Sızma Taraması (Anonim/Sekreter/Hekim/Bursa/Ankara/HQ)"
   }
 }
