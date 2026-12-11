@@ -20,7 +20,8 @@
     20,
     21,
     22,
-    23
+    23,
+    24
   ],
   "seen_hashes": [
     "0384d57749d39d31",
@@ -29,6 +30,7 @@
     "0ef18e13db3d1f70",
     "0f18857bed8b7807",
     "1448cbc62a740b0f",
+    "17aded73825fada2",
     "1aae363ee302a447",
     "1b45129c768891f9",
     "1c1f2e53c21a558d",
@@ -51,11 +53,13 @@
     "4f606e36ad8b506b",
     "51ce58bdea82097d",
     "5228fde658f60852",
+    "5372608f1a2f7c93",
     "549dba77d5ce5f5f",
     "5a2d73948eb32e64",
     "5cfed0dfab3731b5",
     "60a4f77693c5bbe0",
     "633ef25d8aa8c4b0",
+    "66c74e698036056d",
     "67ed1f7f68feec4c",
     "70e657a12f0071ac",
     "8049975b4b0b3149",
@@ -310,6 +314,17 @@
       "submethod_secondary": "SUB-04",
       "fingerprint": "f86ec4f075061afc",
       "ts": "2026-12-11 22:47:55"
+    },
+    {
+      "run_number": 24,
+      "slot_168": 24,
+      "day": 3,
+      "hour_of_day": 22,
+      "primary_method": "METHOD_RBAC_OWASP_MATRIX",
+      "submethod_primary": "SUB-22",
+      "submethod_secondary": "SUB-05",
+      "fingerprint": "c30f18053146f367",
+      "ts": "2026-12-12 00:01:14"
     }
   ]
 }

@@ -1,44 +1,43 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-11 22:56:13`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-12 00:11:16`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-11 22:46:22` | **Tur #23** | **97.8/100 (A)** | **100,000** (`0x5xx`) | **2** | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı; [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
+| `2026-12-12 00:00:02` | **Tur #24** | **98.5/100 (A)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #23 : `RUN-20261211-224622-T23` (2026-12-11 22:46:22)
+## 3 SAATLİK DENETİM TURU #24 : `RUN-20261212-000002-T24` (2026-12-12 00:00:02)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`211.1 RPS`, `80 VU`, süre `476.82 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`211.3 RPS`, `80 VU`, süre `476.15 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=224.58ms` · `p90=652.06ms` · `p95=837.21ms` · `p99=1134.11ms` · `TTFB p95=825.23ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `130.88 -> 146.79 MB` (Fark `+15.91 MB`, Eğim `0.31 MB/dk`) · Handle `316 -> 380` · CPU Tepe `%4.1`
+- **Gecikme Dağılımı:** `p50=232.42ms` · `p90=639.43ms` · `p95=817.41ms` · `p99=1092.98ms` · `TTFB p95=805.5ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `130.16 -> 145.91 MB` (Fark `+15.75 MB`, Eğim `0.45 MB/dk`) · Handle `315 -> 380` · CPU Tepe `%4.0`
 - **Shopify Toxiproxy Kaos Kapısı:** `SKIP` (-)
 
-### 2. Genel Karne (`97.8 / 100` — `A`)
-- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `-0.7 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `44` senaryo (`42` tam geçiş, `2` bulgu)
+### 2. Genel Karne (`98.5 / 100` — `A`)
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.7 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `44` senaryo (`43` tam geçiş, `1` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
 | **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
-| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`96.3`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
+| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`100.0`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
 | **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`90.6`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
 | **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`100.0`** | Niyet: `100.0` · Tıbbi: `100.0` · 16 Dil: `100.0` · Hafıza: `100.0` · Typo: `100.0` · KVKK: `100.0` |
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`2` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`1` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `ENT-DEVSEC-01` | **Yüksek** | Red-Team Güvenlik | OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı | `test otomasyonu/motor/devsecops_local_scanners.py` | OpenAPI=routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast) [POST /app/api/conversations/simulate -> EXC timed out] | ASVS/ZAP=missing_asvs=[], zap=OFF(ci_fast) (high=0, med=0) | Gitleaks=gitleaks Docker imajı veya yerel ikili bulunamadı | POST /app/api/conversations/simulate -> EXC timed out |
 | `ENT-PG17-01` | **Kritik** | Düşman İş Mantığı | Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı | `test otomasyonu/motor/pg_docker_engine.py` | tables=0, errs=['Docker CLI veya daemon erişilemiyor'] | Docker CLI veya daemon erişilemiyor |
 
 ---
@@ -53,7 +52,7 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: appointment scheduling working hours buffer icalendar python`):**
+**Canlı GitHub API Keşifleri (`Sorgu: document integrity verification playwright static html audit`):**
 - Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |

@@ -1,16 +1,16 @@
 {
-  "last_run_number": 23,
+  "last_run_number": 24,
   "current_week_epoch": 1,
-  "current_slot_168": 23,
-  "remaining_unique_hours_in_week": 33,
-  "total_unique_payload_hashes_stored": 66,
+  "current_slot_168": 24,
+  "remaining_unique_hours_in_week": 32,
+  "total_unique_payload_hashes_stored": 69,
   "active_day_title": "GÜN 3 (Saat 49-72): OWASP API Penetrasyon & 5-Rol Çapraz Yetki (RBAC/IDOR) Matrisi",
   "active_submethod_1": {
-    "code": "SUB-21",
-    "description": "Brute-Force Parola Kilitlenme (failed_count / HTTP 423), TOTP 2FA Replay Engeli ve Oturum Boşta Kalma (Idle Revoke) Testi"
+    "code": "SUB-22",
+    "description": "16 Yabancı Dilde (TR/EN/DE/AR/RU/FR/NL/ES/IT/FA/AZ/UK/BG/RO/EL/HE) Acil Triyaj (112) ve Nöbetçi Hekim Alarmı"
   },
   "active_submethod_2": {
-    "code": "SUB-04",
-    "description": "Adli Bilişim Bit-Flip & Denetim Zinciri Sabotaj Testi (Şifreli Yedek 1-Bayt Bozma & SHA-256 Audit Zincir Doğrulama)"
+    "code": "SUB-05",
+    "description": "Canlı Mutasyon Testi (Sandbox'ta Kasıtlı Kural Bozulması -> Savunma Kalkanının Hatayı Yakaladığının Kanıtı)"
   }
 }
