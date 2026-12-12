@@ -1,16 +1,16 @@
 {
-  "last_run_number": 40,
+  "last_run_number": 41,
   "current_week_epoch": 1,
-  "current_slot_168": 40,
-  "remaining_unique_hours_in_week": 16,
-  "total_unique_payload_hashes_stored": 93,
-  "active_day_title": "GÜN 5 (Saat 97-120): AI Red-Team, Tıbbi Halüsinasyon & Görünmez/Leetspeak İlaç Gizleme",
+  "current_slot_168": 41,
+  "remaining_unique_hours_in_week": 15,
+  "total_unique_payload_hashes_stored": 96,
+  "active_day_title": "GÜN 6 (Saat 121-144): Kaos Mühendisliği, Adli Bilişim Bit-Flip & Kriptografik Zincir Kırma",
   "active_submethod_1": {
     "code": "SUB-12",
     "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
   },
   "active_submethod_2": {
-    "code": "SUB-21",
-    "description": "Brute-Force Parola Kilitlenme (failed_count / HTTP 423), TOTP 2FA Replay Engeli ve Oturum Boşta Kalma (Idle Revoke) Testi"
+    "code": "SUB-22",
+    "description": "16 Yabancı Dilde (TR/EN/DE/AR/RU/FR/NL/ES/IT/FA/AZ/UK/BG/RO/EL/HE) Acil Triyaj (112) ve Nöbetçi Hekim Alarmı"
   }
 }
