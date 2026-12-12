@@ -1,32 +1,32 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-12 15:12:10`, silinen eski öğe: `1`, geri kazanılan alan: `126.2 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-12 18:12:54`, silinen eski öğe: `1`, geri kazanılan alan: `129.8 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-12 15:00:02` | **Tur #29** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **1** | [SCALE-100T-RLS-01/Kritik] 100-Klinik PgBouncer Transaction Pool & Hesap Bazli Webhook Kovasi |
+| `2026-12-12 18:00:02` | **Tur #40** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #29 : `RUN-20261212-150002-T29` (2026-12-12 15:00:02)
+## 3 SAATLİK DENETİM TURU #40 : `RUN-20261212-180002-T40` (2026-12-12 18:00:02)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`175.5 RPS`, `80 VU`, süre `572.5 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`163.4 RPS`, `80 VU`, süre `614.57 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=260.82ms` · `p90=793.07ms` · `p95=1051.46ms` · `p99=1440.31ms` · `TTFB p95=1036.63ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `133.32 -> 146.05 MB` (Fark `+12.73 MB`, Eğim `0.1 MB/dk`) · Handle `311 -> 264` · CPU Tepe `%4.3`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 35.69ms -> Kaos +406.43ms -> ResetPeer=OK -> Toparlanma 31.84ms)
+- **Gecikme Dağılımı:** `p50=281.34ms` · `p90=840.48ms` · `p95=1119.68ms` · `p99=1585.53ms` · `TTFB p95=1099.7ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `134.22 -> 145.81 MB` (Fark `+11.59 MB`, Eğim `0.23 MB/dk`) · Handle `311 -> 264` · CPU Tepe `%4.6`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 47.19ms -> Kaos +394.13ms -> ResetPeer=OK -> Toparlanma 39.12ms)
 
-### 2. Genel Karne (`69.0 / 100` — `C`)
-- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (SCALE-100T-RLS-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `-30.3 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`48` tam geçiş, `1` bulgu)
+### 2. Genel Karne (`100.0 / 100` — `A`)
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`49` tam geçiş, `0` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
-| **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`90.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
+| **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
 | **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`100.0`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
 | **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`100.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
@@ -34,11 +34,11 @@
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`1` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`0` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `SCALE-100T-RLS-01` | **Kritik** | Eşzamanlılık & Yarış | 100-Klinik PgBouncer Transaction Pool & Hesap Bazli Webhook Kovasi | `4_SISTEM_MOTORU_DOKUNMA/dentacore` | pgbouncer:1.26.1 transaction mode + wh:wa:acct / wh:ig:acct per-clinic buckets active | - |
+| `-` | - | Tüm Alanlar | Kusur bulunamadı | - | Tüm kontroller geçti | - |
 
 ---
 
@@ -52,8 +52,10 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: playwright exploratory testing monkey testing web`):**
-- Canlı GitHub sorgusu önbellekten tamamlandı.
+**Canlı GitHub API Keşifleri (`Sorgu: promptfoo OR garak llm red teaming prompt injection`):**
+- **[AISecurityConsortium/AIGoat](https://github.com/AISecurityConsortium/AIGoat)** (588 ★ | `Python`): AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th
+- **[requie/LLMSecurityGuide](https://github.com/requie/LLMSecurityGuide)** (166 ★ | `Multi`): A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def
+- **[NuGuardAI/nuguard](https://github.com/NuGuardAI/nuguard)** (76 ★ | `Python`): AI red-teaming tool and LLM security framework to evaluate agentic AI applications. Tests prompt injections, handles vulnerability assessment, SBOM generation, and static analysis.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |

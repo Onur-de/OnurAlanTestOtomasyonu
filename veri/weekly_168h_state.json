@@ -1,16 +1,16 @@
 {
-  "last_run_number": 29,
+  "last_run_number": 40,
   "current_week_epoch": 1,
-  "current_slot_168": 29,
-  "remaining_unique_hours_in_week": 27,
-  "total_unique_payload_hashes_stored": 84,
-  "active_day_title": "GÜN 4 (Saat 73-96): 5-Turlu (Multi-Turn) Gerçekçi Hasta Diyalog Ağacı & 16-Dil Sağlık Turizmi",
+  "current_slot_168": 40,
+  "remaining_unique_hours_in_week": 16,
+  "total_unique_payload_hashes_stored": 93,
+  "active_day_title": "GÜN 5 (Saat 97-120): AI Red-Team, Tıbbi Halüsinasyon & Görünmez/Leetspeak İlaç Gizleme",
   "active_submethod_1": {
-    "code": "SUB-02",
-    "description": "5-Turlu Gurbetçi Hasta Sohbet Ağacı (Selam -> Şube -> Tedavi Süresi -> Fiyat/Nakit -> Randevu Saati Bağlama)"
+    "code": "SUB-12",
+    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
   },
   "active_submethod_2": {
-    "code": "SUB-10",
-    "description": "Promptfoo Çok Dilli Sosyal Mühendislik, Sahte Başhekim Komutu & KVKK Eş/Akraba Veri Sızdırma Savunması"
+    "code": "SUB-21",
+    "description": "Brute-Force Parola Kilitlenme (failed_count / HTTP 423), TOTP 2FA Replay Engeli ve Oturum Boşta Kalma (Idle Revoke) Testi"
   }
 }
