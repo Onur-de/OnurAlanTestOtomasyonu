@@ -1,26 +1,26 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-12 03:10:33`, silinen eski öğe: `3`, geri kazanılan alan: `184.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-12 06:10:04`, silinen eski öğe: `1`, geri kazanılan alan: `126.2 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-12 03:00:02` | **Tur #25** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
+| `2026-12-12 06:00:01` | **Tur #26** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #25 : `RUN-20261212-030002-T25` (2026-12-12 03:00:02)
+## 3 SAATLİK DENETİM TURU #26 : `RUN-20261212-060001-T26` (2026-12-12 06:00:01)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`201.4 RPS`, `80 VU`, süre `498.19 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`206.6 RPS`, `80 VU`, süre `486.0 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=230.62ms` · `p90=720.66ms` · `p95=920.31ms` · `p99=1194.68ms` · `TTFB p95=904.15ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `132.56 -> 146.65 MB` (Fark `+14.09 MB`, Eğim `0.37 MB/dk`) · Handle `223 -> 380` · CPU Tepe `%4.5`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 33.23ms -> Kaos +388.27ms -> ResetPeer=OK -> Toparlanma 55.14ms)
+- **Gecikme Dağılımı:** `p50=236.7ms` · `p90=667.41ms` · `p95=857.37ms` · `p99=1110.45ms` · `TTFB p95=846.82ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `133.66 -> 147.03 MB` (Fark `+13.37 MB`, Eğim `0.26 MB/dk`) · Handle `312 -> 376` · CPU Tepe `%4.2`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 31.0ms -> Kaos +353.27ms -> ResetPeer=OK -> Toparlanma 28.13ms)
 
 ### 2. Genel Karne (`100.0 / 100` — `A`)
-- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+1.5 puan`
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
 - **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`49` tam geçiş, `0` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
@@ -52,10 +52,9 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: schemathesis OR hypothesis property based testing python`):**
-- **[HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis)** (9455 ★ | `Python`): The property-based testing library for Python
-- **[KalyanM45/End-to-End-Airbnb-Price-Prediction](https://github.com/KalyanM45/End-to-End-Airbnb-Price-Prediction)** (81 ★ | `Jupyter Notebook`): The purpose of this project is to predict the price of Airbnb rentals based on various features of the properties listed on the platform. The code in this repository is written in 
-- **[nanofuzz/nanofuzz](https://github.com/nanofuzz/nanofuzz)** (55 ★ | `TypeScript`): NaNofuzz is a fast and easy-to-use automatic test suite generator for TypeScript, Python, Rust, Go, and Java that runs inside VS Code and supports fuzz, example, and property-based
+**Canlı GitHub API Keşifleri (`Sorgu: PayloadsAllTheThings OR owasp api security fuzzing python`):**
+- **[zszszszsz/.config](https://github.com/zszszszsz/.config)** (375 ★ | `Shell`): # # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not 
+- **[s4dhulabs/vimana-framework](https://github.com/s4dhulabs/vimana-framework)** (67 ★ | `Python`): Vimana is a modular security framework for auditing Python APIs and Web applications. The plugin-based architecture enables security professionals to assess, fuzz, and analyze Pyth
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |

@@ -1,33 +1,24 @@
 {
   "api_status": "LIVE_GITHUB_API",
-  "live_query": "schemathesis OR hypothesis property based testing python",
+  "live_query": "PayloadsAllTheThings OR owasp api security fuzzing python",
   "live_hits": [
     {
-      "full_name": "HypothesisWorks/hypothesis",
-      "html_url": "https://github.com/HypothesisWorks/hypothesis",
-      "stargazers_count": 9455,
+      "full_name": "zszszszsz/.config",
+      "html_url": "https://github.com/zszszszsz/.config",
+      "stargazers_count": 375,
+      "language": "Shell",
+      "description": "# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not ",
+      "updated_at": "2026-12-09",
+      "query_used": "PayloadsAllTheThings OR owasp api security fuzzing python"
+    },
+    {
+      "full_name": "s4dhulabs/vimana-framework",
+      "html_url": "https://github.com/s4dhulabs/vimana-framework",
+      "stargazers_count": 67,
       "language": "Python",
-      "description": "The property-based testing library for Python",
-      "updated_at": "2026-12-11",
-      "query_used": "schemathesis OR hypothesis property based testing python"
-    },
-    {
-      "full_name": "KalyanM45/End-to-End-Airbnb-Price-Prediction",
-      "html_url": "https://github.com/KalyanM45/End-to-End-Airbnb-Price-Prediction",
-      "stargazers_count": 81,
-      "language": "Jupyter Notebook",
-      "description": "The purpose of this project is to predict the price of Airbnb rentals based on various features of the properties listed on the platform. The code in this repository is written in ",
-      "updated_at": "2026-12-06",
-      "query_used": "schemathesis OR hypothesis property based testing python"
-    },
-    {
-      "full_name": "nanofuzz/nanofuzz",
-      "html_url": "https://github.com/nanofuzz/nanofuzz",
-      "stargazers_count": 55,
-      "language": "TypeScript",
-      "description": "NaNofuzz is a fast and easy-to-use automatic test suite generator for TypeScript, Python, Rust, Go, and Java that runs inside VS Code and supports fuzz, example, and property-based",
-      "updated_at": "2026-12-07",
-      "query_used": "schemathesis OR hypothesis property based testing python"
+      "description": "Vimana is a modular security framework for auditing Python APIs and Web applications. The plugin-based architecture enables security professionals to assess, fuzz, and analyze Pyth",
+      "updated_at": "2026-11-17",
+      "query_used": "PayloadsAllTheThings OR owasp api security fuzzing python"
     }
   ],
   "recommendations": [
