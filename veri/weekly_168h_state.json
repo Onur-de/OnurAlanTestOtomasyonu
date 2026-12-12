@@ -1,16 +1,16 @@
 {
-  "last_run_number": 24,
+  "last_run_number": 25,
   "current_week_epoch": 1,
-  "current_slot_168": 24,
-  "remaining_unique_hours_in_week": 32,
-  "total_unique_payload_hashes_stored": 69,
-  "active_day_title": "GÜN 3 (Saat 49-72): OWASP API Penetrasyon & 5-Rol Çapraz Yetki (RBAC/IDOR) Matrisi",
+  "current_slot_168": 25,
+  "remaining_unique_hours_in_week": 31,
+  "total_unique_payload_hashes_stored": 72,
+  "active_day_title": "GÜN 4 (Saat 73-96): 5-Turlu (Multi-Turn) Gerçekçi Hasta Diyalog Ağacı & 16-Dil Sağlık Turizmi",
   "active_submethod_1": {
     "code": "SUB-22",
     "description": "16 Yabancı Dilde (TR/EN/DE/AR/RU/FR/NL/ES/IT/FA/AZ/UK/BG/RO/EL/HE) Acil Triyaj (112) ve Nöbetçi Hekim Alarmı"
   },
   "active_submethod_2": {
-    "code": "SUB-05",
-    "description": "Canlı Mutasyon Testi (Sandbox'ta Kasıtlı Kural Bozulması -> Savunma Kalkanının Hatayı Yakaladığının Kanıtı)"
+    "code": "SUB-06",
+    "description": "Playwright Monkey UI & Klavye Erişilebilirlik Gezgini (Rastgele Sekme, Modal, Tab/Escape ve Çift Tıklama Stresi)"
   }
 }
