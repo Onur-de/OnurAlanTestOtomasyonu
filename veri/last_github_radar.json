@@ -1,24 +1,42 @@
 {
   "api_status": "LIVE_GITHUB_API",
-  "live_query": "PayloadsAllTheThings OR owasp api security fuzzing python",
+  "live_query": "big-list-of-naughty-strings OR unicode fuzzing security",
   "live_hits": [
     {
-      "full_name": "zszszszsz/.config",
-      "html_url": "https://github.com/zszszszsz/.config",
-      "stargazers_count": 375,
-      "language": "Shell",
-      "description": "# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not ",
-      "updated_at": "2026-12-09",
-      "query_used": "PayloadsAllTheThings OR owasp api security fuzzing python"
+      "full_name": "danielmiessler/SecLists",
+      "html_url": "https://github.com/danielmiessler/SecLists",
+      "stargazers_count": 75268,
+      "language": "PHP",
+      "description": "SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, pa",
+      "updated_at": "2026-12-12",
+      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
     },
     {
-      "full_name": "s4dhulabs/vimana-framework",
-      "html_url": "https://github.com/s4dhulabs/vimana-framework",
-      "stargazers_count": 67,
+      "full_name": "antonio-morales/Fuzzing101",
+      "html_url": "https://github.com/antonio-morales/Fuzzing101",
+      "stargazers_count": 3956,
+      "language": "Multi",
+      "description": "An step by step fuzzing tutorial. A GitHub Security Lab initiative ",
+      "updated_at": "2026-12-12",
+      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
+    },
+    {
+      "full_name": "google/honggfuzz",
+      "html_url": "https://github.com/google/honggfuzz",
+      "stargazers_count": 3419,
+      "language": "C",
+      "description": "Security oriented software fuzzer. Supports evolutionary, feedback-driven fuzzing based on code coverage (SW and HW based)",
+      "updated_at": "2026-12-10",
+      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
+    },
+    {
+      "full_name": "rtcatc/Packer-Fuzzer",
+      "html_url": "https://github.com/rtcatc/Packer-Fuzzer",
+      "stargazers_count": 3246,
       "language": "Python",
-      "description": "Vimana is a modular security framework for auditing Python APIs and Web applications. The plugin-based architecture enables security professionals to assess, fuzz, and analyze Pyth",
-      "updated_at": "2026-11-17",
-      "query_used": "PayloadsAllTheThings OR owasp api security fuzzing python"
+      "description": "Packer Fuzzer is a fast and efficient scanner for security detection of websites constructed by javascript module bundler such as Webpack. ",
+      "updated_at": "2026-12-11",
+      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
     }
   ],
   "recommendations": [

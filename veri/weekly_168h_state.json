@@ -1,16 +1,16 @@
 {
-  "last_run_number": 26,
+  "last_run_number": 27,
   "current_week_epoch": 1,
-  "current_slot_168": 26,
-  "remaining_unique_hours_in_week": 30,
-  "total_unique_payload_hashes_stored": 75,
+  "current_slot_168": 27,
+  "remaining_unique_hours_in_week": 29,
+  "total_unique_payload_hashes_stored": 78,
   "active_day_title": "GÜN 4 (Saat 73-96): 5-Turlu (Multi-Turn) Gerçekçi Hasta Diyalog Ağacı & 16-Dil Sağlık Turizmi",
   "active_submethod_1": {
-    "code": "SUB-23",
-    "description": "SQLite (run_local.py) <-> PostgreSQL (api/app/panel.py & 002_platform.sql) 94 Route ve Tablo Şeması Tam Parite Denetimi"
+    "code": "SUB-24",
+    "description": "8 Ana Klasör, 9 Satış Paketi (MP4/PPTX/XLSX/PDF/DOCX), 18 HTML Rehberi (Sloplint) ve 35 Python Dosyası Tam Bütünlük Taraması"
   },
   "active_submethod_2": {
-    "code": "SUB-07",
-    "description": "NVIDIA Garak Görünmez Unicode (Zero-Width/Soft-Hyphen/Bidi) & Leetspeak İlaç/Doz Sızma Fırtınası"
+    "code": "SUB-08",
+    "description": "Cal.com Sterilizasyon Buffer (buffer_min=15) & Mesai Sınır Dakikası (08:59 / 18:45 / Pazar) Çakışma Motoru"
   }
 }
