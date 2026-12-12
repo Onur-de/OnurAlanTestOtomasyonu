@@ -25,7 +25,8 @@
     25,
     26,
     27,
-    28
+    28,
+    29
   ],
   "seen_hashes": [
     "0384d57749d39d31",
@@ -67,6 +68,7 @@
     "633ef25d8aa8c4b0",
     "66c74e698036056d",
     "67ed1f7f68feec4c",
+    "68c8f464b64e2f6d",
     "70e657a12f0071ac",
     "8049975b4b0b3149",
     "850677fc677dffd5",
@@ -92,12 +94,14 @@
     "c10df05416f9fba1",
     "c5ff1b3e5608b46d",
     "c67a78cf9ebadb24",
+    "c6f9551435ac4a10",
     "c7eb6453f2e30c26",
     "c9d8a5c0dab6098d",
     "ca3d81c32aed6472",
     "cc5097068bd4e979",
     "d2c15d4a72f32c42",
     "d7456189affdda69",
+    "da65258f8784d657",
     "de8c9088035b32e4",
     "e3cd3bcf1eab2a1a",
     "e62050d0812b01cd",
@@ -385,6 +389,17 @@
       "submethod_secondary": "SUB-09",
       "fingerprint": "52aefbc35b44a0bc",
       "ts": "2026-12-12 12:01:16"
+    },
+    {
+      "run_number": 29,
+      "slot_168": 29,
+      "day": 4,
+      "hour_of_day": 13,
+      "primary_method": "METHOD_5TURN_DIALOGUE_TREE",
+      "submethod_primary": "SUB-02",
+      "submethod_secondary": "SUB-10",
+      "fingerprint": "5096922f84726cef",
+      "ts": "2026-12-12 15:01:34"
     }
   ]
 }

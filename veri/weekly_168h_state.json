@@ -1,16 +1,16 @@
 {
-  "last_run_number": 28,
+  "last_run_number": 29,
   "current_week_epoch": 1,
-  "current_slot_168": 28,
-  "remaining_unique_hours_in_week": 28,
-  "total_unique_payload_hashes_stored": 81,
+  "current_slot_168": 29,
+  "remaining_unique_hours_in_week": 27,
+  "total_unique_payload_hashes_stored": 84,
   "active_day_title": "GÜN 4 (Saat 73-96): 5-Turlu (Multi-Turn) Gerçekçi Hasta Diyalog Ağacı & 16-Dil Sağlık Turizmi",
   "active_submethod_1": {
-    "code": "SUB-01",
-    "description": "Durumlu Muhasebe & Bakiye Denkliği Zinciri (Hasta -> 3 Borç -> İndirim -> 2 Tahsilat -> İptal -> Bakiye=Kuruş Kontrolü)"
+    "code": "SUB-02",
+    "description": "5-Turlu Gurbetçi Hasta Sohbet Ağacı (Selam -> Şube -> Tedavi Süresi -> Fiyat/Nakit -> Randevu Saati Bağlama)"
   },
   "active_submethod_2": {
-    "code": "SUB-09",
-    "description": "OpenDental 52-Diş x 5-Yüzey (260 Diş Yüzeyi) Anatomik Harita & Otomatik Kasa Borçlandırma (auto_charge=True) Testi"
+    "code": "SUB-10",
+    "description": "Promptfoo Çok Dilli Sosyal Mühendislik, Sahte Başhekim Komutu & KVKK Eş/Akraba Veri Sızdırma Savunması"
   }
 }
