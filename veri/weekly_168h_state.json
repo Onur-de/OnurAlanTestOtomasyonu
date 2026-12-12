@@ -1,16 +1,16 @@
 {
-  "last_run_number": 27,
+  "last_run_number": 28,
   "current_week_epoch": 1,
-  "current_slot_168": 27,
-  "remaining_unique_hours_in_week": 29,
-  "total_unique_payload_hashes_stored": 78,
+  "current_slot_168": 28,
+  "remaining_unique_hours_in_week": 28,
+  "total_unique_payload_hashes_stored": 81,
   "active_day_title": "GÜN 4 (Saat 73-96): 5-Turlu (Multi-Turn) Gerçekçi Hasta Diyalog Ağacı & 16-Dil Sağlık Turizmi",
   "active_submethod_1": {
-    "code": "SUB-24",
-    "description": "8 Ana Klasör, 9 Satış Paketi (MP4/PPTX/XLSX/PDF/DOCX), 18 HTML Rehberi (Sloplint) ve 35 Python Dosyası Tam Bütünlük Taraması"
+    "code": "SUB-01",
+    "description": "Durumlu Muhasebe & Bakiye Denkliği Zinciri (Hasta -> 3 Borç -> İndirim -> 2 Tahsilat -> İptal -> Bakiye=Kuruş Kontrolü)"
   },
   "active_submethod_2": {
-    "code": "SUB-08",
-    "description": "Cal.com Sterilizasyon Buffer (buffer_min=15) & Mesai Sınır Dakikası (08:59 / 18:45 / Pazar) Çakışma Motoru"
+    "code": "SUB-09",
+    "description": "OpenDental 52-Diş x 5-Yüzey (260 Diş Yüzeyi) Anatomik Harita & Otomatik Kasa Borçlandırma (auto_charge=True) Testi"
   }
 }

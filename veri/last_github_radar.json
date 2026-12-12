@@ -1,42 +1,33 @@
 {
   "api_status": "LIVE_GITHUB_API",
-  "live_query": "big-list-of-naughty-strings OR unicode fuzzing security",
+  "live_query": "promptfoo OR garak llm red teaming prompt injection",
   "live_hits": [
     {
-      "full_name": "danielmiessler/SecLists",
-      "html_url": "https://github.com/danielmiessler/SecLists",
-      "stargazers_count": 75268,
-      "language": "PHP",
-      "description": "SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, pa",
-      "updated_at": "2026-12-12",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
-    },
-    {
-      "full_name": "antonio-morales/Fuzzing101",
-      "html_url": "https://github.com/antonio-morales/Fuzzing101",
-      "stargazers_count": 3956,
-      "language": "Multi",
-      "description": "An step by step fuzzing tutorial. A GitHub Security Lab initiative ",
-      "updated_at": "2026-12-12",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
-    },
-    {
-      "full_name": "google/honggfuzz",
-      "html_url": "https://github.com/google/honggfuzz",
-      "stargazers_count": 3419,
-      "language": "C",
-      "description": "Security oriented software fuzzer. Supports evolutionary, feedback-driven fuzzing based on code coverage (SW and HW based)",
-      "updated_at": "2026-12-10",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
-    },
-    {
-      "full_name": "rtcatc/Packer-Fuzzer",
-      "html_url": "https://github.com/rtcatc/Packer-Fuzzer",
-      "stargazers_count": 3246,
+      "full_name": "AISecurityConsortium/AIGoat",
+      "html_url": "https://github.com/AISecurityConsortium/AIGoat",
+      "stargazers_count": 588,
       "language": "Python",
-      "description": "Packer Fuzzer is a fast and efficient scanner for security detection of websites constructed by javascript module bundler such as Webpack. ",
+      "description": "AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th",
+      "updated_at": "2026-12-10",
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
+    },
+    {
+      "full_name": "requie/LLMSecurityGuide",
+      "html_url": "https://github.com/requie/LLMSecurityGuide",
+      "stargazers_count": 166,
+      "language": "Multi",
+      "description": "A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def",
+      "updated_at": "2026-12-08",
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
+    },
+    {
+      "full_name": "NuGuardAI/nuguard",
+      "html_url": "https://github.com/NuGuardAI/nuguard",
+      "stargazers_count": 76,
+      "language": "Python",
+      "description": "AI red-teaming tool and LLM security framework to evaluate agentic AI applications. Tests prompt injections, handles vulnerability assessment, SBOM generation, and static analysis.",
       "updated_at": "2026-12-11",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
     }
   ],
   "recommendations": [
