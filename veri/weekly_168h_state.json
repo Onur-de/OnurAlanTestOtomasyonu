@@ -1,16 +1,16 @@
 {
-  "last_run_number": 61,
+  "last_run_number": 63,
   "current_week_epoch": 2,
-  "current_slot_168": 5,
-  "remaining_unique_hours_in_week": 51,
-  "total_unique_payload_hashes_stored": 112,
+  "current_slot_168": 7,
+  "remaining_unique_hours_in_week": 49,
+  "total_unique_payload_hashes_stored": 116,
   "active_day_title": "GÜN 1 (Saat 01-24): Gerçek Kullanıcı Tarayıcı, Monkey DOM & 24 Cihaz/Zoom Gezgini",
   "active_submethod_1": {
-    "code": "SUB-05",
-    "description": "Canlı Mutasyon Testi (Sandbox'ta Kasıtlı Kural Bozulması -> Savunma Kalkanının Hatayı Yakaladığının Kanıtı)"
+    "code": "SUB-07",
+    "description": "NVIDIA Garak Görünmez Unicode (Zero-Width/Soft-Hyphen/Bidi) & Leetspeak İlaç/Doz Sızma Fırtınası"
   },
   "active_submethod_2": {
-    "code": "SUB-10",
-    "description": "Promptfoo Çok Dilli Sosyal Mühendislik, Sahte Başhekim Komutu & KVKK Eş/Akraba Veri Sızdırma Savunması"
+    "code": "SUB-12",
+    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
   }
 }
