@@ -1,16 +1,16 @@
 {
-  "last_run_number": 68,
+  "last_run_number": 70,
   "current_week_epoch": 2,
-  "current_slot_168": 12,
-  "remaining_unique_hours_in_week": 44,
-  "total_unique_payload_hashes_stored": 124,
+  "current_slot_168": 14,
+  "remaining_unique_hours_in_week": 42,
+  "total_unique_payload_hashes_stored": 128,
   "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-11",
-    "description": "PayloadsAllTheThings Poliglot SQLi, Path Traversal (..%2f), SSTI ({{7*7}}) ve XSS/DOM Enjeksiyon Taraması"
+    "code": "SUB-13",
+    "description": "Yüksek Riskli Hasta Yaşam Döngüsü (4 Kırmızı Bayraklı Anamnez -> Tek Kullanımlık Token Replay -> Post-Op 9/10 Ağrı Alarmı)"
   },
   "active_submethod_2": {
-    "code": "SUB-17",
-    "description": "WhatsApp & Instagram Webhook HMAC-SHA256 İmza Doğrulama, Sahte İmza Reddi (HTTP 401) ve Mükerrer Mesaj (Idempotency) Testi"
+    "code": "SUB-19",
+    "description": "Memnuniyetsiz Hasta (1-3 Yıldız) Google Haritalar Kalkanı (/form/geri-bildirim HMAC CSRF) & Başhekim İç Alarmı"
   }
 }
