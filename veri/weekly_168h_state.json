@@ -1,16 +1,16 @@
 {
-  "last_run_number": 63,
+  "last_run_number": 65,
   "current_week_epoch": 2,
-  "current_slot_168": 7,
-  "remaining_unique_hours_in_week": 49,
-  "total_unique_payload_hashes_stored": 116,
-  "active_day_title": "GÜN 1 (Saat 01-24): Gerçek Kullanıcı Tarayıcı, Monkey DOM & 24 Cihaz/Zoom Gezgini",
+  "current_slot_168": 9,
+  "remaining_unique_hours_in_week": 47,
+  "total_unique_payload_hashes_stored": 120,
+  "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-07",
-    "description": "NVIDIA Garak Görünmez Unicode (Zero-Width/Soft-Hyphen/Bidi) & Leetspeak İlaç/Doz Sızma Fırtınası"
+    "code": "SUB-08",
+    "description": "Cal.com Sterilizasyon Buffer (buffer_min=15) & Mesai Sınır Dakikası (08:59 / 18:45 / Pazar) Çakışma Motoru"
   },
   "active_submethod_2": {
-    "code": "SUB-12",
-    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
+    "code": "SUB-14",
+    "description": "Randevu İptali -> Bekleme Listesi (Waitlist) Otomatik Dalga Teklifi & Arşivlenen Hastanın 7 Uç Noktadan Tam İzolasyonu"
   }
 }
