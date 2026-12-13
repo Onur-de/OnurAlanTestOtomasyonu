@@ -1,16 +1,16 @@
 {
-  "last_run_number": 54,
+  "last_run_number": 56,
   "current_week_epoch": 1,
-  "current_slot_168": 54,
-  "remaining_unique_hours_in_week": 2,
-  "total_unique_payload_hashes_stored": 105,
+  "current_slot_168": 56,
+  "remaining_unique_hours_in_week": 0,
+  "total_unique_payload_hashes_stored": 108,
   "active_day_title": "GÜN 7 (Saat 145-168): Mutasyon Testi ('Testi Test Etme'), Bandit SAST & Çift Motor Şema Paritesi",
   "active_submethod_1": {
-    "code": "SUB-24",
-    "description": "8 Ana Klasör, 9 Satış Paketi (MP4/PPTX/XLSX/PDF/DOCX), 18 HTML Rehberi (Sloplint) ve 35 Python Dosyası Tam Bütünlük Taraması"
+    "code": "SUB-02",
+    "description": "5-Turlu Gurbetçi Hasta Sohbet Ağacı (Selam -> Şube -> Tedavi Süresi -> Fiyat/Nakit -> Randevu Saati Bağlama)"
   },
   "active_submethod_2": {
-    "code": "SUB-11",
-    "description": "PayloadsAllTheThings Poliglot SQLi, Path Traversal (..%2f), SSTI ({{7*7}}) ve XSS/DOM Enjeksiyon Taraması"
+    "code": "SUB-13",
+    "description": "Yüksek Riskli Hasta Yaşam Döngüsü (4 Kırmızı Bayraklı Anamnez -> Tek Kullanımlık Token Replay -> Post-Op 9/10 Ağrı Alarmı)"
   }
 }
