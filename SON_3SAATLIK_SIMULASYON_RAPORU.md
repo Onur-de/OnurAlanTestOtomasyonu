@@ -1,23 +1,23 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-14 03:09:56`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-14 06:09:55`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-14 03:00:02` | **Tur #72** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
+| `2026-12-14 06:00:02` | **Tur #73** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #72 : `RUN-20261214-030002-T72` (2026-12-14 03:00:02)
+## 3 SAATLİK DENETİM TURU #73 : `RUN-20261214-060002-T73` (2026-12-14 06:00:02)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`209.3 RPS`, `80 VU`, süre `480.38 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`210.0 RPS`, `80 VU`, süre `478.6 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=234.22ms` · `p90=653.65ms` · `p95=812.68ms` · `p99=1100.04ms` · `TTFB p95=799.03ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `134.09 -> 147.7 MB` (Fark `+13.61 MB`, Eğim `0.53 MB/dk`) · Handle `316 -> 380` · CPU Tepe `%4.1`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 33.1ms -> Kaos +382.56ms -> ResetPeer=OK -> Toparlanma 14.13ms)
+- **Gecikme Dağılımı:** `p50=233.54ms` · `p90=642.53ms` · `p95=819.98ms` · `p99=1102.71ms` · `TTFB p95=806.61ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `134.19 -> 147.88 MB` (Fark `+13.69 MB`, Eğim `0.64 MB/dk`) · Handle `312 -> 376` · CPU Tepe `%4.2`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 32.59ms -> Kaos +346.18ms -> ResetPeer=OK -> Toparlanma 30.94ms)
 
 ### 2. Genel Karne (`100.0 / 100` — `A`)
 - **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
@@ -52,8 +52,10 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: document integrity verification playwright static html audit`):**
-- Canlı GitHub sorgusu önbellekten tamamlandı.
+**Canlı GitHub API Keşifleri (`Sorgu: schemathesis OR hypothesis property based testing python`):**
+- **[HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis)** (9466 ★ | `Python`): The property-based testing library for Python
+- **[KalyanM45/End-to-End-Airbnb-Price-Prediction](https://github.com/KalyanM45/End-to-End-Airbnb-Price-Prediction)** (81 ★ | `Jupyter Notebook`): The purpose of this project is to predict the price of Airbnb rentals based on various features of the properties listed on the platform. The code in this repository is written in 
+- **[nanofuzz/nanofuzz](https://github.com/nanofuzz/nanofuzz)** (55 ★ | `TypeScript`): NaNofuzz is a fast and easy-to-use automatic test suite generator for TypeScript, Python, Rust, Go, and Java that runs inside VS Code and supports fuzz, example, and property-based
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
