@@ -94,6 +94,7 @@
     "5372608f1a2f7c93",
     "5409aab34d316222",
     "549dba77d5ce5f5f",
+    "5707b1c7f4104161",
     "596f0da17202eef4",
     "5a2d73948eb32e64",
     "5c499911cf2c0a01",
@@ -161,6 +162,7 @@
     "c10df05416f9fba1",
     "c1ec2936e671d7b2",
     "c5ff1b3e5608b46d",
+    "c646ff30e0db7330",
     "c67a78cf9ebadb24",
     "c6f9551435ac4a10",
     "c7eb6453f2e30c26",
@@ -171,6 +173,7 @@
     "cc5097068bd4e979",
     "d299a005ca4db3f3",
     "d2c15d4a72f32c42",
+    "d4cc6bbc70d5aafb",
     "d7456189affdda69",
     "da65258f8784d657",
     "de8c9088035b32e4",
@@ -709,6 +712,17 @@
       "submethod_secondary": "SUB-04",
       "fingerprint": "6f22cebc2da25c7d",
       "ts": "2026-12-15 00:01:28"
+    },
+    {
+      "run_number": 80,
+      "slot_168": 24,
+      "day": 3,
+      "hour_of_day": 22,
+      "primary_method": "METHOD_RBAC_OWASP_MATRIX",
+      "submethod_primary": "SUB-22",
+      "submethod_secondary": "SUB-05",
+      "fingerprint": "54cffb897ebed1e6",
+      "ts": "2026-12-15 03:01:12"
     }
   ]
 }
