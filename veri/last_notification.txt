@@ -1,4 +1,4 @@
-DentaCore 3 Saatlik Simülasyon [GEÇTİ] | 2026-12-15 09:00:01
-Not: 100.0/100 (A) | Hasta İsteği: 100,000 | HTTP 5xx: 0 | p95: 1067.62ms
+DentaCore 3 Saatlik Simülasyon [GEÇTİ] | 2026-12-15 12:00:01
+Not: 100.0/100 (A) | Hasta İsteği: 100,000 | HTTP 5xx: 0 | p95: 1041.84ms
 Engellenen Saldırı: 15,000 | Eski sonuçlar silindi.
 Panel: https://onur-de.github.io/OnurAlanTestOtomasyonu/
