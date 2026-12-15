@@ -35,7 +35,8 @@
     52,
     54,
     56,
-    5
+    5,
+    30
   ],
   "seen_hashes": [
     "0161a12dae28847f",
@@ -68,6 +69,7 @@
     "27883d663e5ee4e0",
     "292fd6d82513d529",
     "2c376e249ebbd947",
+    "2c9d1098e54aa570",
     "2f6d5888ed5ad8e0",
     "302fc4cee37446a7",
     "31482c6ff702ba95",
@@ -132,6 +134,7 @@
     "8fc59787076c108a",
     "90eb385c4e07badf",
     "9130b3ffed310dd2",
+    "91624c0d739614b6",
     "92716e4ac88233fc",
     "92bcfb90610c1f69",
     "92cba0e83dafc8fd",
@@ -168,6 +171,7 @@
     "be7762ba588c02b5",
     "bf37e0ae673d9280",
     "bfb10453c702748b",
+    "bfdb889f2cda0f43",
     "c10df05416f9fba1",
     "c1ec2936e671d7b2",
     "c5e56a0f54e193f4",
@@ -793,6 +797,17 @@
       "submethod_secondary": "SUB-10",
       "fingerprint": "a334e935be1c4baa",
       "ts": "2026-12-15 18:01:19"
+    },
+    {
+      "run_number": 86,
+      "slot_168": 30,
+      "day": 4,
+      "hour_of_day": 16,
+      "primary_method": "METHOD_5TURN_DIALOGUE_TREE",
+      "submethod_primary": "SUB-03",
+      "submethod_secondary": "SUB-11",
+      "fingerprint": "106a270e58f6aa6e",
+      "ts": "2026-12-15 21:01:50"
     }
   ]
 }
