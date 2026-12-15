@@ -1,44 +1,47 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-15 12:11:35`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-15 15:12:31`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-15 12:00:01` | **Tur #83** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
+| `2026-12-15 15:00:01` | **Tur #84** | **69.0/100 (C)** | **100,000** (`4848x5xx`) | **4** | [ENT-STORM-100K/Kritik] k6 Çok-Senaryolu 100,000 Hasta İsteği + Eşzamanlı Saldırı & RAM Eğimi; [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı; [I |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #83 : `RUN-20261215-120001-T83` (2026-12-15 12:00:01)
+## 3 SAATLİK DENETİM TURU #84 : `RUN-20261215-150001-T84` (2026-12-15 15:00:01)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`180.2 RPS`, `80 VU`, süre `557.53 sn`)
-- **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=250.85ms` · `p90=769.61ms` · `p95=1041.84ms` · `p99=1453.51ms` · `TTFB p95=1032.71ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `133.89 -> 144.92 MB` (Fark `+11.03 MB`, Eğim `0.3 MB/dk`) · Handle `315 -> 268` · CPU Tepe `%4.4`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 38.89ms -> Kaos +422.71ms -> ResetPeer=OK -> Toparlanma 53.38ms)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`161.7 RPS`, `80 VU`, süre `621.79 sn`)
+- **HTTP 5xx Sunucu Hatası:** **`4848`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
+- **Gecikme Dağılımı:** `p50=283.51ms` · `p90=780.69ms` · `p95=1092.84ms` · `p99=1595.19ms` · `TTFB p95=1079.72ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `133.46 -> 162.11 MB` (Fark `+28.65 MB`, Eğim `0.42 MB/dk`) · Handle `315 -> 368` · CPU Tepe `%4.3`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 33.32ms -> Kaos +406.59ms -> ResetPeer=OK -> Toparlanma 21.55ms)
 
-### 2. Genel Karne (`100.0 / 100` — `A`)
-- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`49` tam geçiş, `0` bulgu)
+### 2. Genel Karne (`69.0 / 100` — `C`)
+- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-STORM-100K:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `-31.0 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`45` tam geçiş, `4` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
-| **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
-| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`100.0`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
-| **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`100.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
+| **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`90.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
+| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`96.5`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
+| **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`84.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
 | **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`100.0`** | Niyet: `100.0` · Tıbbi: `100.0` · 16 Dil: `100.0` · Hafıza: `100.0` · Typo: `100.0` · KVKK: `100.0` |
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`0` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`4` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `-` | - | Tüm Alanlar | Kusur bulunamadı | - | Tüm kontroller geçti | - |
+| `ENT-STORM-100K` | **Kritik** | Eşzamanlılık & Yarış | k6 Çok-Senaryolu 100,000 Hasta İsteği + Eşzamanlı Saldırı & RAM Eğimi | `test otomasyonu/motor/massive_patient_storm.py` | 100,000 istek (161.7 rps) | 5xx=4848 | Saldırı=15,000 engel / 0 aşım | p95=1092.84ms | RAM +28.65MB | HTTP 5xx sunucu hatası yakalandı: 4848 |
+| `ENT-DEVSEC-01` | **Yüksek** | Red-Team Güvenlik | OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı | `test otomasyonu/motor/devsecops_local_scanners.py` | OpenAPI=routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast) [GET /api/v1/integrations/diagnostics -> HTTP 500] | ASVS/ZAP=missing_asvs=[], zap=OFF(ci_fast) (high=0, med=0) | Gitleaks=exit=0, findings=0 (ghcr.io/gitleaks/gitleaks:v8.30.1) | GET /api/v1/integrations/diagnostics -> HTTP 500 |
+| `INT-WA-COEX-01` | **Yüksek** | Düşman İş Mantığı | WA Coex Gate | `4_SISTEM_MOTORU_DOKUNMA/dentacore` | cannot import name 'meta_channels' from 'app' (C:\Users\onura\AppData\Local\Temp\dc_sb_46888_kf9eqeue\ephemeral_sandbox\api\app\__init__.py) | - |
+| `INT-IG-01` | **Yüksek** | Düşman İş Mantığı | IG Gate | `4_SISTEM_MOTORU_DOKUNMA/dentacore` | cannot import name 'ig' from 'app' (C:\Users\onura\AppData\Local\Temp\dc_sb_46888_kf9eqeue\ephemeral_sandbox\api\app\__init__.py) | - |
 
 ---
 
@@ -52,7 +55,7 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: appointment scheduling working hours buffer icalendar python`):**
+**Canlı GitHub API Keşifleri (`Sorgu: document integrity verification playwright static html audit`):**
 - Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
