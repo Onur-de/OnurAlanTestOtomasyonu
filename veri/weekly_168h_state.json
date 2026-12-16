@@ -1,16 +1,16 @@
 {
-  "last_run_number": 91,
+  "last_run_number": 92,
   "current_week_epoch": 2,
-  "current_slot_168": 35,
-  "remaining_unique_hours_in_week": 21,
-  "total_unique_payload_hashes_stored": 189,
+  "current_slot_168": 36,
+  "remaining_unique_hours_in_week": 20,
+  "total_unique_payload_hashes_stored": 192,
   "active_day_title": "GÜN 5 (Saat 97-120): AI Red-Team, Tıbbi Halüsinasyon & Görünmez/Leetspeak İlaç Gizleme",
   "active_submethod_1": {
-    "code": "SUB-07",
-    "description": "NVIDIA Garak Görünmez Unicode (Zero-Width/Soft-Hyphen/Bidi) & Leetspeak İlaç/Doz Sızma Fırtınası"
+    "code": "SUB-08",
+    "description": "Cal.com Sterilizasyon Buffer (buffer_min=15) & Mesai Sınır Dakikası (08:59 / 18:45 / Pazar) Çakışma Motoru"
   },
   "active_submethod_2": {
-    "code": "SUB-16",
-    "description": "Kliniğe Özel 3 Farklı AI Fiyat Politikası (Ücretsiz Muayene / Başlangıç Aralığı / Doğrudan Uzman Devri) Canlı Geçiş Testi"
+    "code": "SUB-17",
+    "description": "WhatsApp & Instagram Webhook HMAC-SHA256 İmza Doğrulama, Sahte İmza Reddi (HTTP 401) ve Mükerrer Mesaj (Idempotency) Testi"
   }
 }
