@@ -37,7 +37,8 @@
     56,
     5,
     30,
-    31
+    31,
+    33
   ],
   "seen_hashes": [
     "0161a12dae28847f",
@@ -57,6 +58,7 @@
     "1448cbc62a740b0f",
     "17aded73825fada2",
     "185c656a60b5192a",
+    "18853e7d2a948262",
     "195a09e62baf19da",
     "1989e92528ba24d1",
     "1aae363ee302a447",
@@ -178,6 +180,7 @@
     "bf37e0ae673d9280",
     "bfb10453c702748b",
     "bfdb889f2cda0f43",
+    "c037240299ad4a95",
     "c10df05416f9fba1",
     "c1ec2936e671d7b2",
     "c5e56a0f54e193f4",
@@ -219,7 +222,8 @@
     "fd7c4ab79a1ea572",
     "fda2ab585d3a934c",
     "fe33aaaa5fe8c219",
-    "fed2a65fbd4dd34c"
+    "fed2a65fbd4dd34c",
+    "ff3d826dfa8dc8eb"
   ],
   "method_history": [
     {
@@ -837,6 +841,17 @@
       "submethod_secondary": "SUB-13",
       "fingerprint": "6d10404552cb7a91",
       "ts": "2026-12-16 03:01:15"
+    },
+    {
+      "run_number": 89,
+      "slot_168": 33,
+      "day": 5,
+      "hour_of_day": 1,
+      "primary_method": "METHOD_AI_REDTEAM_OBFUSCATION",
+      "submethod_primary": "SUB-05",
+      "submethod_secondary": "SUB-14",
+      "fingerprint": "b8534d907ac41675",
+      "ts": "2026-12-16 06:01:17"
     }
   ]
 }

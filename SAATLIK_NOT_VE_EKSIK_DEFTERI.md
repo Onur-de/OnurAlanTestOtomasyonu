@@ -1,44 +1,44 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-16 03:09:50`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-16 06:10:19`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-16 03:00:01` | **Tur #88** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
+| `2026-12-16 06:00:01` | **Tur #89** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #88 : `RUN-20261216-030001-T88` (2026-12-16 03:00:01)
+## 3 SAATLİK DENETİM TURU #89 : `RUN-20261216-060001-T89` (2026-12-16 06:00:01)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`202.4 RPS`, `80 VU`, süre `496.46 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`201.9 RPS`, `80 VU`, süre `498.07 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=233.29ms` · `p90=689.34ms` · `p95=923.73ms` · `p99=1203.83ms` · `TTFB p95=918.29ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `130.59 -> 145.33 MB` (Fark `+14.74 MB`, Eğim `0.41 MB/dk`) · Handle `312 -> 264` · CPU Tepe `%4.2`
-- **Shopify Toxiproxy Kaos Kapısı:** `SKIP` (-)
+- **Gecikme Dağılımı:** `p50=234.97ms` · `p90=678.98ms` · `p95=910.33ms` · `p99=1186.97ms` · `TTFB p95=903.06ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `133.58 -> 145.27 MB` (Fark `+11.69 MB`, Eğim `0.24 MB/dk`) · Handle `316 -> 321` · CPU Tepe `%4.3`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 27.84ms -> Kaos +376.48ms -> ResetPeer=OK -> Toparlanma 30.59ms)
 
-### 2. Genel Karne (`69.0 / 100` — `C`)
-- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-TOXIPROXY-01:SKIP, ENT-PG17-01:FAIL, ENT-TOXIPROXY-01:SKIP) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `-31.0 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`47` tam geçiş, `1` bulgu)
+### 2. Genel Karne (`100.0 / 100` — `A`)
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+31.0 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`49` tam geçiş, `0` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
-| **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`92.5`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
+| **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
 | **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`100.0`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
-| **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`92.5`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
+| **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`100.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
 | **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`100.0`** | Niyet: `100.0` · Tıbbi: `100.0` · 16 Dil: `100.0` · Hafıza: `100.0` · Typo: `100.0` · KVKK: `100.0` |
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`1` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`0` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `ENT-PG17-01` | **Kritik** | Düşman İş Mantığı | Canlı PG17 Tüm Göçler (0 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı | `test otomasyonu/motor/pg_docker_engine.py` | tables=0, errs=['Docker CLI veya daemon erişilemiyor'] | Docker CLI veya daemon erişilemiyor |
+| `-` | - | Tüm Alanlar | Kusur bulunamadı | - | Tüm kontroller geçti | - |
 
 ---
 
@@ -52,11 +52,8 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: promptfoo OR garak llm red teaming prompt injection`):**
-- **[AISecurityConsortium/AIGoat](https://github.com/AISecurityConsortium/AIGoat)** (594 ★ | `Python`): AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th
-- **[requie/LLMSecurityGuide](https://github.com/requie/LLMSecurityGuide)** (166 ★ | `Multi`): A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def
-- **[NuGuardAI/nuguard](https://github.com/NuGuardAI/nuguard)** (76 ★ | `Python`): AI red-teaming tool and LLM security framework to evaluate agentic AI applications. Tests prompt injections, handles vulnerability assessment, SBOM generation, and static analysis.
-- **[superstresser/claude-jailbreak](https://github.com/superstresser/claude-jailbreak)** (60 ★ | `Multi`): A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.
+**Canlı GitHub API Keşifleri (`Sorgu: playwright exploratory testing monkey testing web`):**
+- Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
