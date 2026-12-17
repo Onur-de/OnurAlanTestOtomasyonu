@@ -1,16 +1,16 @@
 {
-  "last_run_number": 94,
+  "last_run_number": 95,
   "current_week_epoch": 2,
-  "current_slot_168": 38,
-  "remaining_unique_hours_in_week": 18,
-  "total_unique_payload_hashes_stored": 198,
+  "current_slot_168": 39,
+  "remaining_unique_hours_in_week": 17,
+  "total_unique_payload_hashes_stored": 201,
   "active_day_title": "GÜN 5 (Saat 97-120): AI Red-Team, Tıbbi Halüsinasyon & Görünmez/Leetspeak İlaç Gizleme",
   "active_submethod_1": {
-    "code": "SUB-10",
-    "description": "Promptfoo Çok Dilli Sosyal Mühendislik, Sahte Başhekim Komutu & KVKK Eş/Akraba Veri Sızdırma Savunması"
+    "code": "SUB-11",
+    "description": "PayloadsAllTheThings Poliglot SQLi, Path Traversal (..%2f), SSTI ({{7*7}}) ve XSS/DOM Enjeksiyon Taraması"
   },
   "active_submethod_2": {
-    "code": "SUB-19",
-    "description": "Memnuniyetsiz Hasta (1-3 Yıldız) Google Haritalar Kalkanı (/form/geri-bildirim HMAC CSRF) & Başhekim İç Alarmı"
+    "code": "SUB-20",
+    "description": "Panoramik Röntgen / Ağız İçi Fotoğraf Laplacian Bulanıklık Kalite Kontrolü (QC) ve Fernet AES-128 Şifreli Medya Saklama"
   }
 }
