@@ -1,7 +1,26 @@
 {
-  "api_status": "CACHE_FALLBACK (ConnectError)",
-  "live_query": "schemathesis OR hypothesis property based testing python",
-  "live_hits": [],
+  "api_status": "LIVE_GITHUB_API",
+  "live_query": "PayloadsAllTheThings OR owasp api security fuzzing python",
+  "live_hits": [
+    {
+      "full_name": "zszszszsz/.config",
+      "html_url": "https://github.com/zszszszsz/.config",
+      "stargazers_count": 375,
+      "language": "Shell",
+      "description": "# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not ",
+      "updated_at": "2026-12-17",
+      "query_used": "PayloadsAllTheThings OR owasp api security fuzzing python"
+    },
+    {
+      "full_name": "s4dhulabs/vimana-framework",
+      "html_url": "https://github.com/s4dhulabs/vimana-framework",
+      "stargazers_count": 67,
+      "language": "Python",
+      "description": "Vimana is a modular security framework for auditing Python APIs and Web applications. The plugin-based architecture enables security professionals to assess, fuzz, and analyze Pyth",
+      "updated_at": "2026-12-12",
+      "query_used": "PayloadsAllTheThings OR owasp api security fuzzing python"
+    }
+  ],
   "recommendations": [
     {
       "gap_id": "GAP-WA-NLP",

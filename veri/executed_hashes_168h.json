@@ -94,6 +94,7 @@
     "3d3c154b4e690360",
     "3d44f8983aff6d8f",
     "3d7b788877e0fd10",
+    "3ef74abd2861a7f8",
     "3f5c4edcad4a2775",
     "3fcdf1c28cb23b50",
     "40ad70e8dbc70ab9",
@@ -103,6 +104,7 @@
     "450d7e570c01ef15",
     "45ee9aeaa2e08ec7",
     "47f3308403cba3b4",
+    "4aede7495a905812",
     "4c338c9cd87d4b6e",
     "4c542e78ede6f82c",
     "4d96d44771bdddfb",
@@ -203,6 +205,7 @@
     "bfdb889f2cda0f43",
     "c037240299ad4a95",
     "c10df05416f9fba1",
+    "c199445f63fd6d43",
     "c1ec2936e671d7b2",
     "c4eed3cd7c5d0c0d",
     "c5e56a0f54e193f4",
@@ -969,6 +972,17 @@
       "submethod_secondary": "SUB-22",
       "fingerprint": "cb43bc7d1ccfd271",
       "ts": "2026-12-17 18:01:35"
+    },
+    {
+      "run_number": 98,
+      "slot_168": 42,
+      "day": 6,
+      "hour_of_day": 4,
+      "primary_method": "METHOD_CHAOS_FORENSIC_BITFLIP",
+      "submethod_primary": "SUB-13",
+      "submethod_secondary": "SUB-23",
+      "fingerprint": "65c3702db21d666a",
+      "ts": "2026-12-17 21:01:27"
     }
   ]
 }
