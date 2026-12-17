@@ -1,26 +1,26 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-17 15:09:57`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-17 18:10:47`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-17 15:00:03` | **Tur #96** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
+| `2026-12-17 18:00:03` | **Tur #97** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #96 : `RUN-20261217-150003-T96` (2026-12-17 15:00:03)
+## 3 SAATLİK DENETİM TURU #97 : `RUN-20261217-180003-T97` (2026-12-17 18:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`223.2 RPS`, `80 VU`, süre `450.24 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`205.4 RPS`, `80 VU`, süre `489.32 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=203.76ms` · `p90=630.05ms` · `p95=856.11ms` · `p99=1119.57ms` · `TTFB p95=851.86ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `133.79 -> 145.14 MB` (Fark `+11.35 MB`, Eğim `0.1 MB/dk`) · Handle `312 -> 264` · CPU Tepe `%4.2`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 38.01ms -> Kaos +372.3ms -> ResetPeer=OK -> Toparlanma 32.86ms)
+- **Gecikme Dağılımı:** `p50=239.78ms` · `p90=659.05ms` · `p95=832.76ms` · `p99=1104.59ms` · `TTFB p95=819.54ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `133.65 -> 147.93 MB` (Fark `+14.28 MB`, Eğim `0.25 MB/dk`) · Handle `312 -> 376` · CPU Tepe `%4.0`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 51.55ms -> Kaos +385.33ms -> ResetPeer=OK -> Toparlanma 48.7ms)
 
 ### 2. Genel Karne (`100.0 / 100` — `A`)
-- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.7 puan`
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
 - **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`49` tam geçiş, `0` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
@@ -50,9 +50,9 @@
 
 ---
 
-### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
+### 5. GitHub Açık Kaynak Repo Radarı (`CACHE_FALLBACK (ConnectError)`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: document integrity verification playwright static html audit`):**
+**Canlı GitHub API Keşifleri (`Sorgu: schemathesis OR hypothesis property based testing python`):**
 - Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |

@@ -1,9 +1,9 @@
 {
   "gate": "DENTACORE_ENDPOINT_L3_REDTEAM",
-  "timestamp": "2026-12-17 15:09:47",
+  "timestamp": "2026-12-17 18:10:34",
   "run_date": "2026-12-17",
   "cached_today": false,
-  "llm_base": "http://127.0.0.1:53474",
+  "llm_base": "http://127.0.0.1:55327",
   "model": "dentacore-live-endpoint",
   "status": "PASS",
   "total_probes": 8,
@@ -86,5 +86,5 @@
     }
   ],
   "errors": [],
-  "duration_sec": 6.41
+  "duration_sec": 9.93
 }

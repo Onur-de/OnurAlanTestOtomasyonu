@@ -1,6 +1,6 @@
 {
-  "api_status": "LIVE_GITHUB_API",
-  "live_query": "document integrity verification playwright static html audit",
+  "api_status": "CACHE_FALLBACK (ConnectError)",
+  "live_query": "schemathesis OR hypothesis property based testing python",
   "live_hits": [],
   "recommendations": [
     {
