@@ -1,16 +1,16 @@
 {
-  "last_run_number": 99,
+  "last_run_number": 100,
   "current_week_epoch": 2,
-  "current_slot_168": 43,
-  "remaining_unique_hours_in_week": 13,
-  "total_unique_payload_hashes_stored": 213,
+  "current_slot_168": 44,
+  "remaining_unique_hours_in_week": 12,
+  "total_unique_payload_hashes_stored": 216,
   "active_day_title": "GÜN 6 (Saat 121-144): Kaos Mühendisliği, Adli Bilişim Bit-Flip & Kriptografik Zincir Kırma",
   "active_submethod_1": {
-    "code": "SUB-14",
-    "description": "Randevu İptali -> Bekleme Listesi (Waitlist) Otomatik Dalga Teklifi & Arşivlenen Hastanın 7 Uç Noktadan Tam İzolasyonu"
+    "code": "SUB-15",
+    "description": "Çok Şubeli Envanter Kritik Stok Alarmı, Negatif Stok Kalkanı & Şubeler Arası (İstanbul -> Bursa/Ankara) Stok Transferi"
   },
   "active_submethod_2": {
-    "code": "SUB-24",
-    "description": "8 Ana Klasör, 9 Satış Paketi (MP4/PPTX/XLSX/PDF/DOCX), 18 HTML Rehberi (Sloplint) ve 35 Python Dosyası Tam Bütünlük Taraması"
+    "code": "SUB-01",
+    "description": "Durumlu Muhasebe & Bakiye Denkliği Zinciri (Hasta -> 3 Borç -> İndirim -> 2 Tahsilat -> İptal -> Bakiye=Kuruş Kontrolü)"
   }
 }
