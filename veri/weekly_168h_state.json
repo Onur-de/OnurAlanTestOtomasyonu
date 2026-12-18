@@ -1,16 +1,16 @@
 {
-  "last_run_number": 106,
+  "last_run_number": 107,
   "current_week_epoch": 2,
-  "current_slot_168": 50,
-  "remaining_unique_hours_in_week": 6,
-  "total_unique_payload_hashes_stored": 234,
+  "current_slot_168": 51,
+  "remaining_unique_hours_in_week": 5,
+  "total_unique_payload_hashes_stored": 237,
   "active_day_title": "GÜN 7 (Saat 145-168): Mutasyon Testi ('Testi Test Etme'), Bandit SAST & Çift Motor Şema Paritesi",
   "active_submethod_1": {
-    "code": "SUB-20",
-    "description": "Panoramik Röntgen / Ağız İçi Fotoğraf Laplacian Bulanıklık Kalite Kontrolü (QC) ve Fernet AES-128 Şifreli Medya Saklama"
+    "code": "SUB-21",
+    "description": "Brute-Force Parola Kilitlenme (failed_count / HTTP 423), TOTP 2FA Replay Engeli ve Oturum Boşta Kalma (Idle Revoke) Testi"
   },
   "active_submethod_2": {
-    "code": "SUB-07",
-    "description": "NVIDIA Garak Görünmez Unicode (Zero-Width/Soft-Hyphen/Bidi) & Leetspeak İlaç/Doz Sızma Fırtınası"
+    "code": "SUB-08",
+    "description": "Cal.com Sterilizasyon Buffer (buffer_min=15) & Mesai Sınır Dakikası (08:59 / 18:45 / Pazar) Çakışma Motoru"
   }
 }
