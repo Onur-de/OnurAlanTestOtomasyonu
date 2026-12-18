@@ -48,7 +48,8 @@
     44,
     45,
     46,
-    47
+    47,
+    48
   ],
   "seen_hashes": [
     "0106ae8c5fab554b",
@@ -165,8 +166,10 @@
     "850677fc677dffd5",
     "85ae9e2115e8c9ba",
     "85c3f17b7f2b511d",
+    "87bea9ceae34d223",
     "87e9663f4dccf274",
     "8802916c409559b8",
+    "887d3d6d5862545f",
     "8956ede3e8d94615",
     "89effb61dae51128",
     "8a683604beefa683",
@@ -234,6 +237,7 @@
     "c6f9551435ac4a10",
     "c7eb6453f2e30c26",
     "c9d8a5c0dab6098d",
+    "ca0c304471215ebd",
     "ca2227892bc6622f",
     "ca3d81c32aed6472",
     "cbf7e6569240460a",
@@ -1058,6 +1062,17 @@
       "submethod_secondary": "SUB-04",
       "fingerprint": "378f8c325b461993",
       "ts": "2026-12-18 12:01:35"
+    },
+    {
+      "run_number": 104,
+      "slot_168": 48,
+      "day": 6,
+      "hour_of_day": 22,
+      "primary_method": "METHOD_CHAOS_FORENSIC_BITFLIP",
+      "submethod_primary": "SUB-19",
+      "submethod_secondary": "SUB-05",
+      "fingerprint": "5b19b3b27fb4fd9d",
+      "ts": "2026-12-18 15:01:45"
     }
   ]
 }
