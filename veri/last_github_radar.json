@@ -1,6 +1,6 @@
 {
   "api_status": "LIVE_GITHUB_API",
-  "live_query": "bandit python security ast scanner OR semgrep rules",
+  "live_query": "locust load testing python OR concurrency race condition",
   "live_hits": [],
   "recommendations": [
     {
