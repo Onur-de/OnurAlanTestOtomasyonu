@@ -1,16 +1,16 @@
 {
-  "last_run_number": 110,
+  "last_run_number": 111,
   "current_week_epoch": 2,
-  "current_slot_168": 54,
-  "remaining_unique_hours_in_week": 2,
-  "total_unique_payload_hashes_stored": 246,
+  "current_slot_168": 55,
+  "remaining_unique_hours_in_week": 1,
+  "total_unique_payload_hashes_stored": 249,
   "active_day_title": "GÜN 7 (Saat 145-168): Mutasyon Testi ('Testi Test Etme'), Bandit SAST & Çift Motor Şema Paritesi",
   "active_submethod_1": {
-    "code": "SUB-24",
-    "description": "8 Ana Klasör, 9 Satış Paketi (MP4/PPTX/XLSX/PDF/DOCX), 18 HTML Rehberi (Sloplint) ve 35 Python Dosyası Tam Bütünlük Taraması"
+    "code": "SUB-01",
+    "description": "Durumlu Muhasebe & Bakiye Denkliği Zinciri (Hasta -> 3 Borç -> İndirim -> 2 Tahsilat -> İptal -> Bakiye=Kuruş Kontrolü)"
   },
   "active_submethod_2": {
-    "code": "SUB-11",
-    "description": "PayloadsAllTheThings Poliglot SQLi, Path Traversal (..%2f), SSTI ({{7*7}}) ve XSS/DOM Enjeksiyon Taraması"
+    "code": "SUB-12",
+    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
   }
 }
