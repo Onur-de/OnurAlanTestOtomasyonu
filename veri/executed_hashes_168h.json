@@ -54,7 +54,8 @@
     50,
     51,
     53,
-    55
+    55,
+    4
   ],
   "seen_hashes": [
     "0106ae8c5fab554b",
@@ -86,6 +87,7 @@
     "1b45129c768891f9",
     "1b8670ca80904a85",
     "1c1f2e53c21a558d",
+    "1d5cfe99f26a92ee",
     "1d814172e13b21a3",
     "1fb41d6cd0edeb28",
     "21f25a65cbb00c01",
@@ -120,6 +122,7 @@
     "3ef74abd2861a7f8",
     "3f5c4edcad4a2775",
     "3fcdf1c28cb23b50",
+    "408157569af83acd",
     "40ad70e8dbc70ab9",
     "43ac72f621c52e8f",
     "44825fbdbcbd01d6",
@@ -141,6 +144,7 @@
     "549dba77d5ce5f5f",
     "550ea5cf93994233",
     "5707b1c7f4104161",
+    "5796eb587bfea99b",
     "586dd1916cdf703e",
     "596f0da17202eef4",
     "5a2d73948eb32e64",
@@ -279,6 +283,7 @@
     "d299a005ca4db3f3",
     "d2c15d4a72f32c42",
     "d385163860ff408b",
+    "d3faaaeba710953a",
     "d4cc6bbc70d5aafb",
     "d7456189affdda69",
     "da65258f8784d657",
@@ -1206,6 +1211,17 @@
       "submethod_secondary": "SUB-08",
       "fingerprint": "065358f259278667",
       "ts": "2026-12-19 18:01:26"
+    },
+    {
+      "run_number": 116,
+      "slot_168": 4,
+      "day": 1,
+      "hour_of_day": 10,
+      "primary_method": "METHOD_PLAYWRIGHT_MONKEY_VIEWPORT",
+      "submethod_primary": "SUB-04",
+      "submethod_secondary": "SUB-09",
+      "fingerprint": "517bd1dd623ddcde",
+      "ts": "2026-12-19 21:01:25"
     }
   ]
 }
