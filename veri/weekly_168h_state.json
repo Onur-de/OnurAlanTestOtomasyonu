@@ -1,16 +1,16 @@
 {
-  "last_run_number": 116,
+  "last_run_number": 118,
   "current_week_epoch": 3,
-  "current_slot_168": 4,
-  "remaining_unique_hours_in_week": 52,
-  "total_unique_payload_hashes_stored": 261,
+  "current_slot_168": 6,
+  "remaining_unique_hours_in_week": 50,
+  "total_unique_payload_hashes_stored": 265,
   "active_day_title": "GÜN 1 (Saat 01-24): Gerçek Kullanıcı Tarayıcı, Monkey DOM & 24 Cihaz/Zoom Gezgini",
   "active_submethod_1": {
-    "code": "SUB-04",
-    "description": "Adli Bilişim Bit-Flip & Denetim Zinciri Sabotaj Testi (Şifreli Yedek 1-Bayt Bozma & SHA-256 Audit Zincir Doğrulama)"
+    "code": "SUB-06",
+    "description": "Playwright Monkey UI & Klavye Erişilebilirlik Gezgini (Rastgele Sekme, Modal, Tab/Escape ve Çift Tıklama Stresi)"
   },
   "active_submethod_2": {
-    "code": "SUB-09",
-    "description": "OpenDental 52-Diş x 5-Yüzey (260 Diş Yüzeyi) Anatomik Harita & Otomatik Kasa Borçlandırma (auto_charge=True) Testi"
+    "code": "SUB-11",
+    "description": "PayloadsAllTheThings Poliglot SQLi, Path Traversal (..%2f), SSTI ({{7*7}}) ve XSS/DOM Enjeksiyon Taraması"
   }
 }
