@@ -67,6 +67,7 @@
     "055e86175f902056",
     "058af5949fa8b865",
     "05bc51b2a45f08af",
+    "0bd65b294973dbad",
     "0c71e6cf6de1ebb3",
     "0cea27a6ca131f85",
     "0ebe8bcf22825b53",
@@ -118,6 +119,7 @@
     "337ca6e3cdb80c7a",
     "33c4a388db53d4c3",
     "34c90f23a4345cb7",
+    "358e1a51b0288322",
     "35c92a47978c2e75",
     "3951ebec10cf8835",
     "39c02bfe3938366e",
@@ -226,6 +228,7 @@
     "90f196734b5c8507",
     "9130b3ffed310dd2",
     "91624c0d739614b6",
+    "91ae7f1df10ecfae",
     "91de313dacd1b581",
     "92084682792c1094",
     "92716e4ac88233fc",
@@ -1338,6 +1341,17 @@
       "submethod_secondary": "SUB-20",
       "fingerprint": "2737587786858b6d",
       "ts": "2026-12-20 21:01:34"
+    },
+    {
+      "run_number": 128,
+      "slot_168": 16,
+      "day": 2,
+      "hour_of_day": 22,
+      "primary_method": "METHOD_STATEFUL_GRAPH_WALKER",
+      "submethod_primary": "SUB-15",
+      "submethod_secondary": "SUB-21",
+      "fingerprint": "987a33d86b73b302",
+      "ts": "2026-12-21 00:01:34"
     }
   ]
 }
