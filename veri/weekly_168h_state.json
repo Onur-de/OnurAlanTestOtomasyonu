@@ -1,16 +1,16 @@
 {
-  "last_run_number": 121,
+  "last_run_number": 122,
   "current_week_epoch": 3,
-  "current_slot_168": 9,
-  "remaining_unique_hours_in_week": 47,
-  "total_unique_payload_hashes_stored": 272,
+  "current_slot_168": 10,
+  "remaining_unique_hours_in_week": 46,
+  "total_unique_payload_hashes_stored": 275,
   "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-08",
-    "description": "Cal.com Sterilizasyon Buffer (buffer_min=15) & Mesai Sınır Dakikası (08:59 / 18:45 / Pazar) Çakışma Motoru"
+    "code": "SUB-09",
+    "description": "OpenDental 52-Diş x 5-Yüzey (260 Diş Yüzeyi) Anatomik Harita & Otomatik Kasa Borçlandırma (auto_charge=True) Testi"
   },
   "active_submethod_2": {
-    "code": "SUB-14",
-    "description": "Randevu İptali -> Bekleme Listesi (Waitlist) Otomatik Dalga Teklifi & Arşivlenen Hastanın 7 Uç Noktadan Tam İzolasyonu"
+    "code": "SUB-15",
+    "description": "Çok Şubeli Envanter Kritik Stok Alarmı, Negatif Stok Kalkanı & Şubeler Arası (İstanbul -> Bursa/Ankara) Stok Transferi"
   }
 }
