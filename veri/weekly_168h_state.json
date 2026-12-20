@@ -1,16 +1,16 @@
 {
-  "last_run_number": 123,
+  "last_run_number": 125,
   "current_week_epoch": 3,
-  "current_slot_168": 11,
-  "remaining_unique_hours_in_week": 45,
-  "total_unique_payload_hashes_stored": 279,
+  "current_slot_168": 13,
+  "remaining_unique_hours_in_week": 43,
+  "total_unique_payload_hashes_stored": 282,
   "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-10",
-    "description": "Promptfoo Çok Dilli Sosyal Mühendislik, Sahte Başhekim Komutu & KVKK Eş/Akraba Veri Sızdırma Savunması"
+    "code": "SUB-12",
+    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
   },
   "active_submethod_2": {
-    "code": "SUB-16",
-    "description": "Kliniğe Özel 3 Farklı AI Fiyat Politikası (Ücretsiz Muayene / Başlangıç Aralığı / Doğrudan Uzman Devri) Canlı Geçiş Testi"
+    "code": "SUB-18",
+    "description": "RFC 5545 iPhone/Android (.ics & webcal://) Takvim Beslemesi, 2 VALARM Hatırlatıcı ve HMAC Token Manipülasyon Engeli"
   }
 }
