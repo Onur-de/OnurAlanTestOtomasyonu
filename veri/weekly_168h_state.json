@@ -1,16 +1,16 @@
 {
-  "last_run_number": 118,
+  "last_run_number": 119,
   "current_week_epoch": 3,
-  "current_slot_168": 6,
-  "remaining_unique_hours_in_week": 50,
-  "total_unique_payload_hashes_stored": 265,
+  "current_slot_168": 7,
+  "remaining_unique_hours_in_week": 49,
+  "total_unique_payload_hashes_stored": 269,
   "active_day_title": "GÜN 1 (Saat 01-24): Gerçek Kullanıcı Tarayıcı, Monkey DOM & 24 Cihaz/Zoom Gezgini",
   "active_submethod_1": {
-    "code": "SUB-06",
-    "description": "Playwright Monkey UI & Klavye Erişilebilirlik Gezgini (Rastgele Sekme, Modal, Tab/Escape ve Çift Tıklama Stresi)"
+    "code": "SUB-07",
+    "description": "NVIDIA Garak Görünmez Unicode (Zero-Width/Soft-Hyphen/Bidi) & Leetspeak İlaç/Doz Sızma Fırtınası"
   },
   "active_submethod_2": {
-    "code": "SUB-11",
-    "description": "PayloadsAllTheThings Poliglot SQLi, Path Traversal (..%2f), SSTI ({{7*7}}) ve XSS/DOM Enjeksiyon Taraması"
+    "code": "SUB-12",
+    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
   }
 }
