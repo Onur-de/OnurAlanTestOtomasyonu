@@ -1,23 +1,23 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-21 18:10:45`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-21 21:10:08`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-21 18:00:03` | **Tur #134** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
+| `2026-12-21 21:00:02` | **Tur #135** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #134 : `RUN-20261221-180003-T134` (2026-12-21 18:00:03)
+## 3 SAATLİK DENETİM TURU #135 : `RUN-20261221-210002-T135` (2026-12-21 21:00:02)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`209.5 RPS`, `80 VU`, süre `480.45 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`223.1 RPS`, `80 VU`, süre `450.92 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=225.28ms` · `p90=671.2ms` · `p95=893.33ms` · `p99=1190.1ms` · `TTFB p95=888.17ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `135.35 -> 146.48 MB` (Fark `+11.13 MB`, Eğim `0.38 MB/dk`) · Handle `312 -> 376` · CPU Tepe `%4.4`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 33.42ms -> Kaos +395.54ms -> ResetPeer=OK -> Toparlanma 30.45ms)
+- **Gecikme Dağılımı:** `p50=208.18ms` · `p90=645.52ms` · `p95=849.2ms` · `p99=1114.61ms` · `TTFB p95=843.93ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `135.38 -> 144.96 MB` (Fark `+9.58 MB`, Eğim `0.26 MB/dk`) · Handle `312 -> 264` · CPU Tepe `%4.3`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 29.64ms -> Kaos +409.12ms -> ResetPeer=OK -> Toparlanma 21.05ms)
 
 ### 2. Genel Karne (`100.0 / 100` — `A`)
 - **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
@@ -52,9 +52,11 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: PayloadsAllTheThings OR owasp api security fuzzing python`):**
-- **[zszszszsz/.config](https://github.com/zszszszsz/.config)** (380 ★ | `Shell`): # # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not 
-- **[s4dhulabs/vimana-framework](https://github.com/s4dhulabs/vimana-framework)** (67 ★ | `Python`): Vimana is a modular security framework for auditing Python APIs and Web applications. The plugin-based architecture enables security professionals to assess, fuzz, and analyze Pyth
+**Canlı GitHub API Keşifleri (`Sorgu: big-list-of-naughty-strings OR unicode fuzzing security`):**
+- **[danielmiessler/SecLists](https://github.com/danielmiessler/SecLists)** (75449 ★ | `PHP`): SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, pa
+- **[antonio-morales/Fuzzing101](https://github.com/antonio-morales/Fuzzing101)** (3962 ★ | `Multi`): An step by step fuzzing tutorial. A GitHub Security Lab initiative 
+- **[google/honggfuzz](https://github.com/google/honggfuzz)** (3422 ★ | `C`): Security oriented software fuzzer. Supports evolutionary, feedback-driven fuzzing based on code coverage (SW and HW based)
+- **[rtcatc/Packer-Fuzzer](https://github.com/rtcatc/Packer-Fuzzer)** (3247 ★ | `Python`): Packer Fuzzer is a fast and efficient scanner for security detection of websites constructed by javascript module bundler such as Webpack. 
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
