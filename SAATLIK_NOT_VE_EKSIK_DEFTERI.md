@@ -1,23 +1,23 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-21 21:10:08`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-22 00:10:23`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-21 21:00:02` | **Tur #135** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
+| `2026-12-22 00:00:02` | **Tur #136** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #135 : `RUN-20261221-210002-T135` (2026-12-21 21:00:02)
+## 3 SAATLİK DENETİM TURU #136 : `RUN-20261222-000002-T136` (2026-12-22 00:00:02)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`223.1 RPS`, `80 VU`, süre `450.92 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`216.5 RPS`, `80 VU`, süre `464.71 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=208.18ms` · `p90=645.52ms` · `p95=849.2ms` · `p99=1114.61ms` · `TTFB p95=843.93ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `135.38 -> 144.96 MB` (Fark `+9.58 MB`, Eğim `0.26 MB/dk`) · Handle `312 -> 264` · CPU Tepe `%4.3`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 29.64ms -> Kaos +409.12ms -> ResetPeer=OK -> Toparlanma 21.05ms)
+- **Gecikme Dağılımı:** `p50=212.69ms` · `p90=666.89ms` · `p95=869.9ms` · `p99=1169.29ms` · `TTFB p95=864.45ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `134.0 -> 145.7 MB` (Fark `+11.7 MB`, Eğim `0.14 MB/dk`) · Handle `313 -> 265` · CPU Tepe `%4.3`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 29.58ms -> Kaos +395.08ms -> ResetPeer=OK -> Toparlanma 29.14ms)
 
 ### 2. Genel Karne (`100.0 / 100` — `A`)
 - **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
@@ -52,11 +52,11 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: big-list-of-naughty-strings OR unicode fuzzing security`):**
-- **[danielmiessler/SecLists](https://github.com/danielmiessler/SecLists)** (75449 ★ | `PHP`): SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, pa
-- **[antonio-morales/Fuzzing101](https://github.com/antonio-morales/Fuzzing101)** (3962 ★ | `Multi`): An step by step fuzzing tutorial. A GitHub Security Lab initiative 
-- **[google/honggfuzz](https://github.com/google/honggfuzz)** (3422 ★ | `C`): Security oriented software fuzzer. Supports evolutionary, feedback-driven fuzzing based on code coverage (SW and HW based)
-- **[rtcatc/Packer-Fuzzer](https://github.com/rtcatc/Packer-Fuzzer)** (3247 ★ | `Python`): Packer Fuzzer is a fast and efficient scanner for security detection of websites constructed by javascript module bundler such as Webpack. 
+**Canlı GitHub API Keşifleri (`Sorgu: promptfoo OR garak llm red teaming prompt injection`):**
+- **[AISecurityConsortium/AIGoat](https://github.com/AISecurityConsortium/AIGoat)** (604 ★ | `Python`): AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th
+- **[requie/LLMSecurityGuide](https://github.com/requie/LLMSecurityGuide)** (166 ★ | `Multi`): A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def
+- **[superstresser/claude-jailbreak](https://github.com/superstresser/claude-jailbreak)** (111 ★ | `Multi`): A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.
+- **[NuGuardAI/nuguard](https://github.com/NuGuardAI/nuguard)** (77 ★ | `Python`): AI red-teaming tool and LLM security framework to evaluate agentic AI applications. Tests prompt injections, handles vulnerability assessment, SBOM generation, and static analysis.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
