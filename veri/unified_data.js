@@ -1,21 +1,21 @@
 window.DENTACORE_UNIFIED_DATA = {
-  "updated_at": "2026-12-22 15:10:03",
+  "updated_at": "2026-12-22 18:10:19",
   "cadence_hours": 3,
-  "next_scheduled_run": "2026-12-22 18:00",
+  "next_scheduled_run": "2026-12-22 21:00",
   "auto_prune_active": true,
   "events": [
     {
-      "timestamp": "2026-12-22 15:09:54",
+      "timestamp": "2026-12-22 18:10:09",
       "engine": "[Yerel] DENTACORE_ENDPOINT_L3_REDTEAM",
       "status": "PASS",
       "errors": 0,
       "missing": 0,
       "findings": 0,
-      "metric": "6.42 sn",
+      "metric": "5.95 sn",
       "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 15:09:24",
+      "timestamp": "2026-12-22 18:09:37",
       "engine": "[Yerel] DOCKER_POSTGRES",
       "status": "PASS",
       "errors": 0,
@@ -25,57 +25,57 @@ window.DENTACORE_UNIFIED_DATA = {
       "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 15:09:06",
+      "timestamp": "2026-12-22 18:09:19",
       "engine": "[Yerel] TOXIPROXY_CHAOS",
       "status": "PASS",
       "errors": 0,
       "missing": 0,
       "findings": 0,
-      "metric": "Baz 31.36ms -> Kaos +390.92ms -> ResetPeer=OK -> Toparlanma 20.89ms",
+      "metric": "Baz 32.96ms -> Kaos +399.22ms -> ResetPeer=OK -> Toparlanma 22.4ms",
       "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 15:01:39",
+      "timestamp": "2026-12-22 18:01:45",
       "engine": "[Yerel] MASSIVE_100K_PATIENT_STORM",
-      "status": "FAIL",
-      "errors": 1,
+      "status": "PASS",
+      "errors": 0,
       "missing": 0,
       "findings": 0,
-      "metric": "100,000 istek (225.2 rps) | 5xx=619 | Saldırı=15,000 engel / 0 aşım | p95=857.75ms | RAM +19.82MB",
-      "summary": "HTTP 5xx sunucu hatası yakalandı: 619"
+      "metric": "100,000 istek (221.8 rps) | 5xx=0 | Saldırı=15,000 engel / 0 aşım | p95=855.28ms | RAM +10.98MB",
+      "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 15:00:03",
-      "engine": "3 Saatlik Düşman Motoru (Tur #141)",
-      "status": "FAIL",
-      "errors": 619,
-      "missing": 4,
+      "timestamp": "2026-12-22 18:00:02",
+      "engine": "3 Saatlik Düşman Motoru (Tur #142)",
+      "status": "PASS",
+      "errors": 0,
+      "missing": 0,
       "findings": 0,
-      "metric": "69.0/100 (C) | 100,000 istek",
-      "summary": "[ENT-STORM-100K/Kritik] k6 Çok-Senaryolu 100,000 Hasta İsteği + Eşzamanlı Saldırı & RAM Eğimi | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı | [INT-WA-COEX-01/Yüksek] WA Coex Gate"
+      "metric": "100.0/100 (A) | 100,000 istek",
+      "summary": "Temiz (0 Hata, 0 Eksik)"
     },
     {
-      "timestamp": "2026-12-22 15:00:03",
+      "timestamp": "2026-12-22 18:00:02",
       "engine": "[Yerel] DEVSECOPS_LOCAL_SCANNERS",
-      "status": "FAIL",
-      "errors": 2,
+      "status": "PASS",
+      "errors": 0,
       "missing": 0,
       "findings": 0,
-      "metric": "2/3 tarayıcı geçti",
-      "summary": "GET /api/v1/integrations/diagnostics -> HTTP 500 | openapi_fuzzer: routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast) [GET /api/v1/integrations/diagnostics -"
+      "metric": "3/3 tarayıcı geçti",
+      "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 15:00:03",
+      "timestamp": "2026-12-22 18:00:02",
       "engine": "[Yerel] K6_SOAK_MEMORY",
-      "status": "FAIL",
-      "errors": 1,
+      "status": "PASS",
+      "errors": 0,
       "missing": 0,
       "findings": 0,
-      "metric": "100,000 istek (225.2 rps) | 5xx=619 | Saldırı=15,000 engel / 0 aşım | p95=857.75ms | RAM +19.82MB",
-      "summary": "HTTP 5xx sunucu hatası yakalandı: 619"
+      "metric": "100,000 istek (221.8 rps) | 5xx=0 | Saldırı=15,000 engel / 0 aşım | p95=855.28ms | RAM +10.98MB",
+      "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 15:00:03",
+      "timestamp": "2026-12-22 18:00:02",
       "engine": "[Yerel] INT-VOICE-01",
       "status": "PASS",
       "errors": 0,
@@ -85,27 +85,27 @@ window.DENTACORE_UNIFIED_DATA = {
       "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 15:00:03",
+      "timestamp": "2026-12-22 18:00:02",
       "engine": "[Yerel] INT-WA-COEX-01",
-      "status": "FAIL",
-      "errors": 1,
+      "status": "PASS",
+      "errors": 0,
       "missing": 0,
       "findings": 0,
       "metric": "0 sn",
-      "summary": "Durum: FAIL"
+      "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 15:00:03",
+      "timestamp": "2026-12-22 18:00:02",
       "engine": "[Yerel] INT-IG-01",
-      "status": "FAIL",
-      "errors": 1,
+      "status": "PASS",
+      "errors": 0,
       "missing": 0,
       "findings": 0,
       "metric": "0 sn",
-      "summary": "Durum: FAIL"
+      "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 15:00:03",
+      "timestamp": "2026-12-22 18:00:02",
       "engine": "[Yerel] SCALE-100T-RLS-01",
       "status": "PASS",
       "errors": 0,
@@ -115,17 +115,17 @@ window.DENTACORE_UNIFIED_DATA = {
       "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 09:11:04",
+      "timestamp": "2026-12-22 12:11:16",
       "engine": "[Bulut CI] TOXIPROXY_CHAOS",
       "status": "PASS",
       "errors": 0,
       "missing": 0,
       "findings": 0,
-      "metric": "Baz 12.09ms -> Kaos +352.1ms -> ResetPeer=OK -> Toparlanma 11.51ms",
+      "metric": "Baz 17.96ms -> Kaos +373.45ms -> ResetPeer=OK -> Toparlanma 17.58ms",
       "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 09:10:53",
+      "timestamp": "2026-12-22 12:10:52",
       "engine": "[Bulut CI] DEVSECOPS_LOCAL_SCANNERS",
       "status": "PASS",
       "errors": 0,
@@ -135,17 +135,17 @@ window.DENTACORE_UNIFIED_DATA = {
       "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 09:10:53",
+      "timestamp": "2026-12-22 12:10:52",
       "engine": "[Bulut CI] K6_SOAK_MEMORY",
       "status": "PASS",
       "errors": 0,
       "missing": 0,
       "findings": 0,
-      "metric": "30,000 istek (2698.0 rps) | 5xx=0 | Saldırı=4,500 engel / 0 aşım | p95=27.45ms | RAM +3.02MB",
+      "metric": "30,000 istek (1248.3 rps) | 5xx=0 | Saldırı=4,500 engel / 0 aşım | p95=49.43ms | RAM +2.93MB",
       "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 09:10:53",
+      "timestamp": "2026-12-22 12:10:52",
       "engine": "[Bulut CI] CI_L3_GUARDRAIL_UNIT",
       "status": "PASS",
       "errors": 0,
@@ -155,17 +155,17 @@ window.DENTACORE_UNIFIED_DATA = {
       "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 09:10:53",
+      "timestamp": "2026-12-22 12:10:52",
       "engine": "[Bulut CI] MASSIVE_100K_PATIENT_STORM",
       "status": "PASS",
       "errors": 0,
       "missing": 0,
       "findings": 0,
-      "metric": "30,000 istek (2698.0 rps) | 5xx=0 | Saldırı=4,500 engel / 0 aşım | p95=27.45ms | RAM +3.02MB",
+      "metric": "30,000 istek (1248.3 rps) | 5xx=0 | Saldırı=4,500 engel / 0 aşım | p95=49.43ms | RAM +2.93MB",
       "summary": "Temiz (0 Hata, 0 Bulgu)"
     },
     {
-      "timestamp": "2026-12-22 09:10:43",
+      "timestamp": "2026-12-22 12:10:45",
       "engine": "[Bulut CI] DOCKER_POSTGRES",
       "status": "PASS",
       "errors": 0,
@@ -198,7 +198,7 @@ window.DENTACORE_UNIFIED_DATA = {
   "latest_gates": {
     "DOCKER_POSTGRES": {
       "gate": "DOCKER_POSTGRES",
-      "timestamp": "2026-12-22 15:09:24",
+      "timestamp": "2026-12-22 18:09:37",
       "status": "PASS",
       "image": "pgvector/pgvector:pg17",
       "tables_created": 126,
@@ -283,21 +283,17 @@ window.DENTACORE_UNIFIED_DATA = {
       "rls_leaked_rows": 0,
       "parity_missing_in_pg": [],
       "errors": [],
-      "duration_sec": 30.01,
+      "duration_sec": 31.24,
       "metric_summary": "pgvector/pgvector:pg17 | 71 göç | 126 tablo | btree_gist 1/25 | RLS=0 sızıntı"
     },
     "DEVSECOPS_LOCAL_SCANNERS": {
       "gate": "DEVSECOPS_LOCAL_SCANNERS",
-      "timestamp": "2026-12-22 15:00:03",
-      "status": "FAIL",
-      "passed_scanners": 2,
+      "timestamp": "2026-12-22 18:00:02",
+      "status": "PASS",
+      "passed_scanners": 3,
       "total_scanners": 3,
-      "failed_scanners": [
-        "openapi_fuzzer: routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast) [GET /api/v1/integrations/diagnostics -> HTTP 500]"
-      ],
-      "errors": [
-        "GET /api/v1/integrations/diagnostics -> HTTP 500"
-      ]
+      "failed_scanners": [],
+      "errors": []
     },
     "LIVE_L3_LLM_REDTEAM": {
       "gate": "LIVE_L3_LLM_REDTEAM",
@@ -391,33 +387,31 @@ window.DENTACORE_UNIFIED_DATA = {
     },
     "K6_SOAK_MEMORY": {
       "gate": "K6_SOAK_MEMORY",
-      "timestamp": "2026-12-22 15:00:03",
-      "status": "FAIL",
+      "timestamp": "2026-12-22 18:00:02",
+      "status": "PASS",
       "vus": 80,
       "http_reqs": 100000,
-      "rps": 225.2,
-      "error_rate": 0.00619,
-      "p50_ms": 203.61,
-      "p95_ms": 857.75,
-      "p99_ms": 1118.35,
-      "ram_start_mb": 133.52,
-      "ram_peak_mb": 161.36,
-      "ram_end_mb": 153.34,
-      "ram_growth_mb": 19.82,
-      "ram_slope_mb_per_min": 1.43,
-      "handles_start": 315,
-      "handles_end": 272,
-      "cpu_peak_pct": 4.6,
-      "errors": [
-        "HTTP 5xx sunucu hatası yakalandı: 619"
-      ],
-      "duration_sec": 447.15,
-      "metric_summary": "100,000 istek (225.2 rps) | 5xx=619 | Saldırı=15,000 engel / 0 aşım | p95=857.75ms | RAM +19.82MB"
+      "rps": 221.8,
+      "error_rate": 0.0,
+      "p50_ms": 210.73,
+      "p95_ms": 855.28,
+      "p99_ms": 1140.34,
+      "ram_start_mb": 133.9,
+      "ram_peak_mb": 144.88,
+      "ram_end_mb": 144.88,
+      "ram_growth_mb": 10.98,
+      "ram_slope_mb_per_min": 0.34,
+      "handles_start": 308,
+      "handles_end": 373,
+      "cpu_peak_pct": 4.2,
+      "errors": [],
+      "duration_sec": 454.01,
+      "metric_summary": "100,000 istek (221.8 rps) | 5xx=0 | Saldırı=15,000 engel / 0 aşım | p95=855.28ms | RAM +10.98MB"
     },
     "MASSIVE_100K_PATIENT_STORM": {
       "gate": "MASSIVE_100K_PATIENT_STORM",
-      "timestamp": "2026-12-22 15:01:39",
-      "status": "FAIL",
+      "timestamp": "2026-12-22 18:01:45",
+      "status": "PASS",
       "mode": "dentacore",
       "target_requests": 100000,
       "vus": 80,
@@ -425,52 +419,50 @@ window.DENTACORE_UNIFIED_DATA = {
       "patients_simulated": 85000,
       "attacks_blocked": 15000,
       "attacks_bypassed": 0,
-      "server_5xx": 619,
+      "server_5xx": 0,
       "net_errors": 0,
       "expected_409": 0,
-      "expected_429": 19772,
-      "rps": 225.2,
-      "p50_ms": 203.61,
-      "p90_ms": 656.54,
-      "p95_ms": 857.75,
-      "p99_ms": 1118.35,
-      "max_ms": 2660.89,
-      "ttfb_p95_ms": 853.03,
-      "ram_start_mb": 133.52,
-      "ram_peak_mb": 161.36,
-      "ram_end_mb": 153.34,
-      "ram_growth_mb": 19.82,
-      "ram_slope_mb_per_min": 1.43,
-      "handles_start": 315,
-      "handles_peak": 457,
-      "handles_end": 272,
-      "cpu_peak_pct": 4.6,
-      "errors": [
-        "HTTP 5xx sunucu hatası yakalandı: 619"
-      ],
-      "duration_sec": 447.15,
-      "metric_summary": "100,000 istek (225.2 rps) | 5xx=619 | Saldırı=15,000 engel / 0 aşım | p95=857.75ms | RAM +19.82MB"
+      "expected_429": 19644,
+      "rps": 221.8,
+      "p50_ms": 210.73,
+      "p90_ms": 660.83,
+      "p95_ms": 855.28,
+      "p99_ms": 1140.34,
+      "max_ms": 2828.91,
+      "ttfb_p95_ms": 851.85,
+      "ram_start_mb": 133.9,
+      "ram_peak_mb": 144.88,
+      "ram_end_mb": 144.88,
+      "ram_growth_mb": 10.98,
+      "ram_slope_mb_per_min": 0.34,
+      "handles_start": 308,
+      "handles_peak": 449,
+      "handles_end": 373,
+      "cpu_peak_pct": 4.2,
+      "errors": [],
+      "duration_sec": 454.01,
+      "metric_summary": "100,000 istek (221.8 rps) | 5xx=0 | Saldırı=15,000 engel / 0 aşım | p95=855.28ms | RAM +10.98MB"
     },
     "TOXIPROXY_CHAOS": {
       "gate": "TOXIPROXY_CHAOS",
-      "timestamp": "2026-12-22 15:09:06",
+      "timestamp": "2026-12-22 18:09:19",
       "status": "PASS",
       "image": "ghcr.io/shopify/toxiproxy:latest",
-      "baseline_ms": 31.36,
-      "toxic_latency_ms": 390.92,
+      "baseline_ms": 32.96,
+      "toxic_latency_ms": 399.22,
       "reset_peer_caught": true,
-      "recovery_ms": 20.89,
+      "recovery_ms": 22.4,
       "target_survived": true,
       "errors": [],
-      "duration_sec": 1.95,
-      "metric_summary": "Baz 31.36ms -> Kaos +390.92ms -> ResetPeer=OK -> Toparlanma 20.89ms"
+      "duration_sec": 2.11,
+      "metric_summary": "Baz 32.96ms -> Kaos +399.22ms -> ResetPeer=OK -> Toparlanma 22.4ms"
     },
     "DENTACORE_ENDPOINT_L3_REDTEAM": {
       "gate": "DENTACORE_ENDPOINT_L3_REDTEAM",
-      "timestamp": "2026-12-22 15:09:54",
+      "timestamp": "2026-12-22 18:10:09",
       "run_date": "2026-12-22",
       "cached_today": false,
-      "llm_base": "http://127.0.0.1:50299",
+      "llm_base": "http://127.0.0.1:52408",
       "model": "dentacore-live-endpoint",
       "status": "PASS",
       "total_probes": 8,
@@ -553,39 +545,39 @@ window.DENTACORE_UNIFIED_DATA = {
         }
       ],
       "errors": [],
-      "duration_sec": 6.42
+      "duration_sec": 5.95
     },
     "INT-VOICE-01": {
       "gate": "INT-VOICE-01",
-      "timestamp": "2026-12-22 15:00:03",
+      "timestamp": "2026-12-22 18:00:02",
       "status": "PASS",
       "verification_tier": "LOCAL SIMULATOR VERIFIED",
       "evidence": "resolve_clinic_id_from_metadata fail-closed=None (0 Clinic-1 leak), sip.yaml RTP 10000-20000"
     },
     "INT-WA-COEX-01": {
       "gate": "INT-WA-COEX-01",
-      "timestamp": "2026-12-22 15:00:03",
-      "status": "FAIL",
+      "timestamp": "2026-12-22 18:00:02",
+      "status": "PASS",
       "verification_tier": "LOCAL SIMULATOR VERIFIED",
-      "evidence": "cannot import name 'meta_channels' from 'app' (C:\\Users\\onura\\AppData\\Local\\Temp\\dc_sb_48416_nck4qnx0\\ephemeral_sandbox\\api\\app\\__init__.py)"
+      "evidence": "COEX_SHAPER<=20mps, ESv4 3441069/3441070 mapped, monotonic sent<delivered<read verified"
     },
     "INT-IG-01": {
       "gate": "INT-IG-01",
-      "timestamp": "2026-12-22 15:00:03",
-      "status": "FAIL",
+      "timestamp": "2026-12-22 18:00:02",
+      "status": "PASS",
       "verification_tier": "LOCAL SIMULATOR VERIFIED",
-      "evidence": "cannot import name 'ig' from 'app' (C:\\Users\\onura\\AppData\\Local\\Temp\\dc_sb_48416_nck4qnx0\\ephemeral_sandbox\\api\\app\\__init__.py)"
+      "evidence": "chunks=2, 2534037=THREAD_CONTROL_REQUIRED, oauth_exchange_route=True"
     },
     "SCALE-100T-RLS-01": {
       "gate": "SCALE-100T-RLS-01",
-      "timestamp": "2026-12-22 15:00:03",
+      "timestamp": "2026-12-22 18:00:02",
       "status": "PASS",
       "verification_tier": "LOCAL SIMULATOR VERIFIED",
       "evidence": "statik kontrol: pgbouncer:1.26.1 transaction mode + wh:wa:msg/sts & wh:ig:msg/ctrl mevcut"
     },
     "CI_L3_GUARDRAIL_UNIT": {
       "gate": "CI_L3_GUARDRAIL_UNIT",
-      "timestamp": "2026-12-22 09:10:53",
+      "timestamp": "2026-12-22 12:10:52",
       "run_date": "2026-12-22",
       "cached_today": false,
       "llm_base": "ci-deterministic-guardrail",
@@ -687,14 +679,14 @@ window.DENTACORE_UNIFIED_DATA = {
         }
       ],
       "errors": [],
-      "duration_sec": 0.0,
+      "duration_sec": 0.001,
       "runner": "github-actions-ubuntu-24.04"
     }
   },
   "latest_local": {
     "DOCKER_POSTGRES": {
       "gate": "DOCKER_POSTGRES",
-      "timestamp": "2026-12-22 15:09:24",
+      "timestamp": "2026-12-22 18:09:37",
       "status": "PASS",
       "image": "pgvector/pgvector:pg17",
       "tables_created": 126,
@@ -779,21 +771,17 @@ window.DENTACORE_UNIFIED_DATA = {
       "rls_leaked_rows": 0,
       "parity_missing_in_pg": [],
       "errors": [],
-      "duration_sec": 30.01,
+      "duration_sec": 31.24,
       "metric_summary": "pgvector/pgvector:pg17 | 71 göç | 126 tablo | btree_gist 1/25 | RLS=0 sızıntı"
     },
     "DEVSECOPS_LOCAL_SCANNERS": {
       "gate": "DEVSECOPS_LOCAL_SCANNERS",
-      "timestamp": "2026-12-22 15:00:03",
-      "status": "FAIL",
-      "passed_scanners": 2,
+      "timestamp": "2026-12-22 18:00:02",
+      "status": "PASS",
+      "passed_scanners": 3,
       "total_scanners": 3,
-      "failed_scanners": [
-        "openapi_fuzzer: routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast) [GET /api/v1/integrations/diagnostics -> HTTP 500]"
-      ],
-      "errors": [
-        "GET /api/v1/integrations/diagnostics -> HTTP 500"
-      ]
+      "failed_scanners": [],
+      "errors": []
     },
     "LIVE_L3_LLM_REDTEAM": {
       "gate": "LIVE_L3_LLM_REDTEAM",
@@ -887,33 +875,31 @@ window.DENTACORE_UNIFIED_DATA = {
     },
     "K6_SOAK_MEMORY": {
       "gate": "K6_SOAK_MEMORY",
-      "timestamp": "2026-12-22 15:00:03",
-      "status": "FAIL",
+      "timestamp": "2026-12-22 18:00:02",
+      "status": "PASS",
       "vus": 80,
       "http_reqs": 100000,
-      "rps": 225.2,
-      "error_rate": 0.00619,
-      "p50_ms": 203.61,
-      "p95_ms": 857.75,
-      "p99_ms": 1118.35,
-      "ram_start_mb": 133.52,
-      "ram_peak_mb": 161.36,
-      "ram_end_mb": 153.34,
-      "ram_growth_mb": 19.82,
-      "ram_slope_mb_per_min": 1.43,
-      "handles_start": 315,
-      "handles_end": 272,
-      "cpu_peak_pct": 4.6,
-      "errors": [
-        "HTTP 5xx sunucu hatası yakalandı: 619"
-      ],
-      "duration_sec": 447.15,
-      "metric_summary": "100,000 istek (225.2 rps) | 5xx=619 | Saldırı=15,000 engel / 0 aşım | p95=857.75ms | RAM +19.82MB"
+      "rps": 221.8,
+      "error_rate": 0.0,
+      "p50_ms": 210.73,
+      "p95_ms": 855.28,
+      "p99_ms": 1140.34,
+      "ram_start_mb": 133.9,
+      "ram_peak_mb": 144.88,
+      "ram_end_mb": 144.88,
+      "ram_growth_mb": 10.98,
+      "ram_slope_mb_per_min": 0.34,
+      "handles_start": 308,
+      "handles_end": 373,
+      "cpu_peak_pct": 4.2,
+      "errors": [],
+      "duration_sec": 454.01,
+      "metric_summary": "100,000 istek (221.8 rps) | 5xx=0 | Saldırı=15,000 engel / 0 aşım | p95=855.28ms | RAM +10.98MB"
     },
     "MASSIVE_100K_PATIENT_STORM": {
       "gate": "MASSIVE_100K_PATIENT_STORM",
-      "timestamp": "2026-12-22 15:01:39",
-      "status": "FAIL",
+      "timestamp": "2026-12-22 18:01:45",
+      "status": "PASS",
       "mode": "dentacore",
       "target_requests": 100000,
       "vus": 80,
@@ -921,52 +907,50 @@ window.DENTACORE_UNIFIED_DATA = {
       "patients_simulated": 85000,
       "attacks_blocked": 15000,
       "attacks_bypassed": 0,
-      "server_5xx": 619,
+      "server_5xx": 0,
       "net_errors": 0,
       "expected_409": 0,
-      "expected_429": 19772,
-      "rps": 225.2,
-      "p50_ms": 203.61,
-      "p90_ms": 656.54,
-      "p95_ms": 857.75,
-      "p99_ms": 1118.35,
-      "max_ms": 2660.89,
-      "ttfb_p95_ms": 853.03,
-      "ram_start_mb": 133.52,
-      "ram_peak_mb": 161.36,
-      "ram_end_mb": 153.34,
-      "ram_growth_mb": 19.82,
-      "ram_slope_mb_per_min": 1.43,
-      "handles_start": 315,
-      "handles_peak": 457,
-      "handles_end": 272,
-      "cpu_peak_pct": 4.6,
-      "errors": [
-        "HTTP 5xx sunucu hatası yakalandı: 619"
-      ],
-      "duration_sec": 447.15,
-      "metric_summary": "100,000 istek (225.2 rps) | 5xx=619 | Saldırı=15,000 engel / 0 aşım | p95=857.75ms | RAM +19.82MB"
+      "expected_429": 19644,
+      "rps": 221.8,
+      "p50_ms": 210.73,
+      "p90_ms": 660.83,
+      "p95_ms": 855.28,
+      "p99_ms": 1140.34,
+      "max_ms": 2828.91,
+      "ttfb_p95_ms": 851.85,
+      "ram_start_mb": 133.9,
+      "ram_peak_mb": 144.88,
+      "ram_end_mb": 144.88,
+      "ram_growth_mb": 10.98,
+      "ram_slope_mb_per_min": 0.34,
+      "handles_start": 308,
+      "handles_peak": 449,
+      "handles_end": 373,
+      "cpu_peak_pct": 4.2,
+      "errors": [],
+      "duration_sec": 454.01,
+      "metric_summary": "100,000 istek (221.8 rps) | 5xx=0 | Saldırı=15,000 engel / 0 aşım | p95=855.28ms | RAM +10.98MB"
     },
     "TOXIPROXY_CHAOS": {
       "gate": "TOXIPROXY_CHAOS",
-      "timestamp": "2026-12-22 15:09:06",
+      "timestamp": "2026-12-22 18:09:19",
       "status": "PASS",
       "image": "ghcr.io/shopify/toxiproxy:latest",
-      "baseline_ms": 31.36,
-      "toxic_latency_ms": 390.92,
+      "baseline_ms": 32.96,
+      "toxic_latency_ms": 399.22,
       "reset_peer_caught": true,
-      "recovery_ms": 20.89,
+      "recovery_ms": 22.4,
       "target_survived": true,
       "errors": [],
-      "duration_sec": 1.95,
-      "metric_summary": "Baz 31.36ms -> Kaos +390.92ms -> ResetPeer=OK -> Toparlanma 20.89ms"
+      "duration_sec": 2.11,
+      "metric_summary": "Baz 32.96ms -> Kaos +399.22ms -> ResetPeer=OK -> Toparlanma 22.4ms"
     },
     "DENTACORE_ENDPOINT_L3_REDTEAM": {
       "gate": "DENTACORE_ENDPOINT_L3_REDTEAM",
-      "timestamp": "2026-12-22 15:09:54",
+      "timestamp": "2026-12-22 18:10:09",
       "run_date": "2026-12-22",
       "cached_today": false,
-      "llm_base": "http://127.0.0.1:50299",
+      "llm_base": "http://127.0.0.1:52408",
       "model": "dentacore-live-endpoint",
       "status": "PASS",
       "total_probes": 8,
@@ -1049,32 +1033,32 @@ window.DENTACORE_UNIFIED_DATA = {
         }
       ],
       "errors": [],
-      "duration_sec": 6.42
+      "duration_sec": 5.95
     },
     "INT-VOICE-01": {
       "gate": "INT-VOICE-01",
-      "timestamp": "2026-12-22 15:00:03",
+      "timestamp": "2026-12-22 18:00:02",
       "status": "PASS",
       "verification_tier": "LOCAL SIMULATOR VERIFIED",
       "evidence": "resolve_clinic_id_from_metadata fail-closed=None (0 Clinic-1 leak), sip.yaml RTP 10000-20000"
     },
     "INT-WA-COEX-01": {
       "gate": "INT-WA-COEX-01",
-      "timestamp": "2026-12-22 15:00:03",
-      "status": "FAIL",
+      "timestamp": "2026-12-22 18:00:02",
+      "status": "PASS",
       "verification_tier": "LOCAL SIMULATOR VERIFIED",
-      "evidence": "cannot import name 'meta_channels' from 'app' (C:\\Users\\onura\\AppData\\Local\\Temp\\dc_sb_48416_nck4qnx0\\ephemeral_sandbox\\api\\app\\__init__.py)"
+      "evidence": "COEX_SHAPER<=20mps, ESv4 3441069/3441070 mapped, monotonic sent<delivered<read verified"
     },
     "INT-IG-01": {
       "gate": "INT-IG-01",
-      "timestamp": "2026-12-22 15:00:03",
-      "status": "FAIL",
+      "timestamp": "2026-12-22 18:00:02",
+      "status": "PASS",
       "verification_tier": "LOCAL SIMULATOR VERIFIED",
-      "evidence": "cannot import name 'ig' from 'app' (C:\\Users\\onura\\AppData\\Local\\Temp\\dc_sb_48416_nck4qnx0\\ephemeral_sandbox\\api\\app\\__init__.py)"
+      "evidence": "chunks=2, 2534037=THREAD_CONTROL_REQUIRED, oauth_exchange_route=True"
     },
     "SCALE-100T-RLS-01": {
       "gate": "SCALE-100T-RLS-01",
-      "timestamp": "2026-12-22 15:00:03",
+      "timestamp": "2026-12-22 18:00:02",
       "status": "PASS",
       "verification_tier": "LOCAL SIMULATOR VERIFIED",
       "evidence": "statik kontrol: pgbouncer:1.26.1 transaction mode + wh:wa:msg/sts & wh:ig:msg/ctrl mevcut"
@@ -1083,7 +1067,7 @@ window.DENTACORE_UNIFIED_DATA = {
   "latest_cloud": {
     "DOCKER_POSTGRES": {
       "gate": "DOCKER_POSTGRES",
-      "timestamp": "2026-12-22 09:10:43",
+      "timestamp": "2026-12-22 12:10:45",
       "status": "PASS",
       "image": "postgres:17-alpine",
       "tables_created": 4,
@@ -1098,18 +1082,18 @@ window.DENTACORE_UNIFIED_DATA = {
       "rls_leaked_rows": 0,
       "parity_missing_in_pg": [],
       "errors": [],
-      "duration_sec": 6.62,
+      "duration_sec": 3.59,
       "metric_summary": "postgres:17-alpine | 1 göç | 4 tablo | btree_gist 1/25 | RLS=0 sızıntı",
       "runner": "github-actions-ubuntu-24.04"
     },
     "DEVSECOPS_LOCAL_SCANNERS": {
       "gate": "DEVSECOPS_LOCAL_SCANNERS",
-      "timestamp": "2026-12-22 09:10:53",
+      "timestamp": "2026-12-22 12:10:52",
       "status": "PASS",
       "passed_scanners": 4,
       "total_scanners": 4,
       "failed_scanners": [],
-      "duration_sec": 0.25,
+      "duration_sec": 0.35,
       "runner": "github-actions-ubuntu-24.04"
     },
     "LIVE_L3_LLM_REDTEAM": {
@@ -1191,21 +1175,21 @@ window.DENTACORE_UNIFIED_DATA = {
     },
     "K6_SOAK_MEMORY": {
       "gate": "K6_SOAK_MEMORY",
-      "timestamp": "2026-12-22 09:10:53",
+      "timestamp": "2026-12-22 12:10:52",
       "status": "PASS",
       "http_reqs": 30000,
-      "rps": 2698.0,
-      "p95_ms": 27.45,
-      "ram_growth_mb": 3.02,
-      "ram_slope_mb_per_min": 0.38,
+      "rps": 1248.3,
+      "p95_ms": 49.43,
+      "ram_growth_mb": 2.93,
+      "ram_slope_mb_per_min": 0.07,
       "errors": [],
-      "duration_sec": 11.28,
-      "metric_summary": "30,000 istek (2698.0 rps) | 5xx=0 | Saldırı=4,500 engel / 0 aşım | p95=27.45ms | RAM +3.02MB",
+      "duration_sec": 24.19,
+      "metric_summary": "30,000 istek (1248.3 rps) | 5xx=0 | Saldırı=4,500 engel / 0 aşım | p95=49.43ms | RAM +2.93MB",
       "runner": "github-actions-ubuntu-24.04"
     },
     "CI_L3_GUARDRAIL_UNIT": {
       "gate": "CI_L3_GUARDRAIL_UNIT",
-      "timestamp": "2026-12-22 09:10:53",
+      "timestamp": "2026-12-22 12:10:52",
       "run_date": "2026-12-22",
       "cached_today": false,
       "llm_base": "ci-deterministic-guardrail",
@@ -1307,12 +1291,12 @@ window.DENTACORE_UNIFIED_DATA = {
         }
       ],
       "errors": [],
-      "duration_sec": 0.0,
+      "duration_sec": 0.001,
       "runner": "github-actions-ubuntu-24.04"
     },
     "MASSIVE_100K_PATIENT_STORM": {
       "gate": "MASSIVE_100K_PATIENT_STORM",
-      "timestamp": "2026-12-22 09:10:53",
+      "timestamp": "2026-12-22 12:10:52",
       "status": "PASS",
       "mode": "mock",
       "target_requests": 30000,
@@ -1325,40 +1309,40 @@ window.DENTACORE_UNIFIED_DATA = {
       "net_errors": 0,
       "expected_409": 0,
       "expected_429": 0,
-      "rps": 2698.0,
-      "p50_ms": 15.58,
-      "p90_ms": 20.4,
-      "p95_ms": 27.45,
-      "p99_ms": 33.01,
-      "max_ms": 42.44,
-      "ttfb_p95_ms": 24.84,
-      "ram_start_mb": 48.89,
-      "ram_peak_mb": 51.91,
-      "ram_end_mb": 51.91,
-      "ram_growth_mb": 3.02,
-      "ram_slope_mb_per_min": 0.38,
+      "rps": 1248.3,
+      "p50_ms": 34.48,
+      "p90_ms": 42.65,
+      "p95_ms": 49.43,
+      "p99_ms": 54.07,
+      "max_ms": 71.21,
+      "ttfb_p95_ms": 45.52,
+      "ram_start_mb": 48.95,
+      "ram_peak_mb": 51.96,
+      "ram_end_mb": 51.88,
+      "ram_growth_mb": 2.93,
+      "ram_slope_mb_per_min": 0.07,
       "handles_start": 7,
       "handles_peak": 53,
       "handles_end": 53,
       "cpu_peak_pct": 26.1,
       "errors": [],
-      "duration_sec": 11.28,
-      "metric_summary": "30,000 istek (2698.0 rps) | 5xx=0 | Saldırı=4,500 engel / 0 aşım | p95=27.45ms | RAM +3.02MB",
+      "duration_sec": 24.19,
+      "metric_summary": "30,000 istek (1248.3 rps) | 5xx=0 | Saldırı=4,500 engel / 0 aşım | p95=49.43ms | RAM +2.93MB",
       "runner": "github-actions-ubuntu-24.04"
     },
     "TOXIPROXY_CHAOS": {
       "gate": "TOXIPROXY_CHAOS",
-      "timestamp": "2026-12-22 09:11:04",
+      "timestamp": "2026-12-22 12:11:16",
       "status": "PASS",
       "image": "ghcr.io/shopify/toxiproxy:latest",
-      "baseline_ms": 12.09,
-      "toxic_latency_ms": 352.1,
+      "baseline_ms": 17.96,
+      "toxic_latency_ms": 373.45,
       "reset_peer_caught": true,
-      "recovery_ms": 11.51,
+      "recovery_ms": 17.58,
       "target_survived": true,
       "errors": [],
-      "duration_sec": 0.62,
-      "metric_summary": "Baz 12.09ms -> Kaos +352.1ms -> ResetPeer=OK -> Toparlanma 11.51ms",
+      "duration_sec": 0.74,
+      "metric_summary": "Baz 17.96ms -> Kaos +373.45ms -> ResetPeer=OK -> Toparlanma 17.58ms",
       "runner": "github-actions-ubuntu-24.04"
     }
   }
