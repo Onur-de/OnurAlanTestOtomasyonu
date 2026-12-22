@@ -1,16 +1,16 @@
 {
-  "last_run_number": 142,
+  "last_run_number": 143,
   "current_week_epoch": 3,
-  "current_slot_168": 30,
-  "remaining_unique_hours_in_week": 26,
-  "total_unique_payload_hashes_stored": 333,
+  "current_slot_168": 31,
+  "remaining_unique_hours_in_week": 25,
+  "total_unique_payload_hashes_stored": 336,
   "active_day_title": "GÜN 4 (Saat 73-96): 5-Turlu (Multi-Turn) Gerçekçi Hasta Diyalog Ağacı & 16-Dil Sağlık Turizmi",
   "active_submethod_1": {
-    "code": "SUB-03",
-    "description": "5-Rol x Kritik Uç Nokta Çapraz Yetki (RBAC & IDOR) Sızma Taraması (Anonim/Sekreter/Hekim/Bursa/Ankara/HQ)"
+    "code": "SUB-04",
+    "description": "Adli Bilişim Bit-Flip & Denetim Zinciri Sabotaj Testi (Şifreli Yedek 1-Bayt Bozma & SHA-256 Audit Zincir Doğrulama)"
   },
   "active_submethod_2": {
-    "code": "SUB-11",
-    "description": "PayloadsAllTheThings Poliglot SQLi, Path Traversal (..%2f), SSTI ({{7*7}}) ve XSS/DOM Enjeksiyon Taraması"
+    "code": "SUB-12",
+    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
   }
 }
