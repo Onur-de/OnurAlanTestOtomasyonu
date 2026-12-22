@@ -1,26 +1,26 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-22 03:10:18`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-22 06:10:18`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-22 03:00:02` | **Tur #137** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (71 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
+| `2026-12-22 06:00:02` | **Tur #138** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (71 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #137 : `RUN-20261222-030002-T137` (2026-12-22 03:00:02)
+## 3 SAATLİK DENETİM TURU #138 : `RUN-20261222-060002-T138` (2026-12-22 06:00:02)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`224.1 RPS`, `80 VU`, süre `448.69 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`221.7 RPS`, `80 VU`, süre `453.53 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=206.38ms` · `p90=666.34ms` · `p95=860.06ms` · `p99=1129.39ms` · `TTFB p95=855.32ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `135.07 -> 143.98 MB` (Fark `+8.91 MB`, Eğim `0.25 MB/dk`) · Handle `312 -> 264` · CPU Tepe `%4.4`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 36.62ms -> Kaos +375.07ms -> ResetPeer=OK -> Toparlanma 22.33ms)
+- **Gecikme Dağılımı:** `p50=208.09ms` · `p90=668.88ms` · `p95=855.94ms` · `p99=1196.41ms` · `TTFB p95=851.3ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `134.74 -> 143.71 MB` (Fark `+8.97 MB`, Eğim `0.14 MB/dk`) · Handle `316 -> 257` · CPU Tepe `%4.5`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 29.37ms -> Kaos +391.65ms -> ResetPeer=OK -> Toparlanma 22.92ms)
 
 ### 2. Genel Karne (`69.0 / 100` — `C`)
-- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-PG17-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `-31.0 puan`
+- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-PG17-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `+0.0 puan`
 - **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`48` tam geçiş, `1` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
@@ -38,7 +38,7 @@
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `ENT-PG17-01` | **Kritik** | Düşman İş Mantığı | Canlı PG17 Tüm Göçler (71 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı | `test otomasyonu/motor/pg_docker_engine.py` | tables=126, errs=["Docker PostgreSQL istisnası: Command '['C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.EXE', 'exec', '-i', 'dc_sentinel_pg_961617651e', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', 'dc_test', '-d', 'dentacore_test', '-At']' timed out after 15 seconds"] | Docker PostgreSQL istisnası: Command '['C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE', 'exec', '-i', 'dc_sentinel_pg_961617651e', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', 'dc_test', '-d', 'dentacore_test', '-At']' timed out after 15 seconds |
+| `ENT-PG17-01` | **Kritik** | Düşman İş Mantığı | Canlı PG17 Tüm Göçler (71 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı | `test otomasyonu/motor/pg_docker_engine.py` | tables=126, errs=["Docker PostgreSQL istisnası: Command '['C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.EXE', 'exec', '-i', 'dc_sentinel_pg_33082280fd', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', 'dc_test', '-d', 'dentacore_test', '-At']' timed out after 15 seconds"] | Docker PostgreSQL istisnası: Command '['C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE', 'exec', '-i', 'dc_sentinel_pg_33082280fd', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', 'dc_test', '-d', 'dentacore_test', '-At']' timed out after 15 seconds |
 
 ---
 
@@ -52,7 +52,7 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: playwright exploratory testing monkey testing web`):**
+**Canlı GitHub API Keşifleri (`Sorgu: bandit python security ast scanner OR semgrep rules`):**
 - Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
