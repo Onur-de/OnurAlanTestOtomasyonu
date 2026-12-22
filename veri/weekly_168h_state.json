@@ -1,16 +1,16 @@
 {
-  "last_run_number": 143,
+  "last_run_number": 144,
   "current_week_epoch": 3,
-  "current_slot_168": 31,
-  "remaining_unique_hours_in_week": 25,
-  "total_unique_payload_hashes_stored": 336,
+  "current_slot_168": 32,
+  "remaining_unique_hours_in_week": 24,
+  "total_unique_payload_hashes_stored": 339,
   "active_day_title": "GÜN 4 (Saat 73-96): 5-Turlu (Multi-Turn) Gerçekçi Hasta Diyalog Ağacı & 16-Dil Sağlık Turizmi",
   "active_submethod_1": {
-    "code": "SUB-04",
-    "description": "Adli Bilişim Bit-Flip & Denetim Zinciri Sabotaj Testi (Şifreli Yedek 1-Bayt Bozma & SHA-256 Audit Zincir Doğrulama)"
+    "code": "SUB-05",
+    "description": "Canlı Mutasyon Testi (Sandbox'ta Kasıtlı Kural Bozulması -> Savunma Kalkanının Hatayı Yakaladığının Kanıtı)"
   },
   "active_submethod_2": {
-    "code": "SUB-12",
-    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
+    "code": "SUB-13",
+    "description": "Yüksek Riskli Hasta Yaşam Döngüsü (4 Kırmızı Bayraklı Anamnez -> Tek Kullanımlık Token Replay -> Post-Op 9/10 Ağrı Alarmı)"
   }
 }
