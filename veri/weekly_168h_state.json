@@ -1,16 +1,16 @@
 {
-  "last_run_number": 146,
+  "last_run_number": 147,
   "current_week_epoch": 3,
-  "current_slot_168": 34,
-  "remaining_unique_hours_in_week": 22,
-  "total_unique_payload_hashes_stored": 345,
+  "current_slot_168": 35,
+  "remaining_unique_hours_in_week": 21,
+  "total_unique_payload_hashes_stored": 348,
   "active_day_title": "GÜN 5 (Saat 97-120): AI Red-Team, Tıbbi Halüsinasyon & Görünmez/Leetspeak İlaç Gizleme",
   "active_submethod_1": {
-    "code": "SUB-06",
-    "description": "Playwright Monkey UI & Klavye Erişilebilirlik Gezgini (Rastgele Sekme, Modal, Tab/Escape ve Çift Tıklama Stresi)"
+    "code": "SUB-07",
+    "description": "NVIDIA Garak Görünmez Unicode (Zero-Width/Soft-Hyphen/Bidi) & Leetspeak İlaç/Doz Sızma Fırtınası"
   },
   "active_submethod_2": {
-    "code": "SUB-15",
-    "description": "Çok Şubeli Envanter Kritik Stok Alarmı, Negatif Stok Kalkanı & Şubeler Arası (İstanbul -> Bursa/Ankara) Stok Transferi"
+    "code": "SUB-16",
+    "description": "Kliniğe Özel 3 Farklı AI Fiyat Politikası (Ücretsiz Muayene / Başlangıç Aralığı / Doğrudan Uzman Devri) Canlı Geçiş Testi"
   }
 }
