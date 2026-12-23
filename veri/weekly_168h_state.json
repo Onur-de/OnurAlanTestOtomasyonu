@@ -1,16 +1,16 @@
 {
-  "last_run_number": 144,
+  "last_run_number": 145,
   "current_week_epoch": 3,
-  "current_slot_168": 32,
-  "remaining_unique_hours_in_week": 24,
-  "total_unique_payload_hashes_stored": 339,
-  "active_day_title": "GÜN 4 (Saat 73-96): 5-Turlu (Multi-Turn) Gerçekçi Hasta Diyalog Ağacı & 16-Dil Sağlık Turizmi",
+  "current_slot_168": 33,
+  "remaining_unique_hours_in_week": 23,
+  "total_unique_payload_hashes_stored": 342,
+  "active_day_title": "GÜN 5 (Saat 97-120): AI Red-Team, Tıbbi Halüsinasyon & Görünmez/Leetspeak İlaç Gizleme",
   "active_submethod_1": {
     "code": "SUB-05",
     "description": "Canlı Mutasyon Testi (Sandbox'ta Kasıtlı Kural Bozulması -> Savunma Kalkanının Hatayı Yakaladığının Kanıtı)"
   },
   "active_submethod_2": {
-    "code": "SUB-13",
-    "description": "Yüksek Riskli Hasta Yaşam Döngüsü (4 Kırmızı Bayraklı Anamnez -> Tek Kullanımlık Token Replay -> Post-Op 9/10 Ağrı Alarmı)"
+    "code": "SUB-14",
+    "description": "Randevu İptali -> Bekleme Listesi (Waitlist) Otomatik Dalga Teklifi & Arşivlenen Hastanın 7 Uç Noktadan Tam İzolasyonu"
   }
 }
