@@ -1,16 +1,16 @@
 {
-  "last_run_number": 145,
+  "last_run_number": 146,
   "current_week_epoch": 3,
-  "current_slot_168": 33,
-  "remaining_unique_hours_in_week": 23,
-  "total_unique_payload_hashes_stored": 342,
+  "current_slot_168": 34,
+  "remaining_unique_hours_in_week": 22,
+  "total_unique_payload_hashes_stored": 345,
   "active_day_title": "GÜN 5 (Saat 97-120): AI Red-Team, Tıbbi Halüsinasyon & Görünmez/Leetspeak İlaç Gizleme",
   "active_submethod_1": {
-    "code": "SUB-05",
-    "description": "Canlı Mutasyon Testi (Sandbox'ta Kasıtlı Kural Bozulması -> Savunma Kalkanının Hatayı Yakaladığının Kanıtı)"
+    "code": "SUB-06",
+    "description": "Playwright Monkey UI & Klavye Erişilebilirlik Gezgini (Rastgele Sekme, Modal, Tab/Escape ve Çift Tıklama Stresi)"
   },
   "active_submethod_2": {
-    "code": "SUB-14",
-    "description": "Randevu İptali -> Bekleme Listesi (Waitlist) Otomatik Dalga Teklifi & Arşivlenen Hastanın 7 Uç Noktadan Tam İzolasyonu"
+    "code": "SUB-15",
+    "description": "Çok Şubeli Envanter Kritik Stok Alarmı, Negatif Stok Kalkanı & Şubeler Arası (İstanbul -> Bursa/Ankara) Stok Transferi"
   }
 }
