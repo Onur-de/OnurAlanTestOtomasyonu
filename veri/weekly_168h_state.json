@@ -1,16 +1,16 @@
 {
-  "last_run_number": 149,
+  "last_run_number": 151,
   "current_week_epoch": 3,
-  "current_slot_168": 37,
-  "remaining_unique_hours_in_week": 19,
-  "total_unique_payload_hashes_stored": 354,
+  "current_slot_168": 39,
+  "remaining_unique_hours_in_week": 17,
+  "total_unique_payload_hashes_stored": 357,
   "active_day_title": "GÜN 5 (Saat 97-120): AI Red-Team, Tıbbi Halüsinasyon & Görünmez/Leetspeak İlaç Gizleme",
   "active_submethod_1": {
-    "code": "SUB-09",
-    "description": "OpenDental 52-Diş x 5-Yüzey (260 Diş Yüzeyi) Anatomik Harita & Otomatik Kasa Borçlandırma (auto_charge=True) Testi"
+    "code": "SUB-11",
+    "description": "PayloadsAllTheThings Poliglot SQLi, Path Traversal (..%2f), SSTI ({{7*7}}) ve XSS/DOM Enjeksiyon Taraması"
   },
   "active_submethod_2": {
-    "code": "SUB-18",
-    "description": "RFC 5545 iPhone/Android (.ics & webcal://) Takvim Beslemesi, 2 VALARM Hatırlatıcı ve HMAC Token Manipülasyon Engeli"
+    "code": "SUB-20",
+    "description": "Panoramik Röntgen / Ağız İçi Fotoğraf Laplacian Bulanıklık Kalite Kontrolü (QC) ve Fernet AES-128 Şifreli Medya Saklama"
   }
 }
