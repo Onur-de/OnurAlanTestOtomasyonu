@@ -1,16 +1,16 @@
 {
-  "last_run_number": 153,
+  "last_run_number": 154,
   "current_week_epoch": 3,
-  "current_slot_168": 41,
-  "remaining_unique_hours_in_week": 15,
-  "total_unique_payload_hashes_stored": 363,
+  "current_slot_168": 42,
+  "remaining_unique_hours_in_week": 14,
+  "total_unique_payload_hashes_stored": 366,
   "active_day_title": "GÜN 6 (Saat 121-144): Kaos Mühendisliği, Adli Bilişim Bit-Flip & Kriptografik Zincir Kırma",
   "active_submethod_1": {
-    "code": "SUB-12",
-    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
+    "code": "SUB-13",
+    "description": "Yüksek Riskli Hasta Yaşam Döngüsü (4 Kırmızı Bayraklı Anamnez -> Tek Kullanımlık Token Replay -> Post-Op 9/10 Ağrı Alarmı)"
   },
   "active_submethod_2": {
-    "code": "SUB-22",
-    "description": "16 Yabancı Dilde (TR/EN/DE/AR/RU/FR/NL/ES/IT/FA/AZ/UK/BG/RO/EL/HE) Acil Triyaj (112) ve Nöbetçi Hekim Alarmı"
+    "code": "SUB-23",
+    "description": "SQLite (run_local.py) <-> PostgreSQL (api/app/panel.py & 002_platform.sql) 94 Route ve Tablo Şeması Tam Parite Denetimi"
   }
 }
