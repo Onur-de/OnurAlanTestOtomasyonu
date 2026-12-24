@@ -240,6 +240,7 @@
     "8005a72eb2b122d4",
     "8049975b4b0b3149",
     "80fdb31d79b63303",
+    "8102698a33400b2a",
     "820c31434bc3134e",
     "82b4512ed441d8dc",
     "83632a44dfe39bae",
@@ -297,6 +298,7 @@
     "a487f96789b9464a",
     "a5bee84dd91684e2",
     "a7055e5766ad1900",
+    "a7c255e7fa356377",
     "a82b94191f626650",
     "a9592eacdcf66ef4",
     "abb26bc5f7cfee0d",
@@ -351,6 +353,7 @@
     "ca2227892bc6622f",
     "ca2fc65648201c90",
     "ca3d81c32aed6472",
+    "cb49a8c0c2a7e7cf",
     "cbf7e6569240460a",
     "cc43f155e7ea19a0",
     "cc5097068bd4e979",
@@ -1660,6 +1663,17 @@
       "submethod_secondary": "SUB-20",
       "fingerprint": "458b0daeda3c1287",
       "ts": "2026-12-24 09:01:36"
+    },
+    {
+      "run_number": 152,
+      "slot_168": 40,
+      "day": 5,
+      "hour_of_day": 22,
+      "primary_method": "METHOD_AI_REDTEAM_OBFUSCATION",
+      "submethod_primary": "SUB-12",
+      "submethod_secondary": "SUB-21",
+      "fingerprint": "5dd9c398841bf4dd",
+      "ts": "2026-12-24 14:08:25"
     }
   ]
 }
