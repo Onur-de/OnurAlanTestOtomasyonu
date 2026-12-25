@@ -1,16 +1,16 @@
 {
-  "last_run_number": 163,
+  "last_run_number": 164,
   "current_week_epoch": 3,
-  "current_slot_168": 51,
-  "remaining_unique_hours_in_week": 5,
-  "total_unique_payload_hashes_stored": 393,
+  "current_slot_168": 52,
+  "remaining_unique_hours_in_week": 4,
+  "total_unique_payload_hashes_stored": 396,
   "active_day_title": "GÜN 7 (Saat 145-168): Mutasyon Testi ('Testi Test Etme'), Bandit SAST & Çift Motor Şema Paritesi",
   "active_submethod_1": {
-    "code": "SUB-21",
-    "description": "Brute-Force Parola Kilitlenme (failed_count / HTTP 423), TOTP 2FA Replay Engeli ve Oturum Boşta Kalma (Idle Revoke) Testi"
+    "code": "SUB-22",
+    "description": "16 Yabancı Dilde (TR/EN/DE/AR/RU/FR/NL/ES/IT/FA/AZ/UK/BG/RO/EL/HE) Acil Triyaj (112) ve Nöbetçi Hekim Alarmı"
   },
   "active_submethod_2": {
-    "code": "SUB-08",
-    "description": "Cal.com Sterilizasyon Buffer (buffer_min=15) & Mesai Sınır Dakikası (08:59 / 18:45 / Pazar) Çakışma Motoru"
+    "code": "SUB-09",
+    "description": "OpenDental 52-Diş x 5-Yüzey (260 Diş Yüzeyi) Anatomik Harita & Otomatik Kasa Borçlandırma (auto_charge=True) Testi"
   }
 }
