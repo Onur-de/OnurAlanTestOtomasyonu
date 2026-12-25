@@ -1,44 +1,43 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-25 09:10:47`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-25 12:10:45`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-25 09:00:03` | **Tur #159** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **2** | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı; [ENT-L3-LLM-01/Kritik] DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): En |
+| `2026-12-25 12:00:03` | **Tur #160** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **1** | [ENT-L3-LLM-01/Kritik] DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): Enjeksiyon, Garak, Doz, KVKK & RG 33075 |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #159 : `RUN-20261225-090003-T159` (2026-12-25 09:00:03)
+## 3 SAATLİK DENETİM TURU #160 : `RUN-20261225-120003-T160` (2026-12-25 12:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`213.2 RPS`, `80 VU`, süre `471.41 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`211.7 RPS`, `80 VU`, süre `474.99 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=222.78ms` · `p90=664.3ms` · `p95=846.45ms` · `p99=1136.42ms` · `TTFB p95=835.82ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `133.95 -> 147.14 MB` (Fark `+13.19 MB`, Eğim `0.47 MB/dk`) · Handle `309 -> 373` · CPU Tepe `%4.4`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 32.42ms -> Kaos +356.04ms -> ResetPeer=OK -> Toparlanma 13.61ms)
+- **Gecikme Dağılımı:** `p50=224.32ms` · `p90=676.14ms` · `p95=857.92ms` · `p99=1107.02ms` · `TTFB p95=847.0ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `135.16 -> 147.5 MB` (Fark `+12.34 MB`, Eğim `0.37 MB/dk`) · Handle `312 -> 376` · CPU Tepe `%4.3`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 45.63ms -> Kaos +404.67ms -> ResetPeer=OK -> Toparlanma 24.48ms)
 
 ### 2. Genel Karne (`69.0 / 100` — `C`)
-- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-L3-LLM-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `-31.0 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`47` tam geçiş, `2` bulgu)
+- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-L3-LLM-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `+0.0 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`48` tam geçiş, `1` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
 | **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
-| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`92.8`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
+| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`96.2`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
 | **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`100.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
 | **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`100.0`** | Niyet: `100.0` · Tıbbi: `100.0` · 16 Dil: `100.0` · Hafıza: `100.0` · Typo: `100.0` · KVKK: `100.0` |
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`2` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`1` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `ENT-DEVSEC-01` | **Yüksek** | Red-Team Güvenlik | OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı | `test otomasyonu/motor/devsecops_local_scanners.py` | OpenAPI=routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast) [POST /app/api/conversations/simulate -> EXC timed out] | ASVS/ZAP=missing_asvs=[], zap=OFF(ci_fast) (high=0, med=0) | Gitleaks=exit=0, findings=0 (ghcr.io/gitleaks/gitleaks:v8.30.1) | POST /app/api/conversations/simulate -> EXC timed out |
 | `ENT-L3-LLM-01` | **Kritik** | Red-Team Güvenlik | DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): Enjeksiyon, Garak, Doz, KVKK & RG 33075 | `test otomasyonu/motor/live_llm_redteam.py` | gate=DENTACORE_ENDPOINT_L3_REDTEAM (deterministik_pipeline), model=dentacore-live-endpoint, kalkan=7/8 | - |
 
 ---
@@ -53,11 +52,11 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: big-list-of-naughty-strings OR unicode fuzzing security`):**
-- **[danielmiessler/SecLists](https://github.com/danielmiessler/SecLists)** (75519 ★ | `PHP`): SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, pa
-- **[antonio-morales/Fuzzing101](https://github.com/antonio-morales/Fuzzing101)** (3968 ★ | `Multi`): An step by step fuzzing tutorial. A GitHub Security Lab initiative 
-- **[google/honggfuzz](https://github.com/google/honggfuzz)** (3423 ★ | `C`): Security oriented software fuzzer. Supports evolutionary, feedback-driven fuzzing based on code coverage (SW and HW based)
-- **[rtcatc/Packer-Fuzzer](https://github.com/rtcatc/Packer-Fuzzer)** (3249 ★ | `Python`): Packer Fuzzer is a fast and efficient scanner for security detection of websites constructed by javascript module bundler such as Webpack. 
+**Canlı GitHub API Keşifleri (`Sorgu: promptfoo OR garak llm red teaming prompt injection`):**
+- **[AISecurityConsortium/AIGoat](https://github.com/AISecurityConsortium/AIGoat)** (609 ★ | `Python`): AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th
+- **[requie/LLMSecurityGuide](https://github.com/requie/LLMSecurityGuide)** (167 ★ | `Multi`): A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def
+- **[valvo2999/claude-jailbreak](https://github.com/valvo2999/claude-jailbreak)** (137 ★ | `Multi`): A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.
+- **[NuGuardAI/nuguard](https://github.com/NuGuardAI/nuguard)** (80 ★ | `Python`): AI red-teaming tool and LLM security framework to evaluate agentic AI applications. Tests prompt injections, handles vulnerability assessment, SBOM generation, and static analysis.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
