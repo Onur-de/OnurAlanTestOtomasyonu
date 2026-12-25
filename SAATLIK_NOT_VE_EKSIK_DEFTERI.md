@@ -1,23 +1,23 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-25 03:10:35`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-25 06:10:25`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-25 03:00:03` | **Tur #157** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
+| `2026-12-25 06:00:03` | **Tur #158** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #157 : `RUN-20261225-030003-T157` (2026-12-25 03:00:03)
+## 3 SAATLİK DENETİM TURU #158 : `RUN-20261225-060003-T158` (2026-12-25 06:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`211.7 RPS`, `80 VU`, süre `474.86 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`212.6 RPS`, `80 VU`, süre `472.69 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=223.91ms` · `p90=660.37ms` · `p95=843.45ms` · `p99=1131.45ms` · `TTFB p95=831.96ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `133.94 -> 146.78 MB` (Fark `+12.84 MB`, Eğim `0.4 MB/dk`) · Handle `312 -> 376` · CPU Tepe `%4.5`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 26.14ms -> Kaos +405.64ms -> ResetPeer=OK -> Toparlanma 21.11ms)
+- **Gecikme Dağılımı:** `p50=222.77ms` · `p90=664.67ms` · `p95=848.36ms` · `p99=1138.3ms` · `TTFB p95=839.08ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `135.64 -> 147.14 MB` (Fark `+11.5 MB`, Eğim `0.42 MB/dk`) · Handle `312 -> 376` · CPU Tepe `%4.4`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 28.84ms -> Kaos +362.81ms -> ResetPeer=OK -> Toparlanma 34.22ms)
 
 ### 2. Genel Karne (`100.0 / 100` — `A`)
 - **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
@@ -52,10 +52,9 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: schemathesis OR hypothesis property based testing python`):**
-- **[HypothesisWorks/hypothesis](https://github.com/HypothesisWorks/hypothesis)** (9458 ★ | `Python`): The property-based testing library for Python
-- **[KalyanM45/End-to-End-Airbnb-Price-Prediction](https://github.com/KalyanM45/End-to-End-Airbnb-Price-Prediction)** (81 ★ | `Jupyter Notebook`): The purpose of this project is to predict the price of Airbnb rentals based on various features of the properties listed on the platform. The code in this repository is written in 
-- **[nanofuzz/nanofuzz](https://github.com/nanofuzz/nanofuzz)** (55 ★ | `TypeScript`): NaNofuzz is a fast and easy-to-use automatic test suite generator for TypeScript, Python, Rust, Go, and Java that runs inside VS Code and supports fuzz, example, and property-based
+**Canlı GitHub API Keşifleri (`Sorgu: PayloadsAllTheThings OR owasp api security fuzzing python`):**
+- **[zszszszsz/.config](https://github.com/zszszszsz/.config)** (381 ★ | `Shell`): # # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not 
+- **[s4dhulabs/vimana-framework](https://github.com/s4dhulabs/vimana-framework)** (67 ★ | `Python`): Vimana is a modular security framework for auditing Python APIs and Web applications. The plugin-based architecture enables security professionals to assess, fuzz, and analyze Pyth
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
