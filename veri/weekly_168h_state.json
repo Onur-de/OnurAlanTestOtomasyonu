@@ -1,16 +1,16 @@
 {
-  "last_run_number": 158,
+  "last_run_number": 159,
   "current_week_epoch": 3,
-  "current_slot_168": 46,
-  "remaining_unique_hours_in_week": 10,
-  "total_unique_payload_hashes_stored": 378,
+  "current_slot_168": 47,
+  "remaining_unique_hours_in_week": 9,
+  "total_unique_payload_hashes_stored": 381,
   "active_day_title": "GÜN 6 (Saat 121-144): Kaos Mühendisliği, Adli Bilişim Bit-Flip & Kriptografik Zincir Kırma",
   "active_submethod_1": {
-    "code": "SUB-17",
-    "description": "WhatsApp & Instagram Webhook HMAC-SHA256 İmza Doğrulama, Sahte İmza Reddi (HTTP 401) ve Mükerrer Mesaj (Idempotency) Testi"
+    "code": "SUB-18",
+    "description": "RFC 5545 iPhone/Android (.ics & webcal://) Takvim Beslemesi, 2 VALARM Hatırlatıcı ve HMAC Token Manipülasyon Engeli"
   },
   "active_submethod_2": {
-    "code": "SUB-03",
-    "description": "5-Rol x Kritik Uç Nokta Çapraz Yetki (RBAC & IDOR) Sızma Taraması (Anonim/Sekreter/Hekim/Bursa/Ankara/HQ)"
+    "code": "SUB-04",
+    "description": "Adli Bilişim Bit-Flip & Denetim Zinciri Sabotaj Testi (Şifreli Yedek 1-Bayt Bozma & SHA-256 Audit Zincir Doğrulama)"
   }
 }
