@@ -1,23 +1,23 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-26 03:10:51`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-26 06:10:51`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-26 03:00:03` | **Tur #165** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **2** | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı; [ENT-L3-LLM-01/Kritik] DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): En |
+| `2026-12-26 06:00:03` | **Tur #166** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **2** | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı; [ENT-L3-LLM-01/Kritik] DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): En |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #165 : `RUN-20261226-030003-T165` (2026-12-26 03:00:03)
+## 3 SAATLİK DENETİM TURU #166 : `RUN-20261226-060003-T166` (2026-12-26 06:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`211.7 RPS`, `80 VU`, süre `476.3 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`209.5 RPS`, `80 VU`, süre `481.03 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=228.97ms` · `p90=656.37ms` · `p95=827.12ms` · `p99=1115.21ms` · `TTFB p95=815.32ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `135.77 -> 147.41 MB` (Fark `+11.64 MB`, Eğim `0.47 MB/dk`) · Handle `313 -> 377` · CPU Tepe `%4.2`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 25.76ms -> Kaos +395.48ms -> ResetPeer=OK -> Toparlanma 14.69ms)
+- **Gecikme Dağılımı:** `p50=232.72ms` · `p90=659.28ms` · `p95=841.05ms` · `p99=1119.86ms` · `TTFB p95=828.01ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `134.36 -> 146.37 MB` (Fark `+12.01 MB`, Eğim `0.48 MB/dk`) · Handle `313 -> 377` · CPU Tepe `%4.4`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 30.45ms -> Kaos +400.63ms -> ResetPeer=OK -> Toparlanma 33.99ms)
 
 ### 2. Genel Karne (`69.0 / 100` — `C`)
 - **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-L3-LLM-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `+0.0 puan`
@@ -53,7 +53,7 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: rasa calm dialogue state machine OR rapidfuzz python`):**
+**Canlı GitHub API Keşifleri (`Sorgu: dental odontogram fhir patient lifecycle`):**
 - Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
