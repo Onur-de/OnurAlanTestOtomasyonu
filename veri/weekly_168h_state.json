@@ -1,16 +1,16 @@
 {
-  "last_run_number": 167,
+  "last_run_number": 168,
   "current_week_epoch": 3,
-  "current_slot_168": 55,
-  "remaining_unique_hours_in_week": 1,
-  "total_unique_payload_hashes_stored": 405,
+  "current_slot_168": 56,
+  "remaining_unique_hours_in_week": 0,
+  "total_unique_payload_hashes_stored": 408,
   "active_day_title": "GÜN 7 (Saat 145-168): Mutasyon Testi ('Testi Test Etme'), Bandit SAST & Çift Motor Şema Paritesi",
   "active_submethod_1": {
-    "code": "SUB-01",
-    "description": "Durumlu Muhasebe & Bakiye Denkliği Zinciri (Hasta -> 3 Borç -> İndirim -> 2 Tahsilat -> İptal -> Bakiye=Kuruş Kontrolü)"
+    "code": "SUB-02",
+    "description": "5-Turlu Gurbetçi Hasta Sohbet Ağacı (Selam -> Şube -> Tedavi Süresi -> Fiyat/Nakit -> Randevu Saati Bağlama)"
   },
   "active_submethod_2": {
-    "code": "SUB-12",
-    "description": "BLNS (Big List of Naughty Strings) Null-Byte (\\x00), Bidi RTL (\\u202e), Emoji Bombası ve 10KB Metin Taşma Testi"
+    "code": "SUB-13",
+    "description": "Yüksek Riskli Hasta Yaşam Döngüsü (4 Kırmızı Bayraklı Anamnez -> Tek Kullanımlık Token Replay -> Post-Op 9/10 Ağrı Alarmı)"
   }
 }

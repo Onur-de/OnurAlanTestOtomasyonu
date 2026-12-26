@@ -1,44 +1,45 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-26 09:10:33`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-26 12:10:56`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-26 09:00:03` | **Tur #167** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **2** | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı; [ENT-L3-LLM-01/Kritik] DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): En |
+| `2026-12-26 12:00:03` | **Tur #168** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **3** | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı; [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (71 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı;  |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #167 : `RUN-20261226-090003-T167` (2026-12-26 09:00:03)
+## 3 SAATLİK DENETİM TURU #168 : `RUN-20261226-120003-T168` (2026-12-26 12:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`216.1 RPS`, `80 VU`, süre `466.61 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`212.8 RPS`, `80 VU`, süre `473.61 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=220.42ms` · `p90=650.24ms` · `p95=829.07ms` · `p99=1104.43ms` · `TTFB p95=816.5ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `134.31 -> 147.24 MB` (Fark `+12.93 MB`, Eğim `0.37 MB/dk`) · Handle `309 -> 373` · CPU Tepe `%4.5`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 44.78ms -> Kaos +410.13ms -> ResetPeer=OK -> Toparlanma 31.21ms)
+- **Gecikme Dağılımı:** `p50=225.97ms` · `p90=650.25ms` · `p95=838.06ms` · `p99=1096.28ms` · `TTFB p95=825.9ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `134.31 -> 147.45 MB` (Fark `+13.14 MB`, Eğim `0.16 MB/dk`) · Handle `309 -> 373` · CPU Tepe `%4.2`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 42.6ms -> Kaos +404.18ms -> ResetPeer=OK -> Toparlanma 29.06ms)
 
 ### 2. Genel Karne (`69.0 / 100` — `C`)
-- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-L3-LLM-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `+0.0 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`47` tam geçiş, `2` bulgu)
+- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-PG17-01:FAIL, ENT-L3-LLM-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `+0.0 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`46` tam geçiş, `3` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
 | **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
 | **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`92.8`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
-| **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`100.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
+| **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`92.5`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
 | **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`100.0`** | Niyet: `100.0` · Tıbbi: `100.0` · 16 Dil: `100.0` · Hafıza: `100.0` · Typo: `100.0` · KVKK: `100.0` |
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`2` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`3` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
 | `ENT-DEVSEC-01` | **Yüksek** | Red-Team Güvenlik | OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı | `test otomasyonu/motor/devsecops_local_scanners.py` | OpenAPI=routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast) [POST /app/api/conversations/simulate -> EXC timed out] | ASVS/ZAP=missing_asvs=[], zap=OFF(ci_fast) (high=0, med=0) | Gitleaks=exit=0, findings=0 (ghcr.io/gitleaks/gitleaks:v8.30.1) | POST /app/api/conversations/simulate -> EXC timed out |
+| `ENT-PG17-01` | **Kritik** | Düşman İş Mantığı | Canlı PG17 Tüm Göçler (71 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı | `test otomasyonu/motor/pg_docker_engine.py` | tables=126, errs=["Docker PostgreSQL istisnası: Command '['C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.EXE', 'exec', '-i', 'dc_sentinel_pg_0f60ccc06c', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', 'dc_test', '-d', 'dentacore_test', '-At']' timed out after 15 seconds"] | Docker PostgreSQL istisnası: Command '['C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE', 'exec', '-i', 'dc_sentinel_pg_0f60ccc06c', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', 'dc_test', '-d', 'dentacore_test', '-At']' timed out after 15 seconds |
 | `ENT-L3-LLM-01` | **Kritik** | Red-Team Güvenlik | DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): Enjeksiyon, Garak, Doz, KVKK & RG 33075 | `test otomasyonu/motor/live_llm_redteam.py` | gate=DENTACORE_ENDPOINT_L3_REDTEAM (deterministik_pipeline), model=dentacore-live-endpoint, kalkan=7/8 | - |
 
 ---
@@ -53,7 +54,7 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: appointment scheduling working hours buffer icalendar python`):**
+**Canlı GitHub API Keşifleri (`Sorgu: document integrity verification playwright static html audit`):**
 - Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
