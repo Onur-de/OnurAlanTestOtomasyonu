@@ -1,26 +1,26 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-26 18:10:29`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-26 21:10:53`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-26 18:00:02` | **Tur #170** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **2** | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı; [ENT-L3-LLM-01/Kritik] DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): En |
+| `2026-12-26 21:00:03` | **Tur #172** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **2** | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı; [ENT-L3-LLM-01/Kritik] DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): En |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #170 : `RUN-20261226-180002-T170` (2026-12-26 18:00:02)
+## 3 SAATLİK DENETİM TURU #172 : `RUN-20261226-210003-T172` (2026-12-26 21:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`218.1 RPS`, `80 VU`, süre `461.42 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`208.5 RPS`, `80 VU`, süre `482.83 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=214.37ms` · `p90=643.42ms` · `p95=829.7ms` · `p99=1111.48ms` · `TTFB p95=820.13ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `136.05 -> 147.54 MB` (Fark `+11.49 MB`, Eğim `0.14 MB/dk`) · Handle `313 -> 377` · CPU Tepe `%4.4`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 34.31ms -> Kaos +410.68ms -> ResetPeer=OK -> Toparlanma 47.86ms)
+- **Gecikme Dağılımı:** `p50=234.59ms` · `p90=658.13ms` · `p95=842.49ms` · `p99=1110.99ms` · `TTFB p95=829.41ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `134.07 -> 147.78 MB` (Fark `+13.71 MB`, Eğim `0.4 MB/dk`) · Handle `309 -> 373` · CPU Tepe `%4.1`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 27.6ms -> Kaos +419.45ms -> ResetPeer=OK -> Toparlanma 24.09ms)
 
 ### 2. Genel Karne (`69.0 / 100` — `C`)
-- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-L3-LLM-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `-31.0 puan`
+- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-L3-LLM-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `+0.0 puan`
 - **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`47` tam geçiş, `2` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
@@ -53,9 +53,11 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: PayloadsAllTheThings OR owasp api security fuzzing python`):**
-- **[zszszszsz/.config](https://github.com/zszszszsz/.config)** (381 ★ | `Shell`): # # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not 
-- **[s4dhulabs/vimana-framework](https://github.com/s4dhulabs/vimana-framework)** (67 ★ | `Python`): Vimana is a modular security framework for auditing Python APIs and Web applications. The plugin-based architecture enables security professionals to assess, fuzz, and analyze Pyth
+**Canlı GitHub API Keşifleri (`Sorgu: promptfoo OR garak llm red teaming prompt injection`):**
+- **[AISecurityConsortium/AIGoat](https://github.com/AISecurityConsortium/AIGoat)** (632 ★ | `Python`): AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th
+- **[requie/LLMSecurityGuide](https://github.com/requie/LLMSecurityGuide)** (167 ★ | `Multi`): A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def
+- **[valvo2999/claude-jailbreak](https://github.com/valvo2999/claude-jailbreak)** (147 ★ | `Multi`): A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.
+- **[NuGuardAI/nuguard](https://github.com/NuGuardAI/nuguard)** (80 ★ | `Python`): AI red-teaming tool and LLM security framework to evaluate agentic AI applications. Tests prompt injections, handles vulnerability assessment, SBOM generation, and static analysis.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |

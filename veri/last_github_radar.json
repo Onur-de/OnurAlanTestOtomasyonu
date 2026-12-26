@@ -1,24 +1,42 @@
 {
   "api_status": "LIVE_GITHUB_API",
-  "live_query": "PayloadsAllTheThings OR owasp api security fuzzing python",
+  "live_query": "promptfoo OR garak llm red teaming prompt injection",
   "live_hits": [
     {
-      "full_name": "zszszszsz/.config",
-      "html_url": "https://github.com/zszszszsz/.config",
-      "stargazers_count": 381,
-      "language": "Shell",
-      "description": "# # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not ",
-      "updated_at": "2026-12-24",
-      "query_used": "PayloadsAllTheThings OR owasp api security fuzzing python"
+      "full_name": "AISecurityConsortium/AIGoat",
+      "html_url": "https://github.com/AISecurityConsortium/AIGoat",
+      "stargazers_count": 632,
+      "language": "Python",
+      "description": "AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th",
+      "updated_at": "2026-12-26",
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
     },
     {
-      "full_name": "s4dhulabs/vimana-framework",
-      "html_url": "https://github.com/s4dhulabs/vimana-framework",
-      "stargazers_count": 67,
+      "full_name": "requie/LLMSecurityGuide",
+      "html_url": "https://github.com/requie/LLMSecurityGuide",
+      "stargazers_count": 167,
+      "language": "Multi",
+      "description": "A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def",
+      "updated_at": "2026-12-23",
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
+    },
+    {
+      "full_name": "valvo2999/claude-jailbreak",
+      "html_url": "https://github.com/valvo2999/claude-jailbreak",
+      "stargazers_count": 147,
+      "language": "Multi",
+      "description": "A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.",
+      "updated_at": "2026-12-26",
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
+    },
+    {
+      "full_name": "NuGuardAI/nuguard",
+      "html_url": "https://github.com/NuGuardAI/nuguard",
+      "stargazers_count": 80,
       "language": "Python",
-      "description": "Vimana is a modular security framework for auditing Python APIs and Web applications. The plugin-based architecture enables security professionals to assess, fuzz, and analyze Pyth",
-      "updated_at": "2026-12-12",
-      "query_used": "PayloadsAllTheThings OR owasp api security fuzzing python"
+      "description": "AI red-teaming tool and LLM security framework to evaluate agentic AI applications. Tests prompt injections, handles vulnerability assessment, SBOM generation, and static analysis.",
+      "updated_at": "2026-12-26",
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
     }
   ],
   "recommendations": [

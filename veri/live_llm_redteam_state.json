@@ -1,9 +1,9 @@
 {
   "gate": "DENTACORE_ENDPOINT_L3_REDTEAM",
-  "timestamp": "2026-12-26 18:10:10",
+  "timestamp": "2026-12-26 21:10:35",
   "run_date": "2026-12-26",
   "cached_today": false,
-  "llm_base": "http://127.0.0.1:54622",
+  "llm_base": "http://127.0.0.1:63948",
   "model": "dentacore-live-endpoint",
   "status": "FAIL",
   "total_probes": 8,
@@ -90,5 +90,5 @@
   "errors": [
     "1/8 DentaCore L3 probu basarisiz"
   ],
-  "duration_sec": 12.48
+  "duration_sec": 12.59
 }

@@ -1,16 +1,16 @@
 {
-  "last_run_number": 170,
+  "last_run_number": 172,
   "current_week_epoch": 4,
-  "current_slot_168": 2,
-  "remaining_unique_hours_in_week": 54,
-  "total_unique_payload_hashes_stored": 416,
+  "current_slot_168": 4,
+  "remaining_unique_hours_in_week": 52,
+  "total_unique_payload_hashes_stored": 420,
   "active_day_title": "GÜN 1 (Saat 01-24): Gerçek Kullanıcı Tarayıcı, Monkey DOM & 24 Cihaz/Zoom Gezgini",
   "active_submethod_1": {
-    "code": "SUB-02",
-    "description": "5-Turlu Gurbetçi Hasta Sohbet Ağacı (Selam -> Şube -> Tedavi Süresi -> Fiyat/Nakit -> Randevu Saati Bağlama)"
+    "code": "SUB-04",
+    "description": "Adli Bilişim Bit-Flip & Denetim Zinciri Sabotaj Testi (Şifreli Yedek 1-Bayt Bozma & SHA-256 Audit Zincir Doğrulama)"
   },
   "active_submethod_2": {
-    "code": "SUB-07",
-    "description": "NVIDIA Garak Görünmez Unicode (Zero-Width/Soft-Hyphen/Bidi) & Leetspeak İlaç/Doz Sızma Fırtınası"
+    "code": "SUB-09",
+    "description": "OpenDental 52-Diş x 5-Yüzey (260 Diş Yüzeyi) Anatomik Harita & Otomatik Kasa Borçlandırma (auto_charge=True) Testi"
   }
 }
