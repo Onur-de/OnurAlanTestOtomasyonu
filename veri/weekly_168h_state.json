@@ -1,16 +1,16 @@
 {
-  "last_run_number": 169,
+  "last_run_number": 170,
   "current_week_epoch": 4,
-  "current_slot_168": 1,
-  "remaining_unique_hours_in_week": 55,
-  "total_unique_payload_hashes_stored": 412,
+  "current_slot_168": 2,
+  "remaining_unique_hours_in_week": 54,
+  "total_unique_payload_hashes_stored": 416,
   "active_day_title": "GÜN 1 (Saat 01-24): Gerçek Kullanıcı Tarayıcı, Monkey DOM & 24 Cihaz/Zoom Gezgini",
   "active_submethod_1": {
-    "code": "SUB-01",
-    "description": "Durumlu Muhasebe & Bakiye Denkliği Zinciri (Hasta -> 3 Borç -> İndirim -> 2 Tahsilat -> İptal -> Bakiye=Kuruş Kontrolü)"
+    "code": "SUB-02",
+    "description": "5-Turlu Gurbetçi Hasta Sohbet Ağacı (Selam -> Şube -> Tedavi Süresi -> Fiyat/Nakit -> Randevu Saati Bağlama)"
   },
   "active_submethod_2": {
-    "code": "SUB-06",
-    "description": "Playwright Monkey UI & Klavye Erişilebilirlik Gezgini (Rastgele Sekme, Modal, Tab/Escape ve Çift Tıklama Stresi)"
+    "code": "SUB-07",
+    "description": "NVIDIA Garak Görünmez Unicode (Zero-Width/Soft-Hyphen/Bidi) & Leetspeak İlaç/Doz Sızma Fırtınası"
   }
 }

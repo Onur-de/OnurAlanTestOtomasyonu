@@ -106,6 +106,7 @@
     "1cd9fab0a9222ac2",
     "1d5cfe99f26a92ee",
     "1d814172e13b21a3",
+    "1f3d4d76d9069bc1",
     "1fb41d6cd0edeb28",
     "200912156b1ded16",
     "205fd823e62268b6",
@@ -144,6 +145,7 @@
     "33741ad78fbd589e",
     "337ca6e3cdb80c7a",
     "33c4a388db53d4c3",
+    "342f2225041ce499",
     "34c90f23a4345cb7",
     "358e1a51b0288322",
     "35c92a47978c2e75",
@@ -381,6 +383,7 @@
     "c34fb0dccd15e82c",
     "c37a578a1694455a",
     "c4eed3cd7c5d0c0d",
+    "c546e9ff943d853a",
     "c5e56a0f54e193f4",
     "c5ff1b3e5608b46d",
     "c646ff30e0db7330",
@@ -389,6 +392,7 @@
     "c743099b8585d2a5",
     "c7eb6453f2e30c26",
     "c921b4173e160178",
+    "c9a334f03c0222e2",
     "c9d8a5c0dab6098d",
     "ca0c304471215ebd",
     "ca2227892bc6622f",
@@ -1913,6 +1917,17 @@
       "submethod_secondary": "SUB-06",
       "fingerprint": "319a5a4b246a025d",
       "ts": "2026-12-26 15:01:34"
+    },
+    {
+      "run_number": 170,
+      "slot_168": 2,
+      "day": 1,
+      "hour_of_day": 4,
+      "primary_method": "METHOD_PLAYWRIGHT_MONKEY_VIEWPORT",
+      "submethod_primary": "SUB-02",
+      "submethod_secondary": "SUB-07",
+      "fingerprint": "a92cfa7c54d4e250",
+      "ts": "2026-12-26 18:01:31"
     }
   ]
 }
