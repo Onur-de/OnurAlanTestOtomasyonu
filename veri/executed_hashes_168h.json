@@ -66,6 +66,7 @@
     "01d71fcf968c0e12",
     "035cd2de6cb12f06",
     "0384d57749d39d31",
+    "05360b9ec7a2268c",
     "055e86175f902056",
     "058af5949fa8b865",
     "05bc51b2a45f08af",
@@ -108,6 +109,7 @@
     "1cd9fab0a9222ac2",
     "1d5cfe99f26a92ee",
     "1d814172e13b21a3",
+    "1f36bdfef41ea406",
     "1f3d4d76d9069bc1",
     "1fb41d6cd0edeb28",
     "200912156b1ded16",
@@ -124,6 +126,7 @@
     "27883d663e5ee4e0",
     "27dff35d46052164",
     "28cfef26c4c4210d",
+    "29191617bf751302",
     "292fd6d82513d529",
     "2a6fe515fd0b4227",
     "2ba97dd3fd51d35c",
@@ -1987,6 +1990,17 @@
       "submethod_secondary": "SUB-12",
       "fingerprint": "a5544a8c2e9e368f",
       "ts": "2026-12-27 06:01:35"
+    },
+    {
+      "run_number": 176,
+      "slot_168": 8,
+      "day": 1,
+      "hour_of_day": 22,
+      "primary_method": "METHOD_PLAYWRIGHT_MONKEY_VIEWPORT",
+      "submethod_primary": "SUB-08",
+      "submethod_secondary": "SUB-13",
+      "fingerprint": "68d77c26b4ac71a2",
+      "ts": "2026-12-27 09:01:34"
     }
   ]
 }
