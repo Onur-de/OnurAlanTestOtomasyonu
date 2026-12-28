@@ -1,16 +1,16 @@
 {
-  "last_run_number": 178,
+  "last_run_number": 183,
   "current_week_epoch": 4,
-  "current_slot_168": 10,
-  "remaining_unique_hours_in_week": 46,
-  "total_unique_payload_hashes_stored": 441,
+  "current_slot_168": 15,
+  "remaining_unique_hours_in_week": 41,
+  "total_unique_payload_hashes_stored": 444,
   "active_day_title": "GÜN 2 (Saat 25-48): Durumlu (Stateful) İş Mantığı Graf Gezgini & Muhasebe Değişmezlik Yasası",
   "active_submethod_1": {
-    "code": "SUB-09",
-    "description": "OpenDental 52-Diş x 5-Yüzey (260 Diş Yüzeyi) Anatomik Harita & Otomatik Kasa Borçlandırma (auto_charge=True) Testi"
+    "code": "SUB-14",
+    "description": "Randevu İptali -> Bekleme Listesi (Waitlist) Otomatik Dalga Teklifi & Arşivlenen Hastanın 7 Uç Noktadan Tam İzolasyonu"
   },
   "active_submethod_2": {
-    "code": "SUB-15",
-    "description": "Çok Şubeli Envanter Kritik Stok Alarmı, Negatif Stok Kalkanı & Şubeler Arası (İstanbul -> Bursa/Ankara) Stok Transferi"
+    "code": "SUB-20",
+    "description": "Panoramik Röntgen / Ağız İçi Fotoğraf Laplacian Bulanıklık Kalite Kontrolü (QC) ve Fernet AES-128 Şifreli Medya Saklama"
   }
 }
