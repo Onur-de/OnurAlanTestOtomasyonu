@@ -1,42 +1,42 @@
 {
   "api_status": "LIVE_GITHUB_API",
-  "live_query": "big-list-of-naughty-strings OR unicode fuzzing security",
+  "live_query": "promptfoo OR garak llm red teaming prompt injection",
   "live_hits": [
     {
-      "full_name": "danielmiessler/SecLists",
-      "html_url": "https://github.com/danielmiessler/SecLists",
-      "stargazers_count": 75588,
-      "language": "PHP",
-      "description": "SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, pa",
-      "updated_at": "2026-12-28",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
-    },
-    {
-      "full_name": "antonio-morales/Fuzzing101",
-      "html_url": "https://github.com/antonio-morales/Fuzzing101",
-      "stargazers_count": 3969,
-      "language": "Multi",
-      "description": "An step by step fuzzing tutorial. A GitHub Security Lab initiative ",
-      "updated_at": "2026-12-28",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
-    },
-    {
-      "full_name": "google/honggfuzz",
-      "html_url": "https://github.com/google/honggfuzz",
-      "stargazers_count": 3424,
-      "language": "C",
-      "description": "Security oriented software fuzzer. Supports evolutionary, feedback-driven fuzzing based on code coverage (SW and HW based)",
-      "updated_at": "2026-12-27",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
-    },
-    {
-      "full_name": "rtcatc/Packer-Fuzzer",
-      "html_url": "https://github.com/rtcatc/Packer-Fuzzer",
-      "stargazers_count": 3252,
+      "full_name": "AISecurityConsortium/AIGoat",
+      "html_url": "https://github.com/AISecurityConsortium/AIGoat",
+      "stargazers_count": 644,
       "language": "Python",
-      "description": "Packer Fuzzer is a fast and efficient scanner for security detection of websites constructed by javascript module bundler such as Webpack. ",
+      "description": "AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th",
       "updated_at": "2026-12-28",
-      "query_used": "big-list-of-naughty-strings OR unicode fuzzing security"
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
+    },
+    {
+      "full_name": "requie/LLMSecurityGuide",
+      "html_url": "https://github.com/requie/LLMSecurityGuide",
+      "stargazers_count": 169,
+      "language": "Multi",
+      "description": "A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def",
+      "updated_at": "2026-12-28",
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
+    },
+    {
+      "full_name": "valvo2999/claude-jailbreak",
+      "html_url": "https://github.com/valvo2999/claude-jailbreak",
+      "stargazers_count": 148,
+      "language": "Multi",
+      "description": "A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.",
+      "updated_at": "2026-12-28",
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
+    },
+    {
+      "full_name": "ppradyoth/prompt-injection-ctf",
+      "html_url": "https://github.com/ppradyoth/prompt-injection-ctf",
+      "stargazers_count": 104,
+      "language": "HTML",
+      "description": "Free prompt injection CTF and AI red teaming playground. 65 hands-on AI security labs covering LLM security, AI agents, MCP and agent identity, mapped to the OWASP LLM Top 10 and O",
+      "updated_at": "2026-12-26",
+      "query_used": "promptfoo OR garak llm red teaming prompt injection"
     }
   ],
   "recommendations": [
