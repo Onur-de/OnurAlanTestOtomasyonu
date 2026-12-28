@@ -1,26 +1,26 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-28 09:10:34`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-28 12:10:36`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-28 09:00:03` | **Tur #184** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
+| `2026-12-28 12:00:03` | **Tur #185** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #184 : `RUN-20261228-090003-T184` (2026-12-28 09:00:03)
+## 3 SAATLİK DENETİM TURU #185 : `RUN-20261228-120003-T185` (2026-12-28 12:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`212.4 RPS`, `80 VU`, süre `473.38 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`214.3 RPS`, `80 VU`, süre `469.86 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=220.02ms` · `p90=657.64ms` · `p95=850.95ms` · `p99=1187.78ms` · `TTFB p95=843.5ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `135.37 -> 146.9 MB` (Fark `+11.53 MB`, Eğim `0.23 MB/dk`) · Handle `314 -> 378` · CPU Tepe `%4.3`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 25.58ms -> Kaos +403.76ms -> ResetPeer=OK -> Toparlanma 28.86ms)
+- **Gecikme Dağılımı:** `p50=221.67ms` · `p90=657.15ms` · `p95=835.72ms` · `p99=1112.01ms` · `TTFB p95=825.28ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `133.84 -> 147.72 MB` (Fark `+13.88 MB`, Eğim `0.3 MB/dk`) · Handle `309 -> 373` · CPU Tepe `%4.5`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 32.37ms -> Kaos +378.38ms -> ResetPeer=OK -> Toparlanma 38.89ms)
 
 ### 2. Genel Karne (`100.0 / 100` — `A`)
-- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+31.0 puan`
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
 - **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`49` tam geçiş, `0` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
@@ -52,11 +52,8 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: promptfoo OR garak llm red teaming prompt injection`):**
-- **[AISecurityConsortium/AIGoat](https://github.com/AISecurityConsortium/AIGoat)** (641 ★ | `Python`): AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th
-- **[requie/LLMSecurityGuide](https://github.com/requie/LLMSecurityGuide)** (168 ★ | `Multi`): A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def
-- **[valvo2999/claude-jailbreak](https://github.com/valvo2999/claude-jailbreak)** (148 ★ | `Multi`): A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.
-- **[ppradyoth/prompt-injection-ctf](https://github.com/ppradyoth/prompt-injection-ctf)** (104 ★ | `HTML`): Free prompt injection CTF and AI red teaming playground. 65 hands-on AI security labs covering LLM security, AI agents, MCP and agent identity, mapped to the OWASP LLM Top 10 and O
+**Canlı GitHub API Keşifleri (`Sorgu: playwright exploratory testing monkey testing web`):**
+- Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
