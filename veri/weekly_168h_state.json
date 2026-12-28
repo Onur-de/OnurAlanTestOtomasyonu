@@ -1,16 +1,16 @@
 {
-  "last_run_number": 186,
+  "last_run_number": 191,
   "current_week_epoch": 4,
-  "current_slot_168": 18,
-  "remaining_unique_hours_in_week": 38,
-  "total_unique_payload_hashes_stored": 453,
+  "current_slot_168": 23,
+  "remaining_unique_hours_in_week": 33,
+  "total_unique_payload_hashes_stored": 456,
   "active_day_title": "GÜN 3 (Saat 49-72): OWASP API Penetrasyon & 5-Rol Çapraz Yetki (RBAC/IDOR) Matrisi",
   "active_submethod_1": {
-    "code": "SUB-16",
-    "description": "Kliniğe Özel 3 Farklı AI Fiyat Politikası (Ücretsiz Muayene / Başlangıç Aralığı / Doğrudan Uzman Devri) Canlı Geçiş Testi"
+    "code": "SUB-21",
+    "description": "Brute-Force Parola Kilitlenme (failed_count / HTTP 423), TOTP 2FA Replay Engeli ve Oturum Boşta Kalma (Idle Revoke) Testi"
   },
   "active_submethod_2": {
-    "code": "SUB-23",
-    "description": "SQLite (run_local.py) <-> PostgreSQL (api/app/panel.py & 002_platform.sql) 94 Route ve Tablo Şeması Tam Parite Denetimi"
+    "code": "SUB-04",
+    "description": "Adli Bilişim Bit-Flip & Denetim Zinciri Sabotaj Testi (Şifreli Yedek 1-Bayt Bozma & SHA-256 Audit Zincir Doğrulama)"
   }
 }
