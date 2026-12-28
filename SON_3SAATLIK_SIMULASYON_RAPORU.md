@@ -1,44 +1,44 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-28 06:10:46`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-28 09:10:34`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-28 06:00:03` | **Tur #183** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **1** | [ENT-PG17-01/Kritik] Canlı PG17 Tüm Göçler (71 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı |
+| `2026-12-28 09:00:03` | **Tur #184** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #183 : `RUN-20261228-060003-T183` (2026-12-28 06:00:03)
+## 3 SAATLİK DENETİM TURU #184 : `RUN-20261228-090003-T184` (2026-12-28 09:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`214.0 RPS`, `80 VU`, süre `470.12 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`212.4 RPS`, `80 VU`, süre `473.38 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=218.74ms` · `p90=663.55ms` · `p95=874.73ms` · `p99=1177.66ms` · `TTFB p95=868.4ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `135.54 -> 146.12 MB` (Fark `+10.58 MB`, Eğim `0.26 MB/dk`) · Handle `309 -> 373` · CPU Tepe `%4.3`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 22.59ms -> Kaos +388.44ms -> ResetPeer=OK -> Toparlanma 27.64ms)
+- **Gecikme Dağılımı:** `p50=220.02ms` · `p90=657.64ms` · `p95=850.95ms` · `p99=1187.78ms` · `TTFB p95=843.5ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `135.37 -> 146.9 MB` (Fark `+11.53 MB`, Eğim `0.23 MB/dk`) · Handle `314 -> 378` · CPU Tepe `%4.3`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 25.58ms -> Kaos +403.76ms -> ResetPeer=OK -> Toparlanma 28.86ms)
 
-### 2. Genel Karne (`69.0 / 100` — `C`)
-- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-PG17-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `+69.0 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`48` tam geçiş, `1` bulgu)
+### 2. Genel Karne (`100.0 / 100` — `A`)
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+31.0 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`49` tam geçiş, `0` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
 | **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
 | **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`100.0`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
-| **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`92.5`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
+| **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`100.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
 | **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`100.0`** | Niyet: `100.0` · Tıbbi: `100.0` · 16 Dil: `100.0` · Hafıza: `100.0` · Typo: `100.0` · KVKK: `100.0` |
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`1` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`0` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `ENT-PG17-01` | **Kritik** | Düşman İş Mantığı | Canlı PG17 Tüm Göçler (71 Dosya), FORCE RLS & 25-Paralel btree_gist Yarışı | `test otomasyonu/motor/pg_docker_engine.py` | tables=126, errs=["Docker PostgreSQL istisnası: Command '['C:\\\\Program Files\\\\Docker\\\\Docker\\\\resources\\\\bin\\\\docker.EXE', 'exec', '-i', 'dc_sentinel_pg_b771f70434', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', 'dc_test', '-d', 'dentacore_test', '-At']' timed out after 15 seconds"] | Docker PostgreSQL istisnası: Command '['C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.EXE', 'exec', '-i', 'dc_sentinel_pg_b771f70434', 'psql', '-v', 'ON_ERROR_STOP=1', '-U', 'dc_test', '-d', 'dentacore_test', '-At']' timed out after 15 seconds |
+| `-` | - | Tüm Alanlar | Kusur bulunamadı | - | Tüm kontroller geçti | - |
 
 ---
 
@@ -52,11 +52,11 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: big-list-of-naughty-strings OR unicode fuzzing security`):**
-- **[danielmiessler/SecLists](https://github.com/danielmiessler/SecLists)** (75577 ★ | `PHP`): SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, pa
-- **[antonio-morales/Fuzzing101](https://github.com/antonio-morales/Fuzzing101)** (3968 ★ | `Multi`): An step by step fuzzing tutorial. A GitHub Security Lab initiative 
-- **[google/honggfuzz](https://github.com/google/honggfuzz)** (3424 ★ | `C`): Security oriented software fuzzer. Supports evolutionary, feedback-driven fuzzing based on code coverage (SW and HW based)
-- **[rtcatc/Packer-Fuzzer](https://github.com/rtcatc/Packer-Fuzzer)** (3252 ★ | `Python`): Packer Fuzzer is a fast and efficient scanner for security detection of websites constructed by javascript module bundler such as Webpack. 
+**Canlı GitHub API Keşifleri (`Sorgu: promptfoo OR garak llm red teaming prompt injection`):**
+- **[AISecurityConsortium/AIGoat](https://github.com/AISecurityConsortium/AIGoat)** (641 ★ | `Python`): AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th
+- **[requie/LLMSecurityGuide](https://github.com/requie/LLMSecurityGuide)** (168 ★ | `Multi`): A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def
+- **[valvo2999/claude-jailbreak](https://github.com/valvo2999/claude-jailbreak)** (148 ★ | `Multi`): A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.
+- **[ppradyoth/prompt-injection-ctf](https://github.com/ppradyoth/prompt-injection-ctf)** (104 ★ | `HTML`): Free prompt injection CTF and AI red teaming playground. 65 hands-on AI security labs covering LLM security, AI agents, MCP and agent identity, mapped to the OWASP LLM Top 10 and O
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
