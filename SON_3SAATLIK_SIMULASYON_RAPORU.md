@@ -1,23 +1,23 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-29 09:12:24`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-29 12:11:08`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-29 09:00:03` | **Tur #202** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
+| `2026-12-29 12:00:03` | **Tur #206** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #202 : `RUN-20261229-090003-T202` (2026-12-29 09:00:03)
+## 3 SAATLİK DENETİM TURU #206 : `RUN-20261229-120003-T206` (2026-12-29 12:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`178.5 RPS`, `80 VU`, süre `563.26 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`203.6 RPS`, `80 VU`, süre `494.73 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=251.31ms` · `p90=790.23ms` · `p95=1053.33ms` · `p99=1475.54ms` · `TTFB p95=1045.95ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `130.55 -> 144.7 MB` (Fark `+14.15 MB`, Eğim `0.02 MB/dk`) · Handle `312 -> 265` · CPU Tepe `%4.6`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 29.65ms -> Kaos +396.68ms -> ResetPeer=OK -> Toparlanma 28.16ms)
+- **Gecikme Dağılımı:** `p50=226.93ms` · `p90=681.19ms` · `p95=941.18ms` · `p99=1273.72ms` · `TTFB p95=936.56ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `130.98 -> 144.99 MB` (Fark `+14.01 MB`, Eğim `0.28 MB/dk`) · Handle `312 -> 265` · CPU Tepe `%4.5`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 29.76ms -> Kaos +400.36ms -> ResetPeer=OK -> Toparlanma 35.71ms)
 
 ### 2. Genel Karne (`100.0 / 100` — `A`)
 - **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.0 puan`
@@ -52,8 +52,9 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: dental odontogram fhir patient lifecycle`):**
-- Canlı GitHub sorgusu önbellekten tamamlandı.
+**Canlı GitHub API Keşifleri (`Sorgu: PayloadsAllTheThings OR owasp api security fuzzing python`):**
+- **[zszszszsz/.config](https://github.com/zszszszsz/.config)** (383 ★ | `Shell`): # # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not 
+- **[s4dhulabs/vimana-framework](https://github.com/s4dhulabs/vimana-framework)** (67 ★ | `Python`): Vimana is a modular security framework for auditing Python APIs and Web applications. The plugin-based architecture enables security professionals to assess, fuzz, and analyze Pyth
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
