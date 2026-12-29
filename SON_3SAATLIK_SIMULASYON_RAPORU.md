@@ -1,44 +1,44 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-29 00:10:47`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2026-12-29 03:11:52`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2026-12-29 00:00:03` | **Tur #196** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
+| `2026-12-29 03:00:03` | **Tur #197** | **99.3/100 (A)** | **100,000** (`0x5xx`) | **1** | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #196 : `RUN-20261229-000003-T196` (2026-12-29 00:00:03)
+## 3 SAATLİK DENETİM TURU #197 : `RUN-20261229-030003-T197` (2026-12-29 03:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`209.7 RPS`, `80 VU`, süre `479.69 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`190.1 RPS`, `80 VU`, süre `529.79 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=225.08ms` · `p90=677.14ms` · `p95=877.02ms` · `p99=1170.67ms` · `TTFB p95=870.76ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `133.91 -> 146.6 MB` (Fark `+12.69 MB`, Eğim `0.44 MB/dk`) · Handle `309 -> 373` · CPU Tepe `%4.6`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 33.19ms -> Kaos +402.68ms -> ResetPeer=OK -> Toparlanma 28.36ms)
+- **Gecikme Dağılımı:** `p50=240.36ms` · `p90=700.01ms` · `p95=1009.45ms` · `p99=1376.45ms` · `TTFB p95=1006.34ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `130.45 -> 144.27 MB` (Fark `+13.82 MB`, Eğim `0.23 MB/dk`) · Handle `312 -> 265` · CPU Tepe `%4.8`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 41.48ms -> Kaos +372.96ms -> ResetPeer=OK -> Toparlanma 38.66ms)
 
-### 2. Genel Karne (`100.0 / 100` — `A`)
-- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.7 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`49` tam geçiş, `0` bulgu)
+### 2. Genel Karne (`99.3 / 100` — `A`)
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `-0.7 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`48` tam geçiş, `1` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
 | **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
-| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`100.0`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
+| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`96.5`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
 | **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`100.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
 | **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`100.0`** | Niyet: `100.0` · Tıbbi: `100.0` · 16 Dil: `100.0` · Hafıza: `100.0` · Typo: `100.0` · KVKK: `100.0` |
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`0` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`1` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `-` | - | Tüm Alanlar | Kusur bulunamadı | - | Tüm kontroller geçti | - |
+| `ENT-DEVSEC-01` | **Yüksek** | Red-Team Güvenlik | OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı | `test otomasyonu/motor/devsecops_local_scanners.py` | OpenAPI=routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast) [POST /app/api/conversations/simulate -> EXC timed out] | ASVS/ZAP=missing_asvs=[], zap=OFF(ci_fast) (high=0, med=0) | Gitleaks=exit=0, findings=0 (ghcr.io/gitleaks/gitleaks:v8.30.1) | POST /app/api/conversations/simulate -> EXC timed out |
 
 ---
 
@@ -52,11 +52,8 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: promptfoo OR garak llm red teaming prompt injection`):**
-- **[AISecurityConsortium/AIGoat](https://github.com/AISecurityConsortium/AIGoat)** (644 ★ | `Python`): AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th
-- **[requie/LLMSecurityGuide](https://github.com/requie/LLMSecurityGuide)** (169 ★ | `Multi`): A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def
-- **[valvo2999/claude-jailbreak](https://github.com/valvo2999/claude-jailbreak)** (148 ★ | `Multi`): A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.
-- **[ppradyoth/prompt-injection-ctf](https://github.com/ppradyoth/prompt-injection-ctf)** (104 ★ | `HTML`): Free prompt injection CTF and AI red teaming playground. 65 hands-on AI security labs covering LLM security, AI agents, MCP and agent identity, mapped to the OWASP LLM Top 10 and O
+**Canlı GitHub API Keşifleri (`Sorgu: playwright exploratory testing monkey testing web`):**
+- Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
