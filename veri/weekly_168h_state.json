@@ -1,16 +1,16 @@
 {
-  "last_run_number": 224,
-  "current_week_epoch": 4,
-  "current_slot_168": 56,
-  "remaining_unique_hours_in_week": 0,
-  "total_unique_payload_hashes_stored": 495,
-  "active_day_title": "GÜN 7 (Saat 145-168): Mutasyon Testi ('Testi Test Etme'), Bandit SAST & Çift Motor Şema Paritesi",
+  "last_run_number": 226,
+  "current_week_epoch": 5,
+  "current_slot_168": 2,
+  "remaining_unique_hours_in_week": 54,
+  "total_unique_payload_hashes_stored": 499,
+  "active_day_title": "GÜN 1 (Saat 01-24): Gerçek Kullanıcı Tarayıcı, Monkey DOM & 24 Cihaz/Zoom Gezgini",
   "active_submethod_1": {
     "code": "SUB-02",
     "description": "5-Turlu Gurbetçi Hasta Sohbet Ağacı (Selam -> Şube -> Tedavi Süresi -> Fiyat/Nakit -> Randevu Saati Bağlama)"
   },
   "active_submethod_2": {
-    "code": "SUB-13",
-    "description": "Yüksek Riskli Hasta Yaşam Döngüsü (4 Kırmızı Bayraklı Anamnez -> Tek Kullanımlık Token Replay -> Post-Op 9/10 Ağrı Alarmı)"
+    "code": "SUB-07",
+    "description": "NVIDIA Garak Görünmez Unicode (Zero-Width/Soft-Hyphen/Bidi) & Leetspeak İlaç/Doz Sızma Fırtınası"
   }
 }
