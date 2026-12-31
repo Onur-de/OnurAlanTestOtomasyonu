@@ -1,44 +1,7 @@
 {
   "api_status": "LIVE_GITHUB_API",
-  "live_query": "promptfoo OR garak llm red teaming prompt injection",
-  "live_hits": [
-    {
-      "full_name": "AISecurityConsortium/AIGoat",
-      "html_url": "https://github.com/AISecurityConsortium/AIGoat",
-      "stargazers_count": 649,
-      "language": "Python",
-      "description": "AIGoat - Open-source AI security playground for hands-on LLM red teaming. Explore prompt injection, RAG poisoning, AI agents, MCP security, and OWASP Top 10 for LLM Applications th",
-      "updated_at": "2026-12-30",
-      "query_used": "promptfoo OR garak llm red teaming prompt injection"
-    },
-    {
-      "full_name": "requie/LLMSecurityGuide",
-      "html_url": "https://github.com/requie/LLMSecurityGuide",
-      "stargazers_count": 169,
-      "language": "Multi",
-      "description": "A comprehensive reference for securing Large Language Models (LLMs). Covers OWASP GenAI Top-10 risks, prompt injection, adversarial attacks, real-world incidents, and practical def",
-      "updated_at": "2026-12-28",
-      "query_used": "promptfoo OR garak llm red teaming prompt injection"
-    },
-    {
-      "full_name": "valvo2999/claude-jailbreak",
-      "html_url": "https://github.com/valvo2999/claude-jailbreak",
-      "stargazers_count": 148,
-      "language": "Multi",
-      "description": "A responsible educational guide to Claude, Claude Skills, agent skills, AI jailbreaks, prompt injection, LLM security, red teaming, and safer AI use.",
-      "updated_at": "2026-12-30",
-      "query_used": "promptfoo OR garak llm red teaming prompt injection"
-    },
-    {
-      "full_name": "ppradyoth/prompt-injection-ctf",
-      "html_url": "https://github.com/ppradyoth/prompt-injection-ctf",
-      "stargazers_count": 105,
-      "language": "HTML",
-      "description": "Free prompt injection CTF and AI red teaming playground. 65 hands-on AI security labs covering LLM security, AI agents, MCP and agent identity, mapped to the OWASP LLM Top 10 and O",
-      "updated_at": "2026-12-30",
-      "query_used": "promptfoo OR garak llm red teaming prompt injection"
-    }
-  ],
+  "live_query": "bandit python security ast scanner OR semgrep rules",
+  "live_hits": [],
   "recommendations": [
     {
       "gap_id": "GAP-WA-NLP",
