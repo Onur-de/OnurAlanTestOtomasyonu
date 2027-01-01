@@ -1,44 +1,44 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2027-01-01 15:11:54`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2027-01-01 18:10:21`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2027-01-01 15:00:03` | **Tur #254** | **99.3/100 (A)** | **100,000** (`0x5xx`) | **1** | [ENT-DEVSEC-01/Yüksek] OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı |
+| `2027-01-01 18:00:03` | **Tur #255** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #254 : `RUN-20270101-150003-T254` (2027-01-01 15:00:03)
+## 3 SAATLİK DENETİM TURU #255 : `RUN-20270101-180003-T255` (2027-01-01 18:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`189.6 RPS`, `80 VU`, süre `530.82 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`213.4 RPS`, `80 VU`, süre `470.9 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=242.36ms` · `p90=681.95ms` · `p95=942.64ms` · `p99=1451.2ms` · `TTFB p95=933.16ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `133.61 -> 147.01 MB` (Fark `+13.4 MB`, Eğim `0.35 MB/dk`) · Handle `315 -> 380` · CPU Tepe `%4.3`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 40.79ms -> Kaos +411.71ms -> ResetPeer=OK -> Toparlanma 24.71ms)
+- **Gecikme Dağılımı:** `p50=220.19ms` · `p90=648.14ms` · `p95=861.55ms` · `p99=1145.12ms` · `TTFB p95=853.99ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `134.65 -> 146.41 MB` (Fark `+11.76 MB`, Eğim `0.58 MB/dk`) · Handle `312 -> 376` · CPU Tepe `%4.4`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 42.16ms -> Kaos +395.09ms -> ResetPeer=OK -> Toparlanma 40.28ms)
 
-### 2. Genel Karne (`99.3 / 100` — `A`)
-- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `-0.7 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`48` tam geçiş, `1` bulgu)
+### 2. Genel Karne (`100.0 / 100` — `A`)
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+0.7 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`49` tam geçiş, `0` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
 | **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
-| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`96.5`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
+| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`100.0`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
 | **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`100.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
 | **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`100.0`** | Niyet: `100.0` · Tıbbi: `100.0` · 16 Dil: `100.0` · Hafıza: `100.0` · Typo: `100.0` · KVKK: `100.0` |
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`1` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`0` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `ENT-DEVSEC-01` | **Yüksek** | Red-Team Güvenlik | OpenAPI Schema Fuzzing (Schemathesis), OWASP ASVS/ZAP & Gitleaks Tarama Kapısı | `test otomasyonu/motor/devsecops_local_scanners.py` | OpenAPI=routes=205, reqs=535, 5xx=1, schemathesis=OFF(ci_fast) [POST /app/api/conversations/simulate -> EXC timed out] | ASVS/ZAP=missing_asvs=[], zap=OFF(ci_fast) (high=0, med=0) | Gitleaks=exit=0, findings=0 (ghcr.io/gitleaks/gitleaks:v8.30.1) | POST /app/api/conversations/simulate -> EXC timed out |
+| `-` | - | Tüm Alanlar | Kusur bulunamadı | - | Tüm kontroller geçti | - |
 
 ---
 
@@ -52,9 +52,11 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: PayloadsAllTheThings OR owasp api security fuzzing python`):**
-- **[zszszszsz/.config](https://github.com/zszszszsz/.config)** (386 ★ | `Shell`): # # Automatically generated file; DO NOT EDIT. # OpenWrt Configuration # CONFIG_MODULES=y CONFIG_HAVE_DOT_CONFIG=y # CONFIG_TARGET_sunxi is not set # CONFIG_TARGET_apm821xx is not 
-- **[s4dhulabs/vimana-framework](https://github.com/s4dhulabs/vimana-framework)** (67 ★ | `Python`): Vimana is a modular security framework for auditing Python APIs and Web applications. The plugin-based architecture enables security professionals to assess, fuzz, and analyze Pyth
+**Canlı GitHub API Keşifleri (`Sorgu: big-list-of-naughty-strings OR unicode fuzzing security`):**
+- **[danielmiessler/SecLists](https://github.com/danielmiessler/SecLists)** (75651 ★ | `PHP`): SecLists is the security tester's companion. It's a collection of multiple types of lists used during security assessments, collected in one place. List types include usernames, pa
+- **[antonio-morales/Fuzzing101](https://github.com/antonio-morales/Fuzzing101)** (3971 ★ | `Multi`): An step by step fuzzing tutorial. A GitHub Security Lab initiative 
+- **[google/honggfuzz](https://github.com/google/honggfuzz)** (3424 ★ | `C`): Security oriented software fuzzer. Supports evolutionary, feedback-driven fuzzing based on code coverage (SW and HW based)
+- **[rtcatc/Packer-Fuzzer](https://github.com/rtcatc/Packer-Fuzzer)** (3251 ★ | `Python`): Packer Fuzzer is a fast and efficient scanner for security detection of websites constructed by javascript module bundler such as Webpack. 
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
 | :--- | :--- | :--- | :--- | :---: |
