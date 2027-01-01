@@ -206,6 +206,7 @@
     "40fe7fbf43a23b67",
     "43ac72f621c52e8f",
     "43c68918714425df",
+    "441b02fc54b4ad5f",
     "445613b87b106b23",
     "44825fbdbcbd01d6",
     "44faf2b3c6b0d7f7",
@@ -327,6 +328,7 @@
     "77c6fbeebdcf8268",
     "786de094be3579a5",
     "7995e3da9ee1777f",
+    "79aae6b186650951",
     "7a367816e3813c85",
     "7a5ae6675cbeb95f",
     "7a6efc65e05bc7a0",
@@ -448,6 +450,7 @@
     "b0d2f8c7c4c791b1",
     "b1d134093f3561c5",
     "b240aa69a1a1e815",
+    "b2445198bede507e",
     "b25425f64a739429",
     "b31e6471781e86f6",
     "b38645df1b582d10",
@@ -604,17 +607,6 @@
     "ff3d826dfa8dc8eb"
   ],
   "method_history": [
-    {
-      "run_number": 7,
-      "slot_168": 7,
-      "day": 1,
-      "hour_of_day": 19,
-      "primary_method": "METHOD_PLAYWRIGHT_MONKEY_VIEWPORT",
-      "submethod_primary": "SUB-07",
-      "submethod_secondary": "SUB-12",
-      "fingerprint": "52d4459355d45040",
-      "ts": "2026-12-08 13:12:10"
-    },
     {
       "run_number": 8,
       "slot_168": 8,
@@ -2451,6 +2443,17 @@
       "submethod_secondary": "SUB-08",
       "fingerprint": "cf73f22ebde74fc6",
       "ts": "2027-01-01 06:01:43"
+    },
+    {
+      "run_number": 252,
+      "slot_168": 28,
+      "day": 4,
+      "hour_of_day": 10,
+      "primary_method": "METHOD_5TURN_DIALOGUE_TREE",
+      "submethod_primary": "SUB-01",
+      "submethod_secondary": "SUB-09",
+      "fingerprint": "24ac0a278ebd71b8",
+      "ts": "2027-01-01 09:01:34"
     }
   ]
 }
