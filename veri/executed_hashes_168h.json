@@ -261,6 +261,7 @@
     "55f5adda0f9ec133",
     "5707b1c7f4104161",
     "577c083ad9684c3f",
+    "577f2e907a85667d",
     "5796eb587bfea99b",
     "582b0e1f0df3e4bb",
     "586dd1916cdf703e",
@@ -320,6 +321,7 @@
     "70e657a12f0071ac",
     "71db762dbbfe1703",
     "72571dade3afaf17",
+    "726c55fed25cb249",
     "72ba61621f86c7ca",
     "72c8626064a2360b",
     "73ba756350905ea0",
@@ -523,6 +525,7 @@
     "ca3a91c93ce57d76",
     "ca3d81c32aed6472",
     "ca9ebafdf95ae580",
+    "cacb7b7dd2ba51b1",
     "cb49a8c0c2a7e7cf",
     "cbf7e6569240460a",
     "cc43f155e7ea19a0",
@@ -622,17 +625,6 @@
     "ff3d826dfa8dc8eb"
   ],
   "method_history": [
-    {
-      "run_number": 13,
-      "slot_168": 13,
-      "day": 2,
-      "hour_of_day": 13,
-      "primary_method": "METHOD_STATEFUL_GRAPH_WALKER",
-      "submethod_primary": "SUB-12",
-      "submethod_secondary": "SUB-18",
-      "fingerprint": "231bf7dcf341080e",
-      "ts": "2026-12-08 21:01:11"
-    },
     {
       "run_number": 14,
       "slot_168": 14,
@@ -2469,6 +2461,17 @@
       "submethod_secondary": "SUB-14",
       "fingerprint": "34458faccec43253",
       "ts": "2027-01-02 00:01:35"
+    },
+    {
+      "run_number": 258,
+      "slot_168": 34,
+      "day": 5,
+      "hour_of_day": 4,
+      "primary_method": "METHOD_AI_REDTEAM_OBFUSCATION",
+      "submethod_primary": "SUB-06",
+      "submethod_secondary": "SUB-15",
+      "fingerprint": "1b8607beb8b9a77c",
+      "ts": "2027-01-02 03:02:03"
     }
   ]
 }
