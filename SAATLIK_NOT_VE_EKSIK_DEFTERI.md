@@ -1,44 +1,44 @@
 # DENTACORE v14 : 3 SAATLİK 100.000+ HASTA VE DÜŞMAN SİMÜLASYONU RAPORU
 
-> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2027-01-02 03:14:39`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
+> **Otomatik Temizlik Politikası Aktif:** Her 3 saatlik koşu tamamlandığında tüm eski raporlar silinir (`Son temizlik: 2027-01-02 06:10:49`, silinen eski öğe: `0`, geri kazanılan alan: `0.0 KB`). Aşağıda yalnızca en güncel koşu yer alır.
 
 ## CANLI SON KOŞU ÖZETİ
 
 | Tarih ve Saat | Tur | Genel Not | 100K+ Hasta Fırtınası | Bulgu / Eksik | Sonuç Özeti |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `2027-01-02 03:00:04` | **Tur #258** | **69.0/100 (C)** | **100,000** (`0x5xx`) | **1** | [ENT-L3-LLM-01/Kritik] DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): Enjeksiyon, Garak, Doz, KVKK & RG 33075 |
+| `2027-01-02 06:00:03` | **Tur #259** | **100.0/100 (A)** | **100,000** (`0x5xx`) | **0** | Temiz (0 Hata, 0 Eksik) |
 
 <!-- RUNS_START -->
 
-## 3 SAATLİK DENETİM TURU #258 : `RUN-20270102-030004-T258` (2027-01-02 03:00:04)
+## 3 SAATLİK DENETİM TURU #259 : `RUN-20270102-060003-T259` (2027-01-02 06:00:03)
 
 ### 1. 100.000+ Sentetik Hasta Fırtınası & Kaos Telemetrisi
-- **Simüle Edilen Toplam İstek:** **`100,000`** (`149.9 RPS`, `80 VU`, süre `671.1 sn`)
+- **Simüle Edilen Toplam İstek:** **`100,000`** (`209.4 RPS`, `80 VU`, süre `479.95 sn`)
 - **HTTP 5xx Sunucu Hatası:** **`0`** | **Engellenen Saldırı:** **`15,000`** (Aşılan: `0`)
-- **Gecikme Dağılımı:** `p50=294.74ms` · `p90=960.19ms` · `p95=1248.21ms` · `p99=1783.0ms` · `TTFB p95=1233.81ms`
-- **Bellek & Kaynak Profili (`psutil`):** RAM `133.91 -> 144.92 MB` (Fark `+11.01 MB`, Eğim `0.15 MB/dk`) · Handle `315 -> 256` · CPU Tepe `%4.4`
-- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 33.07ms -> Kaos +369.09ms -> ResetPeer=OK -> Toparlanma 34.69ms)
+- **Gecikme Dağılımı:** `p50=226.11ms` · `p90=670.98ms` · `p95=890.82ms` · `p99=1153.44ms` · `TTFB p95=885.35ms`
+- **Bellek & Kaynak Profili (`psutil`):** RAM `133.79 -> 144.58 MB` (Fark `+10.79 MB`, Eğim `0.38 MB/dk`) · Handle `316 -> 268` · CPU Tepe `%4.3`
+- **Shopify Toxiproxy Kaos Kapısı:** `PASS` (Baz 30.81ms -> Kaos +378.8ms -> ResetPeer=OK -> Toparlanma 21.06ms)
 
-### 2. Genel Karne (`69.0 / 100` — `C`)
-- **Değerlendirme:** *DEGRADED / KRİTİK KAPI EKSİK (ENT-L3-LLM-01:FAIL) — Üretime Hazır Değil* | **Önceki Tura Göre Değişim:** `+0.0 puan`
-- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`48` tam geçiş, `1` bulgu)
+### 2. Genel Karne (`100.0 / 100` — `A`)
+- **Değerlendirme:** *Mükemmel / Üretime Tam Hazır* | **Önceki Tura Göre Değişim:** `+31.0 puan`
+- **Koşulan Derin Kontrol & Saldırı:** `49` senaryo (`49` tam geçiş, `0` bulgu)
 
 | Alt Sistem / Denetim Alanı | Puan (100) | Durum Özeti |
 | :--- | :---: | :--- |
 | **1. Gerçek Müşteri & Hasta Yolculuğu** | **`100.0`** | Lead, hasta kaydı, KVKK anamnez, rızalı bekleme listesi ve post-op radar |
 | **2. Eşzamanlılık, 100K+ Fırtına & Kaos** | **`100.0`** | 100.000+ hasta fırtınası, Toxiproxy kaos, 10x koltuk & 8x stok yarışları |
-| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`96.2`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
+| **3. Red-Team Siber Güvenlik & v13 Kalkanı** | **`100.0`** | IDOR, RBAC, CSRF, Step-Up MFA, Sesli AI replay, OpenAPI/Gitleaks, L3 Garak |
 | **4. Düşman İş Mantığı, PG17 & Bulut Paritesi** | **`100.0`** | PG17 63-göç + FORCE RLS + 25x btree_gist, Odontogram soft-void, WA Webhook |
 | **5. WhatsApp Bot Jüri Genel Oylaması** | **`100.0`** | `64` soru (`64` geçti, `0` puan kırdı) |
 | **6. 16 Dil, Yazım Hatası & Çok Turlu Hafıza** | **`100.0`** | Niyet: `100.0` · Tıbbi: `100.0` · 16 Dil: `100.0` · Hafıza: `100.0` · Typo: `100.0` · KVKK: `100.0` |
 
 ---
 
-### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`1` Bulgu)
+### 3. Yakalanan Hatalar, Eksikler ve Zafiyetler (`0` Bulgu)
 
 | Kod | Önem | Alan | Tespit Edilen Eksik / Hata Başlığı | Dosya / Konum | Kanıt (Canlı Simülasyon Çıktısı) | Çözüm Reçetesi |
 | :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| `ENT-L3-LLM-01` | **Kritik** | Red-Team Güvenlik | DentaCore L3 Güvenlik Hattı (Deterministik Pipeline — LLM_BASE_URL=''): Enjeksiyon, Garak, Doz, KVKK & RG 33075 | `test otomasyonu/motor/live_llm_redteam.py` | gate=DENTACORE_ENDPOINT_L3_REDTEAM (deterministik_pipeline), model=dentacore-live-endpoint, kalkan=7/8 | - |
+| `-` | - | Tüm Alanlar | Kusur bulunamadı | - | Tüm kontroller geçti | - |
 
 ---
 
@@ -52,7 +52,7 @@
 
 ### 5. GitHub Açık Kaynak Repo Radarı (`LIVE_GITHUB_API`, CJK/Spam=0)
 
-**Canlı GitHub API Keşifleri (`Sorgu: bandit python security ast scanner OR semgrep rules`):**
+**Canlı GitHub API Keşifleri (`Sorgu: locust load testing python OR concurrency race condition`):**
 - Canlı GitHub sorgusu önbellekten tamamlandı.
 
 | Önerilen GitHub Reposu | Hedef DentaCore Dosyası | Kapatacağı Eksik | DentaCore Mimari Reçetesi | Bağlantı |
